@@ -4,10 +4,14 @@
 
 ## Add a paper
 
+You can suggest a paper through the [paper issue form](https://github.com/hushuguo/Awesome-RUA/issues/new?template=paper.yml) or submit a pull request.
+
 1. Check for duplicates in the [README paper index](README.md#papers) by arXiv ID, DOI, or title.
 2. Verify the title and date against arXiv, the proceedings, or the authors' project page. Use the first arXiv submission date and add the published version under Resources when available. For work published without an arXiv record, use the publication date and name the source in Resources.
 3. Use one sentence to describe how the work handles observations, action interfaces, execution feedback, post-training, or evaluation. Insert the entry in reverse chronological order within its section.
 4. Link to the authors' public code or project page. Use `—` when you have no verified resource to link. List code, model weights, data, and reproduction requirements separately where relevant.
+
+Run `python -B scripts/check_catalog.py` from the repository root to check dates, duplicate paper links, table rows, and local documentation links.
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |

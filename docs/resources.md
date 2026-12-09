@@ -1,6 +1,6 @@
 # Benchmarks and code
 
-[Home](../README.md) · [Paper index](../README.md#papers) · [Community impact](community.md)
+[Home](../README.md) · [Paper index](../README.md#papers) · [Evaluation guide](evaluation.md) · [Community impact](community.md)
 
 ## Benchmarks
 
@@ -13,6 +13,9 @@
 | RoboCasa365 | Simulated mobile manipulation in kitchens | Can the robot complete household tasks in new layouts or task combinations? | [Paper](https://arxiv.org/abs/2603.04356) · [Project](https://robocasa.ai/) |
 | MolmoSpaces | Indoor navigation and manipulation simulation | How do changes in layouts, objects, and tasks affect generalization to rare scenarios? | [Paper](https://arxiv.org/abs/2602.11337) · [Project](https://molmospaces.allen.ai/) |
 | e2RUA | 24 bimanual manipulation tasks with paired capability probes | Where does execution fail when the model correctly recognizes, plans, or localizes? | [Paper](https://arxiv.org/abs/2612.10501) · [Code](https://github.com/roboquiz/roboquiz) |
+| RoboEscape | Simulated single-room and multi-room tasks | Can an agent explore, combine clues, and operate mechanisms across interdependent steps? | [Paper](https://arxiv.org/abs/2612.02012) · [Code](https://github.com/FudanCVL/RoboEscape) |
+| RoboMite | Sequences of manipulation tasks with cross-task dependencies | Can later tasks use observations and action outcomes from earlier turns? | [Paper](https://arxiv.org/abs/2611.37041) |
+| TakeOver-520 | Recorded policy failures across three simulation suites | Can a tool-using agent recover from a known failure state? | [Paper](https://arxiv.org/abs/2611.40769) · [Benchmark details](https://github.com/yzliu84/RoboVerify#benchmarks) |
 
 When citing results, record the benchmark version, task subset, number of trials, perception inputs, available tools, and success criteria. For physical-robot results, record any human assistance. Report per-call latency and total task time separately.
 
@@ -26,5 +29,9 @@ When citing results, record the benchmark version, task subset, number of trials
 | PEAR | Inspect the simulation reinforcement learning and evaluation code for end-effector action prediction. | [Repository](https://github.com/mit-han-lab/pear) |
 | Fast-RUA | Inspect the 3D perception tools and post-training setup used to reduce inference latency. | [Repository](https://github.com/roboterax/Fast-RUA) |
 | Hebbian Robot-Use Agents | Inspect robot tool calls, action sequences, and the hardware interface. | [Repository](https://github.com/Hebbian-Robotics/rua) |
+| Kinex | Inspect the ROS 2 device APIs and the separation between execution and reusable skills. | [Repository](https://github.com/stacx-lab/kinex) · [Docs](https://kinex-agent.org/docs/) |
+| ASPIRE | Trace how execution logs lead to program repairs and a reusable skill library. | [Repository](https://github.com/NVlabs/ASPIRE) · [Project](https://research.nvidia.com/labs/gear/aspire/) |
+| Playful Agentic Robot Learning (RATs) | Examine self-directed task selection and the evaluation of reusable skills. | [Repository](https://github.com/Playful-RATs/rats) · [Project](https://playful-rats.github.io/) |
+| OpenCaP | Reproduce an audit of CaP-Bench with open-weight models and inspect examples of silent failures. | [Repository](https://github.com/forall-labs/OpenCaP) · [Reproduction guide](https://github.com/forall-labs/OpenCaP/blob/main/docs/REPRODUCE.md) |
 
 Before running an example, check the repository's license and its requirements for the environment, model weights, APIs, hardware, and data.

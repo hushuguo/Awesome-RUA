@@ -8,6 +8,7 @@ A robot-use agent uses a robot as a tool. It reads images, robot state, and exec
 
 ## Recent updates
 
+- **2026-12-09** Added 11 papers on task planning, skill reuse, and evaluation. [Evaluation guide](docs/evaluation.md)
 - **2026-12-09** Added 13 papers from the first weekly arXiv scan. [arXiv updates](#arxiv-updates)
 - **2026-12-09** Launched the paper index with work from 2022 to 2026.
 
@@ -24,6 +25,7 @@ A robot-use agent uses a robot as a tool. It reads images, robot state, and exec
 - [Foundations and selected papers](docs/classics.md) explains each study's action interface, feedback loop, and experimental setting.
 - [Blogs and technical reports](docs/blogs.md) covers research essays, experiments, and engineering write-ups.
 - [Benchmarks and code](docs/resources.md) lists simulation and physical-robot benchmarks alongside open-source implementations.
+- [Evaluation guide](docs/evaluation.md) covers benchmark selection, comparable runs, and reporting.
 - [Community impact](docs/community.md) tracks GitHub stars and forks, OpenAlex citation counts, and documented use in follow-up studies.
 - [Contributing and license](#contributing-and-license)
 
@@ -34,6 +36,7 @@ A robot-use agent uses a robot as a tool. It reads images, robot state, and exec
 | What does it mean to use a robot as a tool? | [Phillip Isola's essay](docs/blogs.md#robot-use-agents) |
 | How did language models go from selecting skills to writing control programs? | [SayCan](docs/classics.md#saycan) · [Inner Monologue](docs/classics.md#inner-monologue) · [Code as Policies](docs/classics.md#code-as-policies) · [VoxPoser](docs/classics.md#voxposer) |
 | How do robot-use agents adapt to feedback or learn to control robots? | [Agent as Policy](docs/classics.md#agent-as-policy) · [OpenRUA](docs/classics.md#openrua) · [PEAR](docs/classics.md#pear) |
+| What can a robot carry over to the next task? | [ASPIRE](docs/classics.md#aspire) · [When skill improvements stop compounding](docs/classics.md#when-skill-improvements-stop-compounding) |
 | Where can I find papers, implementations, and benchmarks? | [Paper index](#papers) · [Benchmarks and code](docs/resources.md) |
 
 ## Papers
@@ -61,7 +64,7 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 | 2026-12-02 | [What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment](https://arxiv.org/abs/2612.02930) | Tests 21 open-weight models and shows how privileged observations, silent failures, and evaluation bugs complicate the interpretation of code-as-policy success rates. | [Project](https://forall-labs.github.io/OpenCaP/) · [Code](https://github.com/forall-labs/OpenCaP) |
 | 2026-12-01 | [Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning](https://arxiv.org/abs/2612.02557) | Trains open-weight agents to predict end-effector actions using simulation reinforcement learning and distillation, then evaluates transfer to physical robots. | [Project](https://molinx.com/research/neso/) · [Code](https://github.com/molinx-ai/Neso) |
 | 2026-12-01 | [RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents](https://arxiv.org/abs/2612.02012) | Generates simulated escape rooms and validates their solutions through symbolic planning and physical simulation to assess long-horizon robot use. | [Project](https://fudancvl.github.io/robotics/roboescape/) · [Code](https://github.com/FudanCVL/RoboEscape) |
-| 2026-11-30 | [RoboVerify: A Self-Verification Framework for Agentic Robotics](https://arxiv.org/abs/2611.40769) | Uses geometric evidence to verify candidate actions when a tool-using agent takes over after a learned manipulation policy fails. | [Project](https://roboverify.github.io/) · [Code](https://github.com/yzliu84/RoboVerify) |
+| 2026-11-30 | [RoboVerify: A Self-Verification Framework for Agentic Robotics](https://arxiv.org/abs/2611.40769) | Uses geometric evidence to verify candidate actions when a tool-using agent takes over after a learned manipulation policy fails. | [Project](https://roboverify.github.io/) · [Code](https://github.com/yzliu84/RoboVerify) · [Reading notes](docs/classics.md#roboverify) |
 | 2026-11-28 | [Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632) | Compiles a manipulation plan from a human demonstration into a local program that uses tactile feedback to monitor contact and adjust motion. | [Project](https://iairplane.github.io/tactile_agent_page/) |
 | 2026-11-27 | [RoboMite: Benchmarking Agentic Robots in Multi-Turn Manipulation with Cross-Task Dependencies](https://arxiv.org/abs/2611.37041) | Tests multi-turn manipulation tasks where later actions depend on observations, outcomes, or user preferences learned in earlier turns. | — |
 | 2026-11-27 | [Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents](https://arxiv.org/abs/2611.36808) | Has a coding agent build an executable task model that predicts subgoal outcomes and helps detect failures and recover during execution. | — |
@@ -82,9 +85,12 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 | 2026-11-01 | [Democratizing Robot-Use Agents: A Unified Harness with Open Models](https://arxiv.org/abs/2611.01560) | Gives different open-weight models a shared tool interface and execution feedback. | [Code](https://github.com/Open-RUA/uni-robot-agent) |
 | 2026-10-13 | [EmbodiedEvo: Self-Evolving Coding Agent For Physical Intelligence](https://arxiv.org/abs/2610.18867) | Saves programs and lessons across episodes for reuse with a frozen base model. | [Project](https://lab.einsia.ai/embodiedevo/) · [Code](https://github.com/Einsia/EmbodiedEvo) |
 | 2026-10-01 | [OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies](https://arxiv.org/abs/2610.02459) | Gives an off-the-shelf coding agent a native ROS 2 workspace and tests zero-shot manipulation in simulation. | [Code](https://github.com/terminalworld/OpenRUA) · [Reading notes](docs/classics.md#openrua) |
+| 2026-09-29 | [RoboHarness: Minimal Coding Harness, General Robot Agents](https://arxiv.org/abs/2610.14018) | Provides a minimal coding interface across robot embodiments and studies how interaction trajectories from different toolsets can support joint training. | [Project](https://roboharness-lab.github.io/) · [Code](https://github.com/BinceQu/RoboHarness) |
 | 2026-09-24 | [Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation](https://arxiv.org/abs/2609.29389) | Exposes region grounding, depth measurements, and grasp candidates as tools and explores distillation from a stronger model's trajectories. | — |
 | 2026-09-11 | [Agent as Policy for Robotic Manipulation](https://arxiv.org/abs/2609.12541) | Uses physical feedback to revise control code and studies how reusing prior experience affects repeated tasks. | [Code](https://github.com/agent-as-policy-2026/agent-as-policy) · [Reading notes](docs/classics.md#agent-as-policy) |
 | 2026-09-09 | [Show-Harness: Just a VLM Agent Can Play Robots](https://arxiv.org/abs/2609.10522) | Connects vision-language models to different robots through discrete semantic actions and evaluates zero-shot and fine-tuned models. | — |
+| 2026-06-30 | [ASPIRE: Agentic /Skills Discovery for Robotics](https://arxiv.org/abs/2607.00272) | Uses execution traces to revise robot programs, search for alternative solutions, and retain validated fixes in a reusable library. | [Project](https://research.nvidia.com/labs/gear/aspire/) · [Code](https://github.com/NVlabs/ASPIRE) · [Reading notes](docs/classics.md#aspire) |
+| 2026-06-17 | [Playful Agentic Robot Learning](https://arxiv.org/abs/2606.19419) | Uses self-directed play to acquire skills and evaluates reuse on held-out manipulation tasks with a frozen library. | [Project](https://playful-rats.github.io/) · [Code](https://github.com/Playful-RATs/rats) |
 
 #### Post-training and distillation
 
@@ -96,6 +102,7 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 | 2026-11-19 | [EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL](https://arxiv.org/abs/2611.26196) | Distills teacher tool calls and combines supervised fine-tuning with outcome rewards to train a closed-loop agent. | — |
 | 2026-11-13 | [Training Reasoning Models in Simulation to Natively Use Real Robots](https://arxiv.org/abs/2611.18562) | PEAR trains an open-weight model to output end-effector poses using reinforcement learning in simulation, then evaluates transfer to a physical robot. | [Code](https://github.com/mit-han-lab/pear) · [Reading notes](docs/classics.md#pear) |
 | 2026-10-29 | [CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic](https://arxiv.org/abs/2610.40799) | Uses a physics critic with access to simulator state to assign credit across tool calls. The critic is removed at test time. | [Project](https://waltstephen.github.io/captain/) |
+| 2026-06-18 | [ENPIRE: Agentic Robot Policy Self-Improvement in the Real World](https://arxiv.org/abs/2606.19980) | Combines automatic resets, outcome verification, and physical rollouts so a coding agent can revise policy training and evaluation across iterations. | [Project](https://research.nvidia.com/labs/gear/enpire/) · [Code](https://github.com/NVlabs/ENPIRE) |
 | 2026-06-16 | [Guava: Distilling Frontier VLMs into a Compact Agent through a Robotic Manipulation Harness](https://arxiv.org/abs/2606.18363) | Distills trajectories from a stronger model through a shared manipulation interface and uses reinforcement learning to improve the smaller model's tool use. | [Code](https://github.com/hdacnw/guava-release) |
 
 #### Benchmarks and system comparisons
@@ -103,11 +110,14 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
 | 2026-12-07 | [e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents](https://arxiv.org/abs/2612.10501) | Pairs visual capability probes with bimanual execution in the same episode to locate gaps between understanding and action. | [Project](https://bbbbhua1.github.io/e2RUA-page/) · [Code](https://github.com/roboquiz/roboquiz) |
+| 2026-12-07 | [RoboDeliberator: Benchmarking Agentic Cognitive Capabilities in Interactive Embodied Tasks](https://arxiv.org/abs/2612.10561) | Uses a shared mid-level action interface to test active perception, memory, physical reasoning, verification, and recovery in simulation. | — |
 | 2026-11-25 | [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](https://arxiv.org/abs/2611.34778) | Compares agent orchestration, code structure, and model call timing across eight simulation benchmarks. | [Code](https://github.com/google-research/x-as-policies) |
 | 2026-11-23 | [Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](https://arxiv.org/abs/2611.31201) | Uses controlled comparisons to study prompting, action spaces, and tool use when frontier models act as robot policies. | [Project](https://dravenalg.github.io/projects/Embo-Harness/) |
 | 2026-11-11 | [JustRUA: A Controlled Study of GPT-6 Robot-Use Agents](https://arxiv.org/abs/2611.16009) | Starts from the official RoboDojo interface and isolates the effects of observation history, action duration, and scene geometry. | [Project](https://zefanw.github.io/JustRUA/) |
+| 2026-10-20 | [Large Multimodal Models for Direct Robot Control: GPT-6 as a Beginning](https://arxiv.org/abs/2610.28259) | Probes depth, tactile feedback, and in-context learning for direct manipulation and introduces LIBERO-GeoMotion for geometry-constrained tasks. | [Project](https://6uooon9.github.io/GPT-GEAR/) · [Code](https://github.com/6UOOON9/GPT-GEAR) |
 | 2026-09-29 | [Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies](https://arxiv.org/abs/2609.38537) | Compares direct control, coordination with learned policies, and feedback-driven adaptation across six task domains. | [Project](https://galaxygeneralrobotics.github.io/astra-policy/) |
 | 2026-09-27 | [CodeActionBench: Evaluating Agentic Code-as-Policy for Embodied Manipulation](https://arxiv.org/abs/2609.33807) | Uses 25 manipulation tasks to assess how multimodal models turn visual reasoning into executable code. | — |
+| 2026-09-23 | [What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery](https://arxiv.org/abs/2609.31760) | Examines why local skill fixes passed their tests while a long-horizon manipulation task remained unsolved after repeated improvement rounds. | [Reading notes](docs/classics.md#when-skill-improvements-stop-compounding) |
 | 2026-09-21 | [An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond](https://arxiv.org/abs/2609.24170) | Compares three language models as direct controllers across all 42 RoboDojo simulation tasks. | [Author report](https://roboprobe.org/blog/gpt-6-astra-eval/) · [Reading notes](docs/classics.md#an-unexpected-robot-policy) |
 | 2026-07-05 | [RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies](https://arxiv.org/abs/2607.04434) | Offers a common benchmark for simulated and physical manipulation, including tests of precision, memory, and long-horizon execution. | [Project](https://robodojo-benchmark.com/) · [Code](https://github.com/RoboDojo-Benchmark/RoboDojo) |
 | 2026-04-10 | [RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies](https://arxiv.org/abs/2604.09860) | Uses controlled scene changes to probe visual, procedural, and relational capabilities in task-generalist policies. | [Project](https://research.nvidia.com/labs/srl/projects/robolab/) |
@@ -136,12 +146,15 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
 | 2024-09-03 | [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](https://arxiv.org/abs/2409.01652) | Generates spatiotemporal keypoint constraints for an optimizer that computes arm motions. | [Project](https://rekep-robot.github.io/) · [Code](https://github.com/huangwl18/ReKep) |
+| 2024-02-25 | [RoboCodeX: Multimodal Code Generation for Robotic Behavior Synthesis](https://arxiv.org/abs/2402.16117) | Trains a model to generate robot programs that combine visual grounding and control APIs. | [ICML 2024](https://proceedings.mlr.press/v235/mu24a.html) |
 | 2024-02-22 | [RoboScript: Code Generation for Free-Form Manipulation Tasks across Real and Simulation](https://arxiv.org/abs/2402.14623) | Uses a shared ROS interface to test whether generated programs run in simulation and on different robot arms. | — |
+| 2024-01-22 | [OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics](https://arxiv.org/abs/2401.12202) | Assembles existing perception, navigation, and grasping modules for open-vocabulary mobile pick-and-drop in real homes. | [RSS 2024](https://www.roboticsproceedings.org/rss20/p091.html) · [Project](https://ok-robot.github.io/) · [Code](https://github.com/ok-robot/ok-robot) |
 
 ### 2023
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2023-07-12 | [SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning](https://arxiv.org/abs/2307.06135) | Searches task-relevant parts of a 3D scene graph and uses simulator feedback to revise long-horizon plans. | [CoRL 2023](https://proceedings.mlr.press/v229/rana23a.html) · [Project](https://sayplan.github.io/) |
 | 2023-07-12 | [VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models](https://arxiv.org/abs/2307.05973) | Composes 3D value maps that encode goals and obstacle constraints, then optimizes trajectories against them. | [Project](https://voxposer.github.io/) · [Reading notes](docs/classics.md#voxposer) |
 | 2023-06-05 | [LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning](https://arxiv.org/abs/2306.03310) | Uses simulated manipulation tasks to measure knowledge transfer in lifelong robot learning. | [Code](https://github.com/Lifelong-Robot-Learning/LIBERO) |
 
@@ -149,6 +162,7 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2022-09-22 | [ProgPrompt: Generating Situated Robot Task Plans using Large Language Models](https://arxiv.org/abs/2209.11302) | Uses program-like prompts to describe available objects and actions and generate executable task plans. | [Project](https://progprompt.github.io/) · [Code](https://github.com/NVlabs/progprompt-vh) |
 | 2022-09-16 | [Code as Policies: Language Model Programs for Embodied Control](https://arxiv.org/abs/2209.07753) | Turns natural language instructions into executable programs that call perception and control APIs. | [ICRA 2023](https://doi.org/10.1109/ICRA48891.2023.10160591) · [Project](https://code-as-policies.github.io/) · [Reading notes](docs/classics.md#code-as-policies) |
 | 2022-07-12 | [Inner Monologue: Embodied Reasoning through Planning with Language Models](https://arxiv.org/abs/2207.05608) | Feeds scene descriptions, success signals, and human input back into online planning. | [CoRL 2022](https://proceedings.mlr.press/v205/huang23c.html) · [Reading notes](docs/classics.md#inner-monologue) |
 | 2022-04-04 | [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://arxiv.org/abs/2204.01691) | Combines a language model's estimate of skill relevance with a learned estimate of whether the skill can succeed. | [CoRL 2022](https://proceedings.mlr.press/v205/ichter23a.html) · [Reading notes](docs/classics.md#saycan) |

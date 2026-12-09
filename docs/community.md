@@ -6,6 +6,9 @@ Look at citations, documented use in follow-up experiments, and activity around 
 
 ## Use in follow-up studies
 
+- **OpenCaP re-evaluates CaP-X.** The audit runs 21 open-weight models at several interface levels and tracks silent failures and minimal program repairs. The public repository includes its reproduction procedure. [OpenCaP](https://arxiv.org/abs/2612.02930) · [Reproduction guide](https://github.com/forall-labs/OpenCaP/blob/main/docs/REPRODUCE.md)
+- **Predictive Code Worlds uses ASPIRE as a baseline.** The study compares its executable task-state models with ASPIRE under the same open-weight backbone on LIBERO-PRO. [ASPIRE](https://arxiv.org/abs/2607.00272) · [Predictive Code Worlds](https://arxiv.org/abs/2611.36808)
+
 - **CaP-Bench for native ROS 2 evaluation.** OpenRUA uses CaP-Bench to test zero-shot manipulation and reports those results alongside its LIBERO-PRO evaluation. [CaP-X](https://arxiv.org/abs/2603.22435) · [OpenRUA](https://arxiv.org/abs/2610.02459)
 - **RoboDojo for action-interface ablations.** RoboProbe uses RoboDojo to test whether a general-purpose model can generate actions directly. JustRUA starts with the official interface and varies observation history, action duration, and scene geometry. Check each report for its experiment settings and task coverage. [RoboDojo](https://arxiv.org/abs/2607.04434) · [RoboProbe](https://arxiv.org/abs/2609.24170) · [JustRUA](https://arxiv.org/abs/2611.16009)
 - **LIBERO-PRO for two approaches to generalization.** OpenRUA evaluates an off-the-shelf coding agent, while PEAR uses the same benchmark to test how simulation post-training helps a model adapt to task changes. The reports show how each approach defines and measures generalization. [LIBERO-PRO](https://arxiv.org/abs/2510.03827) · [OpenRUA](https://arxiv.org/abs/2610.02459) · [PEAR](https://arxiv.org/abs/2611.18562)

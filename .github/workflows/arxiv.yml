@@ -39,6 +39,7 @@ jobs:
           python3 scripts/check_arxiv.py \
             --prior-prs "$RUNNER_TEMP/arxiv-pr-bodies.json" \
             --pr-body "$RUNNER_TEMP/arxiv-pr.md"
+          python3 -B scripts/check_catalog.py
           if test -f "$RUNNER_TEMP/arxiv-pr.md"; then
             cat "$RUNNER_TEMP/arxiv-pr.md" >> "$GITHUB_STEP_SUMMARY"
           else

@@ -37,3 +37,15 @@ The team tests one base model in three roles. It generates actions directly, act
 *Agent as Policy team · Engineering write-up*
 
 The authors use batched execution, reusable measurement tools, and cached scene state to reduce time spent waiting for the model. The timing breakdown distinguishes model response time from total task time. Batching steps can shorten a run and also change when the agent gets a fresh observation. [Original post](https://jill0001.github.io/blog/accelerating-robot-use-agents/) · [Agent as Policy notes](classics.md#agent-as-policy)
+
+## Thinking Faster
+
+*By Crux team · 2026-12 · Project write-up*
+
+The project page shows simulated bicycle rides with model-generated joint targets, generated controllers, and a trained policy. Check the control clock beside each result. Pausing the simulator between decisions changes what the experiment measures, particularly when a rider needs to react before it loses balance. [Project write-up](https://by-crux.github.io/thinking-faster/) · [Code and results](https://github.com/By-Crux/thinking-faster)
+
+## OpenCaP
+
+*Sajjad Pakdamansavoji · 2026-12 · Benchmark audit*
+
+The write-up pairs failed policies with small repairs and records which conditions make the repairs work. Inspect a failure with a program that runs to completion. It shows how a success score can miss information that matters when an agent must decide whether to retry. [Technical write-up](https://github.com/forall-labs/OpenCaP/blob/main/docs/WRITEUP.md)

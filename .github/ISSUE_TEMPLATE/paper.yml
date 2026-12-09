@@ -1,0 +1,23 @@
+name: Suggest a paper
+description: Propose a paper for the robot-use agent catalog.
+title: "Paper suggestion: "
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Paper URL
+      description: Link to arXiv or the official proceedings.
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Contribution
+      description: Describe in one sentence how the paper relates to robot-use agents.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Resources and follow-up use
+      description: Include any official project, code, data, or documented adoption links.

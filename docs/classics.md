@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Paper index](../README.md#papers) · [Community impact](community.md)
 
-These nine studies trace how robot-use agents choose and execute actions, from selecting predefined skills to writing programs or learning to predict poses.
+These studies trace how robot-use agents choose and execute actions, from selecting predefined skills to writing programs or learning to predict poses. The later entries examine what agents can reuse and how they recover from failures.
 
 ## SayCan
 
@@ -57,3 +57,21 @@ Check what documentation, sensors, and low-level controller interfaces the works
 **Train a reasoning model to predict end-effector poses with reinforcement learning in simulation.** The open-weight model reasons from observations and produces the next end-effector action. The authors train it with simulated rewards and evaluate transfer to new tasks and a physical dual-arm robot.
 
 The paper reports 60% success for the trained model on the physical dual-arm trials. The base model succeeded in none of the same trials. The real-robot trials measure transfer, the LIBERO learning curve measures gains during training, and the LIBERO-PRO experiments test adaptation to task changes. [arXiv](https://arxiv.org/abs/2611.18562) · [Project](https://mit-han-lab.github.io/pear-blog/) · [Code](https://github.com/mit-han-lab/pear)
+
+## ASPIRE
+
+A coding agent uses execution traces to diagnose failed robot programs, test repairs, and keep validated code as reusable skills. ASPIRE also searches across alternative programs, so a poor initial attempt does not determine the only strategy the agent will explore.
+
+Read the perturbation experiments and held-out long-horizon tasks separately. The first set tests whether repairs help under changing conditions. The second asks whether a skill discovered in one task helps an agent solve a new task. Check the tasks that produced the library and how they differ from those used to evaluate transfer. [arXiv](https://arxiv.org/abs/2607.00272) · [Project](https://research.nvidia.com/labs/gear/aspire/) · [Code](https://github.com/NVlabs/ASPIRE)
+
+## When skill improvements stop compounding
+
+After 123 improvement rounds, the system learned useful capabilities, including active search. It still failed to place objects on the specified shelf in the end-to-end task. The study traces the gap to relation grounding, how early failures restrict experience with later steps, and what the harness checks.
+
+Read the tested skill changes alongside full-task success. Ask which stages the agent actually reaches and what evidence its checks receive. A local pass can measure a real improvement while leaving the hardest part of the task untested. [arXiv](https://arxiv.org/abs/2609.31760)
+
+## RoboVerify
+
+When the learned manipulation policy fails, a tool-using agent proposes several recovery actions. It selects a candidate using geometric evidence computed from observations. The TakeOver-520 benchmark starts at recorded policy failures, and a separate set of experiments tests complete tasks on a physical robot.
+
+Keep the two settings separate when interpreting results. Recovery on a known failed state measures how well the agent chooses an intervention. A full episode also depends on when the system recognizes the failure and how often the base policy needs help. [arXiv](https://arxiv.org/abs/2611.40769) · [Code](https://github.com/yzliu84/RoboVerify) · [Benchmark details](https://github.com/yzliu84/RoboVerify#benchmarks)
