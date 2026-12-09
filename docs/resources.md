@@ -1,6 +1,6 @@
 # Benchmarks and code
 
-[Home](../README.md) · [Paper index](../PAPERS.md) · [Community impact](community.md)
+[Home](../README.md) · [Paper index](../README.md#papers) · [Community impact](community.md)
 
 ## Benchmarks
 

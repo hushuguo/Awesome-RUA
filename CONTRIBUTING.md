@@ -4,7 +4,7 @@
 
 ## Add a paper
 
-1. Check for duplicates in the [paper index](PAPERS.md) by arXiv ID, DOI, or title.
+1. Check for duplicates in the [README paper index](README.md#papers) by arXiv ID, DOI, or title.
 2. Verify the title and date against arXiv, the proceedings, or the authors' project page. Use the first arXiv submission date and add the published version under Resources when available. For work published without an arXiv record, use the publication date and name the source in Resources.
 3. Use one sentence to describe how the work handles observations, action interfaces, execution feedback, post-training, or evaluation. Insert the entry in reverse chronological order within its section.
 4. Link to the authors' public code or project page. Use `—` when you have no verified resource to link. List code, model weights, data, and reproduction requirements separately where relevant.
@@ -23,7 +23,7 @@
 
 The scan runs on Mondays at 09:23 Beijing time. It searches the last 14 days of arXiv's Robotics category for robot-use agents, agentic robotics, and code-as-policy terms. It skips IDs in the index and in recent PRs from the scan, including closed ones.
 
-When the scan finds candidates, it opens a pull request with new entries under **arXiv updates** for the corresponding year. Check the papers, remove out-of-scope entries, and add contribution summaries and verified resource links before merging. Move entries to another section when useful.
+When the scan finds candidates, it opens a pull request with new README entries under **arXiv updates** for the corresponding year. Check the papers, remove out-of-scope entries, and add contribution summaries and verified resource links before merging. Move entries to another section when useful.
 
 To see the candidates without opening a pull request, run **Weekly arXiv scan** from the Actions tab with **Preview** enabled. [Workflow](.github/workflows/arxiv.yml)
 

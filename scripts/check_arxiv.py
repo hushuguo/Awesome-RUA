@@ -29,8 +29,10 @@ TOPIC = re.compile(
     re.IGNORECASE,
 )
 ARXIV_LINK = re.compile(r"https?://arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?\b")
-YEAR_HEADING = re.compile(r"(?m)^## (\d{4})$")
-INBOX_HEADING = "### arXiv updates"
+INDEX_START = "<!-- BEGIN PAPER INDEX -->\n"
+INDEX_END = "<!-- END PAPER INDEX -->"
+YEAR_HEADING = re.compile(r"(?m)^### (\d{4})$")
+INBOX_HEADING = "#### arXiv updates"
 TABLE_HEADER = (
     "| First submission | Paper | Contribution | Resources |\n"
     "| --- | --- | --- | --- |\n"
@@ -116,7 +118,7 @@ def add_rows(index, papers):
     for paper in papers:
         by_year[paper.submitted.year].append(paper.row())
 
-    intro, *blocks = re.split(r"(?m)(?=^## \d{4}$)", index)
+    intro, *blocks = re.split(r"(?m)(?=^### \d{4}$)", index)
     sections = {}
     for block in blocks:
         heading = YEAR_HEADING.match(block)
@@ -143,7 +145,15 @@ def add_rows(index, papers):
         navigation = " · ".join(f"[{year}](#{year})" for year in years)
         intro = re.sub(r"(?m)^\[\d{4}\]\(#\d{4}\)(?: · \[\d{4}\]\(#\d{4}\))*$",
                        navigation, intro, count=1)
-    return (intro + "".join(f"## {year}{sections[year]}" for year in years)).rstrip() + "\n"
+    return (intro + "".join(f"### {year}{sections[year]}" for year in years)).rstrip() + "\n"
+
+
+def split_readme(readme):
+    before, start, remainder = readme.partition(INDEX_START)
+    index, end, after = remainder.partition(INDEX_END)
+    if not start or not end:
+        raise ValueError("README.md is missing its paper index markers.")
+    return before + start, index, end + after
 
 
 def main():
@@ -151,8 +161,8 @@ def main():
     parser.add_argument("--prior-prs", required=True, type=Path, help="JSON array of earlier PR bodies")
     parser.add_argument("--pr-body", required=True, type=Path)
     args = parser.parse_args()
-    index_path = Path("PAPERS.md")
-    index = index_path.read_text(encoding="utf-8")
+    readme_path = Path("README.md")
+    before, index, after = split_readme(readme_path.read_text(encoding="utf-8"))
     prior = json.loads(args.prior_prs.read_text(encoding="utf-8"))
     seen = set(ARXIV_LINK.findall(index + "\n" + "\n".join(prior)))
     end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
@@ -167,11 +177,12 @@ def main():
         return
 
     candidates.sort(key=lambda paper: (paper.submitted, paper.identifier), reverse=True)
-    index_path.write_text(add_rows(index, candidates), encoding="utf-8", newline="\n")
+    readme = before + add_rows(index, candidates) + "\n" + after
+    readme_path.write_text(readme, encoding="utf-8", newline="\n")
     lines = [
         f"This scan found {len(candidates)} arXiv candidates in cs.RO over the past 14 days.",
         "",
-        "Review the candidates in `PAPERS.md`. Remove papers outside the scope of this list.",
+        "Review the candidates in the README paper index. Remove papers outside the scope of this list.",
         "Add a contribution summary and verified resource links for papers you accept.",
         "",
         *(f"- {paper.submitted.date()} · [arXiv:{paper.identifier}]({paper.url})" for paper in candidates),

@@ -50,12 +50,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- PAPERS.md; then
+          if git diff --quiet -- README.md; then
             exit 0
           fi
           branch="automation/arxiv-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git switch -c "$branch"
-          git add -- PAPERS.md
+          git add -- README.md
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -m "Propose new arXiv papers"

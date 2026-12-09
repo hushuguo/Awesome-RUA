@@ -1,6 +1,6 @@
 # Foundations and selected papers
 
-[Home](../README.md) · [Paper index](../PAPERS.md) · [Community impact](community.md)
+[Home](../README.md) · [Paper index](../README.md#papers) · [Community impact](community.md)
 
 These nine studies trace how robot-use agents choose and execute actions, from selecting predefined skills to writing programs or learning to predict poses.
 
