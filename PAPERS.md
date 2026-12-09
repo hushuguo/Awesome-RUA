@@ -8,6 +8,24 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 
 ## 2026
 
+### arXiv updates
+
+| First submission | Paper | Contribution | Resources |
+| --- | --- | --- | --- |
+| 2026-12-08 | [FlashRUA: Fast and Safe Robot-Use Agents via Action--Stop Decoupling](https://arxiv.org/abs/2612.13580) | Separates motion execution from visual stop monitoring so a coding agent can reuse short action programs and interrupt them when needed. | — |
+| 2026-12-08 | [Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents](https://arxiv.org/abs/2612.13193) | Uses execution feedback to refine a coding agent's instructions and tools with fixed model weights, then packages them as reusable skills. | [Project](https://robota-ai.github.io/robota-rsi/) |
+| 2026-12-08 | [Kinex: One Self-Improving Agent for Every Robot](https://arxiv.org/abs/2612.12448) | Connects coding agents to robots through ROS 2 and turns interaction experience into reusable skills or standalone control programs. | [Project](https://kinex-agent.org/) · [Code](https://github.com/stacx-lab/kinex) |
+| 2026-12-07 | [ToaSt: Touch as a State for Agentic Robot Manipulation](https://arxiv.org/abs/2612.10533) | Converts tactile images into compact physical states that a vision-language model or generated policy can use during manipulation. | — |
+| 2026-12-04 | [Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics](https://arxiv.org/abs/2612.06920) | Uses simulated bicycle riding to isolate the effect of control deadlines and compare direct model control, generated controllers, and a PPO policy. | [Project](https://by-crux.github.io/thinking-faster/) · [Code](https://github.com/By-Crux/thinking-faster) |
+| 2026-12-04 | [SpecMotion: Toward Open-Ended Robot Motion Control](https://arxiv.org/abs/2612.06860) | Lets a vision-language model specify motion objectives and constraints, then revise them when local adjustments no longer improve execution. | — |
+| 2026-12-02 | [What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment](https://arxiv.org/abs/2612.02930) | Tests 21 open-weight models and shows how privileged observations, silent failures, and evaluation bugs complicate the interpretation of code-as-policy success rates. | [Project](https://forall-labs.github.io/OpenCaP/) · [Code](https://github.com/forall-labs/OpenCaP) |
+| 2026-12-01 | [Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning](https://arxiv.org/abs/2612.02557) | Trains open-weight agents to predict end-effector actions using simulation reinforcement learning and distillation, then evaluates transfer to physical robots. | [Project](https://molinx.com/research/neso/) · [Code](https://github.com/molinx-ai/Neso) |
+| 2026-12-01 | [RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents](https://arxiv.org/abs/2612.02012) | Generates simulated escape rooms and validates their solutions through symbolic planning and physical simulation to assess long-horizon robot use. | [Project](https://fudancvl.github.io/robotics/roboescape/) · [Code](https://github.com/FudanCVL/RoboEscape) |
+| 2026-11-30 | [RoboVerify: A Self-Verification Framework for Agentic Robotics](https://arxiv.org/abs/2611.40769) | Uses geometric evidence to verify candidate actions when a tool-using agent takes over after a learned manipulation policy fails. | [Project](https://roboverify.github.io/) · [Code](https://github.com/yzliu84/RoboVerify) |
+| 2026-11-28 | [Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632) | Compiles a manipulation plan from a human demonstration into a local program that uses tactile feedback to monitor contact and adjust motion. | [Project](https://iairplane.github.io/tactile_agent_page/) |
+| 2026-11-27 | [RoboMite: Benchmarking Agentic Robots in Multi-Turn Manipulation with Cross-Task Dependencies](https://arxiv.org/abs/2611.37041) | Tests multi-turn manipulation tasks where later actions depend on observations, outcomes, or user preferences learned in earlier turns. | — |
+| 2026-11-27 | [Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents](https://arxiv.org/abs/2611.36808) | Has a coding agent build an executable task model that predicts subgoal outcomes and helps detect failures and recover during execution. | — |
+
 ### Inference and execution feedback
 
 | First submission | Paper | Contribution | Resources |
