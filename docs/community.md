@@ -1,20 +1,20 @@
-# 社区影响力
+# Community impact
 
-[返回首页](../README.md) · [经典与代表作](classics.md) · [评测与代码](resources.md)
+[Home](../README.md) · [Foundations and selected papers](classics.md) · [Benchmarks and code](resources.md)
 
-查看一项工作的使用情况时，可以结合正式引用、可查的后续实验和公开实现关注度。引用量受发表时间和数据库覆盖影响。Stars 表示仓库关注，Forks 包含各种分叉用途。两项 GitHub 数字都只对应具体仓库。对刚发布的预印本，优先记录开放资源和独立采用证据。
+Look at citations, documented use in follow-up experiments, and activity around public implementations. Citation counts depend on publication age and database coverage. Stars reflect interest in a repository, and forks can have many uses. For recent preprints, open resources and independent use are often the first evidence available.
 
-## 采用实例
+## Use in follow-up studies
 
-- **CaP-Bench 进入原生 ROS 2 路线的评测。** OpenRUA 直接使用 CaP-Bench 测试零样本操作，与其在 LIBERO-PRO 上的评测一起报告。[CaP-X](https://arxiv.org/abs/2603.22435) · [OpenRUA](https://arxiv.org/abs/2610.02459)
-- **RoboDojo 成为接口消融平台。** RoboProbe 在 RoboDojo 上测试通用模型直接生成动作。JustRUA 以官方接口为起点，继续分析观测历史、动作时长和场景几何。基准使用方式可追溯到各报告的设置与任务范围。[RoboDojo](https://arxiv.org/abs/2607.04434) · [RoboProbe](https://arxiv.org/abs/2609.24170) · [JustRUA](https://arxiv.org/abs/2611.16009)
-- **LIBERO-PRO 用于两类泛化实验。** OpenRUA 用它评估现成 coding agent。PEAR 用它评估仿真后训练模型对任务变化的适应。两篇都报告了基于该基准的实验，便于追踪不同方法怎样定义泛化。[LIBERO-PRO](https://arxiv.org/abs/2510.03827) · [OpenRUA](https://arxiv.org/abs/2610.02459) · [PEAR](https://arxiv.org/abs/2611.18562)
+- **CaP-Bench for native ROS 2 evaluation.** OpenRUA uses CaP-Bench to test zero-shot manipulation and reports those results alongside its LIBERO-PRO evaluation. [CaP-X](https://arxiv.org/abs/2603.22435) · [OpenRUA](https://arxiv.org/abs/2610.02459)
+- **RoboDojo for action-interface ablations.** RoboProbe uses RoboDojo to test whether a general-purpose model can generate actions directly. JustRUA starts with the official interface and varies observation history, action duration, and scene geometry. Check each report for its experiment settings and task coverage. [RoboDojo](https://arxiv.org/abs/2607.04434) · [RoboProbe](https://arxiv.org/abs/2609.24170) · [JustRUA](https://arxiv.org/abs/2611.16009)
+- **LIBERO-PRO for two approaches to generalization.** OpenRUA evaluates an off-the-shelf coding agent, while PEAR uses the same benchmark to test how simulation post-training helps a model adapt to task changes. The reports show how each approach defines and measures generalization. [LIBERO-PRO](https://arxiv.org/abs/2510.03827) · [OpenRUA](https://arxiv.org/abs/2610.02459) · [PEAR](https://arxiv.org/abs/2611.18562)
 
-## GitHub 快照
+## GitHub snapshot
 
-数据取自 GitHub REST API，采集于 **2026-12-09（北京时间）**。每行链接指向对应仓库或 API 响应。
+Counts were collected from the GitHub REST API on **2026-12-09 (Beijing time)**. Each row links to the repository and its API record.
 
-| 仓库 | Stars | Forks | 来源 |
+| Repository | Stars | Forks | Source |
 | --- | ---: | ---: | --- |
 | [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) | 2,602 | 535 | [API](https://api.github.com/repos/Lifelong-Robot-Learning/LIBERO) |
 | [PEAR](https://github.com/mit-han-lab/pear) | 1,240 | 74 | [API](https://api.github.com/repos/mit-han-lab/pear) |
@@ -28,11 +28,11 @@
 | [OpenRUA](https://github.com/terminalworld/OpenRUA) | 96 | 3 | [API](https://api.github.com/repos/terminalworld/OpenRUA) |
 | [Agent as Policy](https://github.com/agent-as-policy-2026/agent-as-policy) | 66 | 4 | [API](https://api.github.com/repos/agent-as-policy-2026/agent-as-policy) |
 
-## OpenAlex 引用快照
+## OpenAlex citation snapshot
 
-**2026-12-09（北京时间）**读取各条目的 `cited_by_count`。使用对应 arXiv DOI 定位记录，Code as Policies 使用 ICRA DOI。同一作品的版本数值只取下列记录，每行链接提供可复查的作品 ID。
+The citation counts are the OpenAlex `cited_by_count` values collected on **2026-12-09 (Beijing time)**. Records were matched by arXiv DOI, except Code as Policies, which uses its ICRA DOI. Each count comes from the linked OpenAlex record.
 
-| 工作 | 引用量 | 来源 |
+| Work | Citations | Source |
 | --- | ---: | --- |
 | SayCan | 4,222 | [OpenAlex](https://openalex.org/W4224912544) |
 | Code as Policies | 2,815 | [OpenAlex](https://openalex.org/W4383097638) |

@@ -1,26 +1,26 @@
-# 贡献指南
+# Contributing
 
-[返回首页](README.md)
+[Home](README.md)
 
-## 补充论文
+## Add a paper
 
-1. 在 [论文索引](PAPERS.md) 中用 arXiv ID、DOI 或标题查重。
-2. 从 arXiv、会议论文集或作者项目页核对标题与来源。按首次 arXiv 提交日期归档。已有正式发表版本时，在附加资料栏补充链接。只有正式发表入口的论文可用该版本的公开日期，并在同一栏写明来源。
-3. 用一句话说明论文怎样处理机器人观测、动作接口、执行反馈、后训练或评测。同一主题内按日期倒序插入。
-4. 添加作者公开的代码或项目页。如果没有找到可核对的附加资料，使用 `—`。代码仓库、模型权重、数据和复现所需环境可分别注明。
+1. Check for duplicates in the [paper index](PAPERS.md) by arXiv ID, DOI, or title.
+2. Verify the title and date against arXiv, the proceedings, or the authors' project page. Use the first arXiv submission date and add the published version under Resources when available. For work published without an arXiv record, use the publication date and name the source in Resources.
+3. Use one sentence to describe how the work handles observations, action interfaces, execution feedback, post-training, or evaluation. Insert the entry in reverse chronological order within its section.
+4. Link to the authors' public code or project page. Use `—` when you have no verified resource to link. List code, model weights, data, and reproduction requirements separately where relevant.
 
-| 首次提交 | 论文 | 贡献 | 附加资料 |
+| First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
-| 2026-12-03 | [Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301) | 用 Push-T 示例解释如何连接语言模型、观测、工具和控制接口。 | [代码](https://github.com/VT-Collab/agentic-tutorial) |
+| 2026-12-03 | [Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301) | Uses a Push-T example to show how to connect a language model to observations, tools, and a controller. | [Code](https://github.com/VT-Collab/agentic-tutorial) |
 
-## 补充导读或社区证据
+## Add reading notes or evidence of follow-up use
 
-- 代表作导读写清输入、决策接口、执行反馈和证据适用的实验条件。[经典与代表作](docs/classics.md)
-- 作者文章或技术报告提供作者、日期、原文和一个值得追踪的技术问题。[博客和技术报告](docs/blogs.md)
-- 更新影响力快照时记录采集日期、字段和来源。添加采用实例时标明后续工作实际使用了哪项接口、基准、代码或数据。[社区影响力](docs/community.md)
+- For a selected paper, describe the inputs, decision interface, execution feedback, and experiment settings. [Foundations and selected papers](docs/classics.md)
+- For a blog or technical report, provide the authors, date, original link, and a technical question the article helps answer. [Blogs and technical reports](docs/blogs.md)
+- When updating a snapshot, record the collection date, fields, and sources. When adding an example of follow-up use, state which interface, benchmark, code, or data the later work used. [Community impact](docs/community.md)
 
-## 收录范围
+## Scope
 
-收录让语言模型或视觉语言模型参与机器人观测、动作决策和执行反馈的工作。也收录直接相关的前序方法、训练方法、开源实现和评测。能核对日期和来源的 arXiv 预印本可直接入库。编辑选择导读时，参考技术代表性、后续使用和可读性。
+The index covers work in which language or vision-language models take part in robot observation, action selection, and execution feedback. It also includes related foundations, training methods, open-source implementations, and benchmarks. arXiv preprints are eligible if their source and date can be checked. The notes highlight work for its technical contribution, documented use, and readability.
 
-首版于 2026-12-09 从相关清单、arXiv 作者论文、会议论文集和项目页交叉核对。用于定位候选论文的关键词包括 `robot-use agents`、`code as policies robotics`、`robot-use agents benchmark harness`，并按基准与代表工作名称追查。首版属于精选书目，覆盖的年份和主题见论文索引。
+The first edition was checked on 2026-12-09 using arXiv, proceedings, and author project pages. Search terms included `robot-use agents`, `code as policies robotics`, and `robot-use agents benchmark harness`. Searches by benchmark and paper name supplied further entries. The paper index lists the years and topics covered.
