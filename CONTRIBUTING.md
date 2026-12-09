@@ -19,6 +19,14 @@
 - For a blog or technical report, provide the authors, date, original link, and a technical question the article helps answer. [Blogs and technical reports](docs/blogs.md)
 - When updating a snapshot, record the collection date, fields, and sources. When adding an example of follow-up use, state which interface, benchmark, code, or data the later work used. [Community impact](docs/community.md)
 
+## Review weekly arXiv candidates
+
+The scan runs on Mondays at 09:23 Beijing time. It searches the last 14 days of arXiv's Robotics category for robot-use agents, agentic robotics, and code-as-policy terms. It skips IDs in the index and in recent PRs from the scan, including closed ones.
+
+When the scan finds candidates, it opens a pull request with new entries under **arXiv updates** for the corresponding year. Check the papers, remove out-of-scope entries, and add contribution summaries and verified resource links before merging. Move entries to another section when useful.
+
+To see the candidates without opening a pull request, run **Weekly arXiv scan** from the Actions tab with **Preview** enabled. [Workflow](.github/workflows/arxiv.yml)
+
 ## Scope
 
 The index covers work in which language or vision-language models take part in robot observation, action selection, and execution feedback. It also includes related foundations, training methods, open-source implementations, and benchmarks. arXiv preprints are eligible if their source and date can be checked. The notes highlight work for its technical contribution, documented use, and readability.

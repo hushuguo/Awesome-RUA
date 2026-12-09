@@ -1,0 +1,65 @@
+name: Weekly arXiv scan
+
+on:
+  schedule:
+    - cron: '23 1 * * 1' # Monday at 09:23 in Beijing
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Preview matching papers without opening a pull request
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: arxiv-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_REPO: ${{ github.repository }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Find new candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method GET "repos/$GH_REPO/pulls" -f state=all -f per_page=100 \
+            --jq 'map(select(.user.login == "github-actions[bot]" and .head.repo.full_name == .base.repo.full_name and (.head.ref | startswith("automation/arxiv-"))) | .body // "")' \
+            > "$RUNNER_TEMP/arxiv-pr-bodies.json"
+          python3 scripts/check_arxiv.py \
+            --prior-prs "$RUNNER_TEMP/arxiv-pr-bodies.json" \
+            --pr-body "$RUNNER_TEMP/arxiv-pr.md"
+          if test -f "$RUNNER_TEMP/arxiv-pr.md"; then
+            cat "$RUNNER_TEMP/arxiv-pr.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No new arXiv candidates." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open a pull request
+        if: github.event_name == 'schedule' || inputs.preview == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- PAPERS.md; then
+            exit 0
+          fi
+          branch="automation/arxiv-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add -- PAPERS.md
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Propose new arXiv papers"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --repo "$GH_REPO" --base "$BASE_BRANCH" --head "$branch" \
+            --title "Add arXiv paper candidates ($(date -u +%F))" \
+            --body-file "$RUNNER_TEMP/arxiv-pr.md"
