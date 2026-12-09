@@ -1,0 +1,25 @@
+name: Share a reproduction
+description: Report what happened when you tried a paper, benchmark, or demo.
+title: "Reproduction: "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Paper or project
+      description: Link to the work you tried.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Include the model, code revision, task or split, simulator or robot, and trial count.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: Share the outcome and the most informative step. Link to logs, a trace, or a video if available.
+    validations:
+      required: true

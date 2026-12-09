@@ -1,43 +1,46 @@
-# Awesome RUA
+# Awesome RUA [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![CC0 1.0](https://img.shields.io/badge/license-CC0%201.0-lightgrey)](LICENSE)
+![A robotic arm grips an orange cube on a calibration mat in a workshop.](assets/robot-workbench.jpg)
 
-A curated list of papers, research blogs, code, and benchmarks for robot-use agents (RUAs).
+A field guide to **robot-use agents**. Follow the loop from what a robot sees, to what the model tells it to do, to what happens when the action succeeds or fails.
 
-A robot-use agent uses a robot as a tool. It reads images, robot state, and execution feedback, then chooses its next action by calling a skill, writing code, or predicting a pose. This list focuses on the observation, decision, and feedback loop in manipulation. It also covers earlier work on skill selection, code as policy, and spatial constraints, as well as vision-language-action (VLA) models used inside an agent or as evaluation baselines. [Phillip Isola's introduction to robot-use agents](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html)
+[Start here](#start-here) · [Papers](#papers) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Contribute](#contributing-and-license)
 
-## Recent updates
+## Start here
 
+- **Understand the loop.** Read Phillip Isola's short essay, then follow how an agent turns an instruction into an executable program. [Robot-use agents](docs/blogs.md#robot-use-agents) · [Code as Policies](docs/classics.md#code-as-policies)
+- **Try one episode.** Follow a simulated Push-T task and trace how observations, tool calls, and feedback affect the next action. [Workbench](docs/workbench.md#watch-the-policy-make-a-decision)
+- **Compare two results.** Start with the benchmark, then check what each agent can see, which tools it gets, and how long it has to act. [Evaluation guide](docs/evaluation.md) · [Benchmark finder](docs/resources.md#benchmarks)
+
+## Editor's picks
+
+| Read | What to look for |
+| --- | --- |
+| **Code as Policies** | Read a generated program to see which parts of the task the model specifies and which parts the robot API already handles. [Reading notes](docs/classics.md#code-as-policies) |
+| **Thinking Faster** | A simulated robot tries to ride a bicycle. Watch what happens when the control clock keeps running while the model thinks. [Project write-up](docs/blogs.md#thinking-faster) |
+| **When skill improvements stop compounding** | The robot learns useful skills, yet the full task still fails. Follow where the evidence stops reaching the stages that need it. [Reading notes](docs/classics.md#when-skill-improvements-stop-compounding) |
+
+## Contents
+
+| Looking for | Go to |
+| --- | --- |
+| The complete research list | [Papers by year and topic](#papers) |
+| A closer read of influential designs | [Foundations and selected papers](docs/classics.md) |
+| Author essays and experiments | [Blogs and technical reports](docs/blogs.md) |
+| A trace to inspect or an experiment to try | [Workbench](docs/workbench.md) |
+| Code, simulators, or evaluation tasks | [Benchmarks and code](docs/resources.md) |
+| How to make a fair comparison | [Evaluation guide](docs/evaluation.md) |
+| What later studies actually adopted | [Community impact](docs/community.md) |
+
+<details>
+<summary>Update log</summary>
+
+- **2026-12-09** Opened the workbench and added short reading routes to the homepage. [Workbench](docs/workbench.md)
 - **2026-12-09** Added 11 papers on task planning, skill reuse, and evaluation. [Evaluation guide](docs/evaluation.md)
 - **2026-12-09** Added 13 papers from the first weekly arXiv scan. [arXiv updates](#arxiv-updates)
 - **2026-12-09** Launched the paper index with work from 2022 to 2026.
 
-### Reading highlights
-
-- **e2RUA** (December 7) pairs questions about model capabilities with bimanual execution in the same episode to identify gaps between understanding and action. [arXiv](https://arxiv.org/abs/2612.10501)
-- **Fast-RUA** (December 3) uses 3D perception tools and post-training in simulation to reduce tool-call latency for a locally run model. [arXiv](https://arxiv.org/abs/2612.06021)
-- **Agentic Policies: A Tutorial** (December 3) uses Push-T to show how observations, tools, and a runtime fit together in an agentic policy. [arXiv](https://arxiv.org/abs/2612.06301)
-
-## Contents
-
-- [Papers](#papers) by year, with topic tables for 2026.
-- [Start here](#start-here) for a reading path through the field.
-- [Foundations and selected papers](docs/classics.md) explains each study's action interface, feedback loop, and experimental setting.
-- [Blogs and technical reports](docs/blogs.md) covers research essays, experiments, and engineering write-ups.
-- [Benchmarks and code](docs/resources.md) lists simulation and physical-robot benchmarks alongside open-source implementations.
-- [Evaluation guide](docs/evaluation.md) covers benchmark selection, comparable runs, and reporting.
-- [Community impact](docs/community.md) tracks GitHub stars and forks, OpenAlex citation counts, and documented use in follow-up studies.
-- [Contributing and license](#contributing-and-license)
-
-## Start here
-
-| Question | Suggested reading |
-| --- | --- |
-| What does it mean to use a robot as a tool? | [Phillip Isola's essay](docs/blogs.md#robot-use-agents) |
-| How did language models go from selecting skills to writing control programs? | [SayCan](docs/classics.md#saycan) · [Inner Monologue](docs/classics.md#inner-monologue) · [Code as Policies](docs/classics.md#code-as-policies) · [VoxPoser](docs/classics.md#voxposer) |
-| How do robot-use agents adapt to feedback or learn to control robots? | [Agent as Policy](docs/classics.md#agent-as-policy) · [OpenRUA](docs/classics.md#openrua) · [PEAR](docs/classics.md#pear) |
-| What can a robot carry over to the next task? | [ASPIRE](docs/classics.md#aspire) · [When skill improvements stop compounding](docs/classics.md#when-skill-improvements-stop-compounding) |
-| Where can I find papers, implementations, and benchmarks? | [Paper index](#papers) · [Benchmarks and code](docs/resources.md) |
+</details>
 
 ## Papers
 
@@ -45,7 +48,7 @@ A robot-use agent uses a robot as a tool. It reads images, robot state, and exec
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023) · [2022](#2022)
 
-Papers are listed by their first arXiv submission date. Each work has one entry, with a publication link under Resources when available. The summaries describe the authors' reported contributions. Entries from 2022 to 2025 cover earlier methods and widely used benchmarks.
+Use the year links to browse. Dates refer to the first arXiv submission, and the Resources column points to official code, project pages, or published versions where available.
 
 ### 2026
 
@@ -172,6 +175,8 @@ Papers are listed by their first arXiv submission date. Each work has one entry,
 
 ## Contributing and license
 
-Contributions are welcome, including papers, code links, reproductions on physical robots, and evidence of follow-up use. See the [contributing guide](CONTRIBUTING.md).
+Found a paper that explains a missing piece, or did a published run behave differently on your setup? A short note with the source or a trace helps the next reader.
+
+[Suggest a paper](https://github.com/hushuguo/Awesome-RUA/issues/new?template=paper.yml) · [Share a reproduction](https://github.com/hushuguo/Awesome-RUA/issues/new?template=reproduction.yml) · [Contributing guide](CONTRIBUTING.md)
 
 The original notes and listings use [CC0 1.0](LICENSE). External papers, code, and images retain their own licenses.

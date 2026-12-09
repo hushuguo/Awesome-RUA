@@ -2,6 +2,8 @@
 
 [Home](README.md)
 
+A useful contribution can be a single link with a reason to read it. Tell the next reader what the work helps them understand, reproduce, or compare.
+
 ## Add a paper
 
 You can suggest a paper through the [paper issue form](https://github.com/hushuguo/Awesome-RUA/issues/new?template=paper.yml) or submit a pull request.
@@ -22,6 +24,10 @@ Run `python -B scripts/check_catalog.py` from the repository root to check dates
 - For a selected paper, describe the inputs, decision interface, execution feedback, and experiment settings. [Foundations and selected papers](docs/classics.md)
 - For a blog or technical report, provide the authors, date, original link, and a technical question the article helps answer. [Blogs and technical reports](docs/blogs.md)
 - When updating a snapshot, record the collection date, fields, and sources. When adding an example of follow-up use, state which interface, benchmark, code, or data the later work used. [Community impact](docs/community.md)
+
+## Share a reproduction
+
+Record what you ran, the outcome, and one observation that would help someone repeat the run. The result can be a successful reproduction or a failure worth understanding. [Run record](docs/evaluation.md#record-a-run) · [Reproduction issue form](https://github.com/hushuguo/Awesome-RUA/issues/new?template=reproduction.yml)
 
 ## Review weekly arXiv candidates
 

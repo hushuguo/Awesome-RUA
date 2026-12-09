@@ -1,6 +1,12 @@
 # Benchmarks and code
 
-[Home](../README.md) · [Paper index](../README.md#papers) · [Evaluation guide](evaluation.md) · [Community impact](community.md)
+[Home](../README.md) · [Workbench](workbench.md) · [Paper index](../README.md#papers) · [Evaluation guide](evaluation.md)
+
+| Start with | Good first stop |
+| --- | --- |
+| A browser | Read the Push-T loop and inspect one published failure trace. [Workbench](workbench.md) |
+| A simulator | Pick a benchmark that matches your question, then try one episode with its reference configuration. [Benchmark finder](#benchmarks) · [Evaluation guide](evaluation.md) |
+| The robot interface | Inspect how OpenRUA and Kinex represent observations, device commands, and reusable skills. [Implementations](#open-source-implementations) |
 
 ## Benchmarks
 

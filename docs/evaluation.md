@@ -1,6 +1,6 @@
 # Evaluating robot-use agents
 
-[Home](../README.md) · [Paper index](../README.md#papers) · [Benchmarks and code](resources.md)
+[Home](../README.md) · [Paper index](../README.md#papers) · [Benchmarks and code](resources.md) · [Workbench](workbench.md)
 
 ## Choose a benchmark that isolates your question
 
