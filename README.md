@@ -13,19 +13,7 @@
 <details>
 <summary>View the robot-use loop</summary>
 
-```mermaid
-flowchart TB
-  accTitle: The robot-use loop
-  accDescr: A goal goes to the agent, which acts through an interface. The robot returns observations so the agent can decide again.
-  goal([Task goal]) --> agent["Language or vision-language agent"]
-  agent -->|"Choose or revise"| api["Robot interface: tools, code, or skills"]
-  api --> robot["Robot + low-level controller"]
-  robot -.->|"Camera, contact, or task feedback"| agent
-  classDef decision fill:#e1efff,stroke:#3b6ca8,color:#142a44
-  classDef execute fill:#e4f5ec,stroke:#367457,color:#12392a
-  class agent decision
-  class api,robot execute
-```
+<img src="assets/rua-loop.svg" width="600" height="350" alt="A task goes to a language or vision-language agent. The agent chooses or revises actions through tools, code, or skills. The robot executes and returns sensor or task feedback.">
 
 </details>
 
@@ -43,19 +31,7 @@ We list agents that use a robot interface to choose, execute, or revise actions,
 <details>
 <summary>View how RUA, VLA, and world models relate</summary>
 
-```mermaid
-flowchart TB
-  accTitle: RUA and related concepts
-  accDescr: RUA is an embodied AI approach. It can call VLA and WAM policies, query world models, or run generated code.
-  embodied["Embodied AI · the broader field"] -->|"One approach"| rua["RUA · decides and supervises"]
-  rua -->|"Call as skill"| policy["VLA / WAM<br/>Produce robot actions"]
-  rua -->|"Query for a forecast"| world["World model<br/>Predict a future state"]
-  rua -->|"Use as an interface"| code["Code as Policies<br/>Run generated programs"]
-  classDef decision fill:#e1efff,stroke:#3b6ca8,color:#142a44
-  classDef component fill:#e4f5ec,stroke:#367457,color:#12392a
-  class rua decision
-  class policy,world,code component
-```
+<img src="assets/rua-concepts.svg" width="600" height="278" alt="A RUA is an approach within embodied AI. It may call a VLA or WAM for actions, query a world model for predictions, or run generated policy code.">
 
 </details>
 
@@ -66,29 +42,7 @@ Sources: [RT-2 (VLA)](https://arxiv.org/abs/2307.15818) · [World Models](https:
 <details>
 <summary>View the three technical paths</summary>
 
-```mermaid
-flowchart TB
-  accTitle: Three technical paths for robot-use agents
-  accDescr: The agent can pick motion targets directly, write a feedback program, or delegate a skill to a VLA or WAM. Each path still uses a low-level controller.
-  subgraph direct["1 · Direct motion"]
-    direction LR
-    d["Agent chooses<br/>motion targets"] --> dc["Fixed controller executes"]
-  end
-  subgraph program["2 · Code as interface"]
-    direction LR
-    p["Agent writes<br/>a program"] --> pc["Program reads sensors<br/>and commands the robot"]
-  end
-  subgraph skills["3 · Hierarchical skills"]
-    direction LR
-    h["Agent selects<br/>a subgoal"] --> hh["Harness calls<br/>a skill"] --> hc["VLA / WAM<br/>executes"]
-  end
-  direct ~~~ program
-  program ~~~ skills
-  classDef decision fill:#e1efff,stroke:#3b6ca8,color:#142a44
-  classDef execute fill:#e4f5ec,stroke:#367457,color:#12392a
-  class d,p,h decision
-  class dc,pc,hc execute
-```
+<img src="assets/rua-technical-paths.svg" width="600" height="348" alt="In direct motion the agent picks motion targets and a controller executes them. With generated code a program reads sensors and commands the robot. In hierarchical control a harness calls a VLA or WAM skill for the agent's subgoal.">
 
 </details>
 
