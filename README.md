@@ -2,9 +2,7 @@
 
 ![A robot arm lifts a cube beside a monitor showing a task, missed-grasp feedback, and a retry with an adjusted offset.](assets/rua-workbench-agent.jpg)
 
-**A robot-use agent (RUA)** uses a language or vision-language model to turn instructions into robot actions. It calls tools or writes code, observes the result, and decides what to do next.
-
-“Put the cube in the tray.” The first grasp misses. The agent checks the camera image, shifts the gripper, and tries again.
+**Robot-use agents (RUAs)** use tools, code, or skills to operate robots and react to feedback.
 
 **[Search and filter papers ↗](https://hushuguo.github.io/Awesome-RUA/)** · [What is RUA](#what-is-a-robot-use-agent) · [Technical paths](#technical-paths) · [Recent key papers](#recent-key-papers) · [All papers](#all-papers) · [Start here](#start-here) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Evidence](docs/evidence.md) · [Contribute](#contributing-and-license)
 
@@ -12,51 +10,92 @@
 
 ### What is a robot-use agent
 
-The name **robot-use agent (RUA)** follows MIT researcher **Phillip Isola's** essay [*Robot-Use Agents*](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) (September 7, 2026). Isola framed the robot as a tool a general-purpose AI can operate, much as a computer-use agent operates a computer. The approach predates the name: Isola points to work including [SayCan](https://arxiv.org/abs/2204.01691) and [Code as Policies](https://arxiv.org/abs/2209.07753), both first posted in 2022. [OpenRUA](https://arxiv.org/abs/2610.02459) later demonstrated the idea with coding agents using native ROS 2.
+```mermaid
+flowchart TB
+  accTitle: The robot-use loop
+  accDescr: A goal goes to the agent, which acts through an interface. The robot returns observations so the agent can decide again.
+  goal([Task goal]) --> agent["Language or vision-language agent"]
+  agent -->|"Choose or revise"| api["Robot interface: tools, code, or skills"]
+  api --> robot["Robot + low-level controller"]
+  robot -.->|"Camera, contact, or task feedback"| agent
+  classDef decision fill:#e1efff,stroke:#3b6ca8,color:#142a44
+  classDef execute fill:#e4f5ec,stroke:#367457,color:#12392a
+  class agent decision
+  class api,robot execute
+```
 
-**Working definition for this list:** a language or vision-language agent uses a robot interface to choose, execute, or revise actions in response to observations. The interface may expose motion targets, executable code, or learned skills. Feedback can return to the model, be handled inside generated code, or both. For a minimal example, see the [Push-T tutorial](https://agenticpolicies.org/tutorial/).
+**Term:** [Phillip Isola, *Robot-Use Agents*](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) (September 7, 2026). **Earlier work:** [SayCan](https://arxiv.org/abs/2204.01691) and [Code as Policies](https://arxiv.org/abs/2209.07753) (2022).
 
-#### Scope
+<details>
+<summary>Scope</summary>
 
-We include robot-use systems, their interfaces, and papers that directly explain or evaluate the sense–decide–act loop. We also list a few precursors and training methods that inform that loop. For broader coverage, see [Awesome Embodied Benchmarks](https://github.com/MXITeam/awesome-embodied-benchmarks) and [Awesome VLA / VA / VLN](https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln).
+We list agents that use a robot interface to choose, execute, or revise actions, plus closely related interfaces, training methods, and benchmarks. See [Awesome Embodied Benchmarks](https://github.com/MXITeam/awesome-embodied-benchmarks) and [Awesome VLA / VA / VLN](https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln) for the broader field.
+
+</details>
 
 ### RUA versus related concepts
 
-| Concept | What it describes | Boundary with RUA |
-| --- | --- | --- |
-| Embodied AI | The broad field of agents that perceive and act in an environment. | RUA is one approach within it; an embodied policy need not use a language-model agent or a programmable interface. |
-| [Vision-language-action model (VLA)](https://arxiv.org/abs/2307.15818) | A model trained to map observations and language to robot actions or action chunks. | A standalone VLA is a policy. A RUA may call it as a skill, check the result, and decide whether to continue, retry, or switch. |
-| [World model](https://arxiv.org/abs/1803.10122) and [world-action model (WAM)](https://arxiv.org/abs/2610.07922) | A world model predicts what may happen. A WAM couples future prediction with robot action generation or selection. | Either can be a component: the agent can consult a predictor before acting or delegate execution to a WAM. The RUA label describes how the overall system operates the robot. |
-| [Code as Policies](https://arxiv.org/abs/2209.07753) | Uses model-generated programs as robot policies. | Code is one RUA interface. Other agents choose motion targets or call skills. A generated program can run on its own afterward, without a model in the execution loop. |
+```mermaid
+flowchart TB
+  accTitle: RUA and related concepts
+  accDescr: RUA is an embodied AI approach. It can call VLA and WAM policies, query world models, or run generated code.
+  embodied["Embodied AI · the broader field"] -->|"One approach"| rua["RUA · decides and supervises"]
+  rua -->|"Call as skill"| policy["VLA / WAM<br/>Produce robot actions"]
+  rua -->|"Query for a forecast"| world["World model<br/>Predict a future state"]
+  rua -->|"Use as an interface"| code["Code as Policies<br/>Run generated programs"]
+  classDef decision fill:#e1efff,stroke:#3b6ca8,color:#142a44
+  classDef component fill:#e4f5ec,stroke:#367457,color:#12392a
+  class rua decision
+  class policy,world,code component
+```
+
+Sources: [RT-2 (VLA)](https://arxiv.org/abs/2307.15818) · [World Models](https://arxiv.org/abs/1803.10122) · [OpenWAM](https://arxiv.org/abs/2610.07922). A WAM couples prediction to action; a standalone VLA or WAM need not include an agent.
 
 ### Technical paths
 
-The first design choice is **who decides the next motion at execution time**. The second is **what the system learns or caches to make later execution faster or better**.
+```mermaid
+flowchart TB
+  accTitle: Three technical paths for robot-use agents
+  accDescr: The agent can pick motion targets directly, write a feedback program, or delegate a skill to a VLA or WAM. Each path still uses a low-level controller.
+  subgraph direct["1 · Direct motion"]
+    direction LR
+    d["Agent chooses<br/>motion targets"] --> dc["Fixed controller executes"]
+  end
+  subgraph program["2 · Code as interface"]
+    direction LR
+    p["Agent writes<br/>a program"] --> pc["Program reads sensors<br/>and commands the robot"]
+  end
+  subgraph skills["3 · Hierarchical skills"]
+    direction LR
+    h["Agent selects<br/>a subgoal"] --> hh["Harness calls<br/>a skill"] --> hc["VLA / WAM<br/>executes"]
+  end
+  direct ~~~ program
+  program ~~~ skills
+  classDef decision fill:#e1efff,stroke:#3b6ca8,color:#142a44
+  classDef execute fill:#e4f5ec,stroke:#367457,color:#12392a
+  class d,p,h decision
+  class dc,pc,hc execute
+```
 
-| Path | Division of work | Examples |
-| --- | --- | --- |
-| Direct motion via tools | The model chooses motion targets or semantic action units; a fixed interpreter or conventional controller executes them. This can bypass a learned System 1 policy, but still relies on low-level robot control. | [Show-Harness](https://arxiv.org/abs/2609.10522), [Robo-Harness K1](https://arxiv.org/abs/2609.29389) |
-| Code as the control interface | The agent writes and runs programs that call sensing and motion APIs or native middleware. The program can close a fast feedback loop without asking the model at every control tick. | [OpenRUA](https://arxiv.org/abs/2610.02459), [AMP1](https://arxiv.org/abs/2611.09892) |
-| Hierarchical skill orchestration | The agent chooses a subgoal, calls a VLA, WAM, or controller through a harness, then uses feedback to decide what to do next. The skill handles high-rate execution. | [X-Harness](https://arxiv.org/abs/2611.34778), [InSync](https://arxiv.org/abs/2612.04415) |
+1. **Direct motion:** [Show-Harness](https://arxiv.org/abs/2609.10522) · [Robo-Harness K1](https://arxiv.org/abs/2609.29389)
+2. **Generated code:** [OpenRUA](https://arxiv.org/abs/2610.02459) · [AMP1](https://arxiv.org/abs/2611.09892)
+3. **Skill orchestration:** [X-Harness](https://arxiv.org/abs/2611.34778) · [InSync](https://arxiv.org/abs/2612.04415)
 
-Two ways to extend any of these paths:
-
-- **Reduce model calls or latency.** [Fast-RUA](https://arxiv.org/abs/2612.06021) trains a smaller agent to reason concisely and use 3D perception tools. [FlashRUA](https://arxiv.org/abs/2612.13580) queues short actions that a monitor can interrupt.
-- **Reuse experience.** [Robota-RSI](https://arxiv.org/abs/2612.13193) revises harness code and packages reusable skills while keeping model weights fixed. [CodeScaff](https://arxiv.org/abs/2612.16912) uses agent-written programs during training and deploys a learned visuomotor policy rather than the coding agent.
+**Across all three:** faster execution ([Fast-RUA](https://arxiv.org/abs/2612.06021), [FlashRUA](https://arxiv.org/abs/2612.13580)) · experience reuse ([Robota-RSI](https://arxiv.org/abs/2612.13193), [CodeScaff](https://arxiv.org/abs/2612.16912)).
 
 ### Recent key papers
 
-Editor's picks as of December 12, 2026. Each paper addresses a distinct design question; this is a reading list, not a leaderboard. The papers use different tasks, robots, and evaluation budgets.
+Editor's picks · December 12, 2026 · Not a ranking
 
-| First submission | Paper | Why read it |
-| --- | --- | --- |
-| 2026-12-10 | [CodeScaff](https://arxiv.org/abs/2612.16912) | **Agent to policy:** how to turn brittle generated programs into reactive visuomotor policies. |
-| 2026-12-08 | [FlashRUA](https://arxiv.org/abs/2612.13580) | **Interruptible execution:** how to run an action queue without waiting for replanning at every step. |
-| 2026-12-08 | [Robota-RSI](https://arxiv.org/abs/2612.13193) | **Harness reuse:** how to improve and transfer tools without changing foundation-model weights. |
-| 2026-12-03 | [Fast-RUA](https://arxiv.org/abs/2612.06021) | **Latency:** what dedicated 3D tools and shorter reasoning traces change for an open-weight agent. |
-| 2026-12-01 | [InSync](https://arxiv.org/abs/2612.04415) | **Execution feedback:** how to train the planner to react to what a skill actually did. |
-| 2026-11-25 | [X-Harness](https://arxiv.org/abs/2611.34778) | **Harness design:** controlled simulation studies on when the agent should call a learned policy, use a tool, or intervene. |
-| 2026-11-06 | [AMP1](https://arxiv.org/abs/2611.09892) | **Direct control:** what a generalist model can do by writing and running code, without a library of manipulation skills. |
+| Paper | Read it for |
+| --- | --- |
+| [CodeScaff](https://arxiv.org/abs/2612.16912) | Generated code → learned visuomotor policy |
+| [FlashRUA](https://arxiv.org/abs/2612.13580) | Interruptible action queues |
+| [Robota-RSI](https://arxiv.org/abs/2612.13193) | Reusable skills and harness improvement |
+| [Fast-RUA](https://arxiv.org/abs/2612.06021) | Lower latency with 3D tools and shorter reasoning |
+| [InSync](https://arxiv.org/abs/2612.04415) | Training the agent to react to skill outcomes |
+| [X-Harness](https://arxiv.org/abs/2611.34778) | When to use a tool, call a policy, or intervene |
+| [AMP1](https://arxiv.org/abs/2611.09892) | Direct manipulation with generated Python |
 
 ### All papers
 
@@ -201,6 +240,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-12** Added diagrams of the robot-use loop, related concepts, and three technical paths.
 - **2026-12-12** Added the RUA definition and its source, a comparison with related concepts, a technical map, and a recent reading shortlist.
 - **2026-12-12** Added seven papers on robot action interfaces, execution memory, and learning skills from agent-written code.
 - **2026-12-11** Added question-led reading routes and a source-backed evaluation setting filter in the Paper Explorer.
