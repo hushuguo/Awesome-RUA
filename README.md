@@ -6,47 +6,59 @@
 
 “Put the cube in the tray.” The first grasp misses. The agent checks the camera image, shifts the gripper, and tries again.
 
-**[Search and filter papers ↗](https://hushuguo.github.io/Awesome-RUA/)** · [Start here](#start-here) · [Papers](#papers) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Evidence](docs/evidence.md) · [Contribute](#contributing-and-license)
-
-## Start here
-
-| If you want to… | Start with |
-| --- | --- |
-| Understand what the model controls | Read [Code as Policies](docs/classics.md#code-as-policies), then compare its predefined APIs with the native ROS 2 workspace in [OpenRUA](docs/classics.md#openrua). |
-| Build a small example | Follow [one Push-T episode](docs/workbench.md#watch-the-policy-make-a-decision), then inspect the tool calls and inputs in the [author's tutorial](https://agenticpolicies.org/tutorial/). |
-| Check a reliability claim | Open the [evidence guide](docs/evidence.md) to separate simulations from hardware studies, then compare [silent failures](docs/workbench.md#inspect-a-failure) and recovery protocols. |
-
-### Scope
-
-The core list is about agents that use a language or vision-language model to choose robot actions through tools, programs, or a robot interface. We include adjacent foundations and benchmarks when they explain or test that loop. For broader reading, see [Awesome Embodied Benchmarks](https://github.com/MXITeam/awesome-embodied-benchmarks) and [Awesome VLA / VA / VLN](https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln).
-
-### Recent updates
-
-- **2026-12-12** Added seven papers on robot action interfaces, execution memory, and learning skills from agent-written code.
-- **2026-12-11** Added question-led reading routes and a source-backed evaluation setting filter in the Paper Explorer.
-- **2026-12-11** Added links to the authors' resources for 15 papers and sorted 13 papers from the first arXiv scan [by research topic](#2026).
-
-<details>
-<summary>Earlier updates</summary>
-
-- **2026-12-09** Added 11 papers on planning, skill reuse, and evaluation. [Evaluation guide](docs/evaluation.md)
-- **2026-12-09** Opened a workbench with a traceable Push-T episode and published failure data. [Workbench](docs/workbench.md)
-- **2026-12-09** Added a weekly arXiv review PR with human scope and resource checks. [Contribution guide](CONTRIBUTING.md#review-weekly-arxiv-candidates)
-</details>
-
-### RUA in action
-
-| Watch | What to look for |
-| --- | --- |
-| [Push-T episodes](https://agenticpolicies.org/tutorial/#episodes) | A language model uses tools to move and rotate a block. |
-| [Code as Policies](https://code-as-policies.github.io/) | Generated programs draw on a whiteboard and arrange blocks. |
-| [K1 demos](https://robo-harness.github.io/k1/#demos) | Perception overlays and tool calls in a robot harness. |
-| [Contact Harness demo](https://ntumars.github.io/ContactHarness/#demo) | USB insertion and whiteboard wiping with contact feedback. |
-| [Thinking Faster](https://by-crux.github.io/thinking-faster/#results) | Compare the simulated cyclist with the clock paused, with three seconds per decision, and in real time. |
-
-[Reading routes](docs/classics.md#reading-routes-across-years) · [Paper notes](docs/classics.md) · [Author blogs](docs/blogs.md) · [Project comparison](docs/resources.md#compare-implementations-by-interface) · [Evaluation guide](docs/evaluation.md) · [Community impact](docs/community.md)
+**[Search and filter papers ↗](https://hushuguo.github.io/Awesome-RUA/)** · [What is RUA](#what-is-a-robot-use-agent) · [Technical paths](#technical-paths) · [Recent key papers](#recent-key-papers) · [All papers](#all-papers) · [Start here](#start-here) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Evidence](docs/evidence.md) · [Contribute](#contributing-and-license)
 
 ## Papers
+
+### What is a robot-use agent
+
+The name **robot-use agent (RUA)** follows MIT researcher **Phillip Isola's** essay [*Robot-Use Agents*](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) (September 7, 2026). Isola framed the robot as a tool a general-purpose AI can operate, much as a computer-use agent operates a computer. The approach predates the name: Isola points to work including [SayCan](https://arxiv.org/abs/2204.01691) and [Code as Policies](https://arxiv.org/abs/2209.07753), both first posted in 2022. [OpenRUA](https://arxiv.org/abs/2610.02459) later demonstrated the idea with coding agents using native ROS 2.
+
+**Working definition for this list:** a language or vision-language agent uses a robot interface to choose, execute, or revise actions in response to observations. The interface may expose motion targets, executable code, or learned skills. Feedback can return to the model, be handled inside generated code, or both. For a minimal example, see the [Push-T tutorial](https://agenticpolicies.org/tutorial/).
+
+#### Scope
+
+We include robot-use systems, their interfaces, and papers that directly explain or evaluate the sense–decide–act loop. We also list a few precursors and training methods that inform that loop. For broader coverage, see [Awesome Embodied Benchmarks](https://github.com/MXITeam/awesome-embodied-benchmarks) and [Awesome VLA / VA / VLN](https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln).
+
+### RUA versus related concepts
+
+| Concept | What it describes | Boundary with RUA |
+| --- | --- | --- |
+| Embodied AI | The broad field of agents that perceive and act in an environment. | RUA is one approach within it; an embodied policy need not use a language-model agent or a programmable interface. |
+| [Vision-language-action model (VLA)](https://arxiv.org/abs/2307.15818) | A model trained to map observations and language to robot actions or action chunks. | A standalone VLA is a policy. A RUA may call it as a skill, check the result, and decide whether to continue, retry, or switch. |
+| [World model](https://arxiv.org/abs/1803.10122) and [world-action model (WAM)](https://arxiv.org/abs/2610.07922) | A world model predicts what may happen. A WAM couples future prediction with robot action generation or selection. | Either can be a component: the agent can consult a predictor before acting or delegate execution to a WAM. The RUA label describes how the overall system operates the robot. |
+| [Code as Policies](https://arxiv.org/abs/2209.07753) | Uses model-generated programs as robot policies. | Code is one RUA interface. Other agents choose motion targets or call skills. A generated program can run on its own afterward, without a model in the execution loop. |
+
+### Technical paths
+
+The first design choice is **who decides the next motion at execution time**. The second is **what the system learns or caches to make later execution faster or better**.
+
+| Path | Division of work | Examples |
+| --- | --- | --- |
+| Direct motion via tools | The model chooses motion targets or semantic action units; a fixed interpreter or conventional controller executes them. This can bypass a learned System 1 policy, but still relies on low-level robot control. | [Show-Harness](https://arxiv.org/abs/2609.10522), [Robo-Harness K1](https://arxiv.org/abs/2609.29389) |
+| Code as the control interface | The agent writes and runs programs that call sensing and motion APIs or native middleware. The program can close a fast feedback loop without asking the model at every control tick. | [OpenRUA](https://arxiv.org/abs/2610.02459), [AMP1](https://arxiv.org/abs/2611.09892) |
+| Hierarchical skill orchestration | The agent chooses a subgoal, calls a VLA, WAM, or controller through a harness, then uses feedback to decide what to do next. The skill handles high-rate execution. | [X-Harness](https://arxiv.org/abs/2611.34778), [InSync](https://arxiv.org/abs/2612.04415) |
+
+Two ways to extend any of these paths:
+
+- **Reduce model calls or latency.** [Fast-RUA](https://arxiv.org/abs/2612.06021) trains a smaller agent to reason concisely and use 3D perception tools. [FlashRUA](https://arxiv.org/abs/2612.13580) queues short actions that a monitor can interrupt.
+- **Reuse experience.** [Robota-RSI](https://arxiv.org/abs/2612.13193) revises harness code and packages reusable skills while keeping model weights fixed. [CodeScaff](https://arxiv.org/abs/2612.16912) uses agent-written programs during training and deploys a learned visuomotor policy rather than the coding agent.
+
+### Recent key papers
+
+Editor's picks as of December 12, 2026. Each paper addresses a distinct design question; this is a reading list, not a leaderboard. The papers use different tasks, robots, and evaluation budgets.
+
+| First submission | Paper | Why read it |
+| --- | --- | --- |
+| 2026-12-10 | [CodeScaff](https://arxiv.org/abs/2612.16912) | **Agent to policy:** how to turn brittle generated programs into reactive visuomotor policies. |
+| 2026-12-08 | [FlashRUA](https://arxiv.org/abs/2612.13580) | **Interruptible execution:** how to run an action queue without waiting for replanning at every step. |
+| 2026-12-08 | [Robota-RSI](https://arxiv.org/abs/2612.13193) | **Harness reuse:** how to improve and transfer tools without changing foundation-model weights. |
+| 2026-12-03 | [Fast-RUA](https://arxiv.org/abs/2612.06021) | **Latency:** what dedicated 3D tools and shorter reasoning traces change for an open-weight agent. |
+| 2026-12-01 | [InSync](https://arxiv.org/abs/2612.04415) | **Execution feedback:** how to train the planner to react to what a skill actually did. |
+| 2026-11-25 | [X-Harness](https://arxiv.org/abs/2611.34778) | **Harness design:** controlled simulation studies on when the agent should call a learned policy, use a tool, or intervene. |
+| 2026-11-06 | [AMP1](https://arxiv.org/abs/2611.09892) | **Direct control:** what a generalist model can do by writing and running code, without a library of manipulation skills. |
+
+### All papers
 
 <!-- BEGIN PAPER INDEX -->
 
@@ -178,6 +190,41 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2022-01-18 | [Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents](https://arxiv.org/abs/2201.07207) | Uses a language model to propose plans and maps them to actions that a virtual agent can execute. | [Project](https://huangwl18.github.io/language-planner/) · [Code](https://github.com/huangwl18/language-planner) |
 
 <!-- END PAPER INDEX -->
+
+## Start here
+
+| If you want to… | Start with |
+| --- | --- |
+| Understand what the model controls | Read [Code as Policies](docs/classics.md#code-as-policies), then compare its predefined APIs with the native ROS 2 workspace in [OpenRUA](docs/classics.md#openrua). |
+| Build a small example | Follow [one Push-T episode](docs/workbench.md#watch-the-policy-make-a-decision), then inspect the tool calls and inputs in the [author's tutorial](https://agenticpolicies.org/tutorial/). |
+| Check a reliability claim | Open the [evidence guide](docs/evidence.md) to separate simulations from hardware studies, then compare [silent failures](docs/workbench.md#inspect-a-failure) and recovery protocols. |
+
+### Recent updates
+
+- **2026-12-12** Added the RUA definition and its source, a comparison with related concepts, a technical map, and a recent reading shortlist.
+- **2026-12-12** Added seven papers on robot action interfaces, execution memory, and learning skills from agent-written code.
+- **2026-12-11** Added question-led reading routes and a source-backed evaluation setting filter in the Paper Explorer.
+- **2026-12-11** Added links to the authors' resources for 15 papers and sorted 13 papers from the first arXiv scan [by research topic](#2026).
+
+<details>
+<summary>Earlier updates</summary>
+
+- **2026-12-09** Added 11 papers on planning, skill reuse, and evaluation. [Evaluation guide](docs/evaluation.md)
+- **2026-12-09** Opened a workbench with a traceable Push-T episode and published failure data. [Workbench](docs/workbench.md)
+- **2026-12-09** Added a weekly arXiv review PR with human scope and resource checks. [Contribution guide](CONTRIBUTING.md#review-weekly-arxiv-candidates)
+</details>
+
+### RUA in action
+
+| Watch | What to look for |
+| --- | --- |
+| [Push-T episodes](https://agenticpolicies.org/tutorial/#episodes) | A language model uses tools to move and rotate a block. |
+| [Code as Policies](https://code-as-policies.github.io/) | Generated programs draw on a whiteboard and arrange blocks. |
+| [K1 demos](https://robo-harness.github.io/k1/#demos) | Perception overlays and tool calls in a robot harness. |
+| [Contact Harness demo](https://ntumars.github.io/ContactHarness/#demo) | USB insertion and whiteboard wiping with contact feedback. |
+| [Thinking Faster](https://by-crux.github.io/thinking-faster/#results) | Compare the simulated cyclist with the clock paused, with three seconds per decision, and in real time. |
+
+[Reading routes](docs/classics.md#reading-routes-across-years) · [Paper notes](docs/classics.md) · [Author blogs](docs/blogs.md) · [Project comparison](docs/resources.md#compare-implementations-by-interface) · [Evaluation guide](docs/evaluation.md) · [Community impact](docs/community.md)
 
 ## Contributing and license
 
