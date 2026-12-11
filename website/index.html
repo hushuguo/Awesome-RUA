@@ -49,6 +49,15 @@
       <fieldset><legend>Year</legend>
         <div class="years"><button type="button" data-year="" aria-pressed="true">All</button>{{years}}</div>
       </fieldset>
+      <fieldset class="evidence">
+        <legend>Evaluation setting</legend>
+        <select id="evidence" aria-label="Evaluation setting" aria-describedby="evidence-note">
+          <option value="">All papers</option>
+          <option value="simulation">Simulation</option>
+          <option value="physical">Physical robot</option>
+        </select>
+        <p id="evidence-note">Filter uses <a href="https://github.com/hushuguo/Awesome-RUA/blob/main/docs/evidence.md">source-checked entries</a> only.</p>
+      </fieldset>
       <label class="code"><input type="checkbox" id="code">Has code</label>
     </aside>
     <section aria-label="Papers" class="collection">

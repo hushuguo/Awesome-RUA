@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from build_site import AREAS, ROOT, build, catalog, link, render_paper
+from build_site import AREAS, ROOT, build, catalog, evidence_catalog, link, render_paper
 from check_arxiv import Paper, add_rows, split_readme
 
 
@@ -25,6 +25,24 @@ class ExplorerTests(unittest.TestCase):
             self.assertEqual(len(ids), len(set(ids)), "Controls and icons need distinct IDs")
             for name in ("workbench.jpg", "mark.svg", "site.js", "site.css"):
                 self.assertTrue((Path(tmp) / name).is_file())
+
+    def test_evidence_supports_multiple_settings_and_does_not_guess(self):
+        papers = catalog(self.readme)
+        guide = (ROOT / "docs/evidence.md").read_text(encoding="utf-8")
+        evidence = evidence_catalog(guide, papers)
+        contact = next(paper for paper in papers if paper[5] == "2611.29377")
+        self.assertIn('data-evidence="simulation physical"', render_paper(contact, evidence[contact[5]]))
+        self.assertIn('data-evidence=""', render_paper(contact))
+        self.assertLess(len(evidence), len(papers))
+
+    def test_evidence_rejects_duplicate_or_unreviewed_entries(self):
+        papers = catalog(self.readme)
+        row = "| Simulation | [Tutorial](https://arxiv.org/abs/2612.06301) | A worked example. |"
+        for guide in (row + "\n" + row, row.replace("2612.06301", "2612.99999")):
+            with self.assertRaisesRegex(ValueError, "unique reviewed paper"):
+                evidence_catalog(guide, papers)
+        with self.assertRaisesRegex(ValueError, "Invalid evidence setting"):
+            evidence_catalog(row.replace("Simulation", "Made up"), papers)
 
     def test_candidates_never_appear_before_review(self):
         before, index, after = split_readme(self.readme)

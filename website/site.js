@@ -2,6 +2,8 @@
 const byId = (id) => document.getElementById(id);
 const search = byId("search");
 const code = byId("code");
+const evidence = byId("evidence");
+const evidenceSettings = new Set(["simulation", "physical"]);
 const sort = byId("sort");
 const toggle = byId("toggle");
 const list = byId("papers");
@@ -56,6 +58,7 @@ function render(updateUrl = true) {
     const match =
       (!year || year === p.year) &&
       (!code.checked || node.dataset.code === "1") &&
+      (!evidence.value || node.dataset.evidence.split(" ").includes(evidence.value)) &&
       terms.every((t) => p.text.includes(t) || (t.length >= 3 && p.joined.includes(t)));
     if (match) {
       counts.set("", counts.get("") + 1);
@@ -71,15 +74,16 @@ function render(updateUrl = true) {
   for (const btn of years) btn.setAttribute("aria-pressed", btn.dataset.year === year);
   byId("count").textContent = hits + (hits === 1 ? " paper" : " papers");
   document.querySelector(".empty").hidden = hits > 0;
-  toggle.classList.toggle("filtered", Boolean(area || year || code.checked));
+  toggle.classList.toggle("filtered", Boolean(area || year || code.checked || evidence.value));
   for (const button of resets)
-    button.disabled = !(search.value || area || year || code.checked || order !== "new");
+    button.disabled = !(search.value || area || year || code.checked || evidence.value || order !== "new");
   if (updateUrl) {
     const params = new URLSearchParams();
     if (search.value.trim()) params.set("q", search.value.trim());
     if (area) params.set("area", area);
     if (year) params.set("year", year);
     if (code.checked) params.set("code", "1");
+    if (evidence.value) params.set("evidence", evidence.value);
     if (order !== "new") params.set("sort", order);
     const url = new URL(location.href);
     url.search = params.toString();
@@ -94,6 +98,8 @@ function restore() {
   area = areas.some((b) => b.dataset.area === params.get("area")) ? params.get("area") : "";
   year = years.some((b) => b.dataset.year === params.get("year")) ? params.get("year") : "";
   code.checked = params.get("code") === "1";
+  const setting = params.get("evidence");
+  evidence.value = evidenceSettings.has(setting) ? setting : "";
   sort.value = ["title", "old"].includes(params.get("sort")) ? params.get("sort") : "new";
   render(false);
 }
@@ -112,11 +118,12 @@ for (const button of resets)
   button.onclick = () => {
     area = year = search.value = "";
     code.checked = false;
+    evidence.value = "";
     sort.value = "new";
     render();
     search.focus();
   };
-search.oninput = code.onchange = sort.onchange = () => render();
+search.oninput = code.onchange = evidence.onchange = sort.onchange = () => render();
 toggle.onclick = () => {
   const open = byId("filters").classList.toggle("open");
   toggle.setAttribute("aria-expanded", open);
