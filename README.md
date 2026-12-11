@@ -10,6 +10,9 @@
 
 ### What is a robot-use agent
 
+<details>
+<summary>View the robot-use loop</summary>
+
 ```mermaid
 flowchart TB
   accTitle: The robot-use loop
@@ -24,6 +27,8 @@ flowchart TB
   class api,robot execute
 ```
 
+</details>
+
 **Term:** [Phillip Isola, *Robot-Use Agents*](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) (September 7, 2026). **Earlier work:** [SayCan](https://arxiv.org/abs/2204.01691) and [Code as Policies](https://arxiv.org/abs/2209.07753) (2022).
 
 <details>
@@ -34,6 +39,9 @@ We list agents that use a robot interface to choose, execute, or revise actions,
 </details>
 
 ### RUA versus related concepts
+
+<details>
+<summary>View how RUA, VLA, and world models relate</summary>
 
 ```mermaid
 flowchart TB
@@ -49,9 +57,14 @@ flowchart TB
   class policy,world,code component
 ```
 
+</details>
+
 Sources: [RT-2 (VLA)](https://arxiv.org/abs/2307.15818) · [World Models](https://arxiv.org/abs/1803.10122) · [OpenWAM](https://arxiv.org/abs/2610.07922). A WAM couples prediction to action; a standalone VLA or WAM need not include an agent.
 
 ### Technical paths
+
+<details>
+<summary>View the three technical paths</summary>
 
 ```mermaid
 flowchart TB
@@ -76,6 +89,8 @@ flowchart TB
   class d,p,h decision
   class dc,pc,hc execute
 ```
+
+</details>
 
 1. **Direct motion:** [Show-Harness](https://arxiv.org/abs/2609.10522) · [Robo-Harness K1](https://arxiv.org/abs/2609.29389)
 2. **Generated code:** [OpenRUA](https://arxiv.org/abs/2610.02459) · [AMP1](https://arxiv.org/abs/2611.09892)
