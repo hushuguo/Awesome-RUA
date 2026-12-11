@@ -19,6 +19,13 @@ Run `python -B scripts/check_catalog.py` from the repository root to check dates
 | --- | --- | --- | --- |
 | 2026-12-03 | [Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301) | Uses a Push-T example to show how to connect a language model to observations, tools, and a controller. | [Code](https://github.com/VT-Collab/agentic-tutorial) |
 
+## Editorial review
+
+- Say which part of the robot-use loop the work clarifies. For adjacent work, identify a specific interface, training step, or evaluation question it informs.
+- Prefer the paper, proceedings, author project, or author repository. Keep a cited author result separate from a reproduction you ran. Do not infer code, data, or weights from a demo.
+- When the setting matters, add a row to the [evidence guide](docs/evidence.md) with the catalog paper link, the reported setting, and one concrete comparison limit. Use `Simulation`, `Physical robot`, or `Simulation + Physical robot`. The Explorer reads that table, so it is normal for new papers to remain unannotated until a reviewer checks their evidence.
+- Fix link, scope, and date issues before merging. Preserve the first arXiv submission date even if a revision or later venue is newer.
+
 ## Add reading notes or evidence of follow-up use
 
 - For a selected paper, describe the inputs, decision interface, execution feedback, and experiment settings. [Foundations and selected papers](docs/classics.md)

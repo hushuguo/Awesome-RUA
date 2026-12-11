@@ -6,17 +6,24 @@
 
 “Put the cube in the tray.” The first grasp misses. The agent checks the camera image, shifts the gripper, and tries again.
 
-**[Search and filter papers ↗](https://hushuguo.github.io/Awesome-RUA/)** · [Start here](#start-here) · [Papers](#papers) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Contribute](#contributing-and-license)
+**[Search and filter papers ↗](https://hushuguo.github.io/Awesome-RUA/)** · [Start here](#start-here) · [Papers](#papers) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Evidence](docs/evidence.md) · [Contribute](#contributing-and-license)
 
 ## Start here
 
-### Editor's picks
+| If you want to… | Start with |
+| --- | --- |
+| Understand what the model controls | Read [Code as Policies](docs/classics.md#code-as-policies), then compare its predefined APIs with the native ROS 2 workspace in [OpenRUA](docs/classics.md#openrua). |
+| Build a small example | Follow [one Push-T episode](docs/workbench.md#watch-the-policy-make-a-decision), then inspect the tool calls and inputs in the [author's tutorial](https://agenticpolicies.org/tutorial/). |
+| Check a reliability claim | Open the [evidence guide](docs/evidence.md) to separate simulations from hardware studies, then compare [silent failures](docs/workbench.md#inspect-a-failure) and recovery protocols. |
 
-- **Read a robot program.** In [Code as Policies](docs/classics.md#code-as-policies), which decisions does the model make, and which does the robot API handle?
-- **Try Push-T.** [Follow one episode](docs/workbench.md#watch-the-policy-make-a-decision) and see how the agent decides whether to push, rotate, or stop.
-- **Look for silent failures.** In [OpenCaP's spill-wiping results](docs/workbench.md#inspect-a-failure), two models each failed 30 scenes. Gemma 3 4B raised an error in all 30. Qwen3 0.6B raised none. When would a retry loop know to step in?
+### Scope
 
-**2026-12-11** · Added links to the authors' resources for 15 papers and sorted 13 papers from the first arXiv scan [by research topic](#2026).
+The core list is about agents that use a language or vision-language model to choose robot actions through tools, programs, or a robot interface. We include adjacent foundations and benchmarks when they explain or test that loop. For broader reading, see [Awesome Embodied Benchmarks](https://github.com/MXITeam/awesome-embodied-benchmarks) and [Awesome VLA / VA / VLN](https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln).
+
+### Recent updates
+
+- **2026-12-11** Added question-led reading routes and a source-backed evaluation setting filter in the Paper Explorer.
+- **2026-12-11** Added links to the authors' resources for 15 papers and sorted 13 papers from the first arXiv scan [by research topic](#2026).
 
 <details>
 <summary>Earlier updates</summary>

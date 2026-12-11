@@ -64,6 +64,38 @@ def catalog(readme):
     return sorted(papers, key=lambda p: p[0], reverse=True)
 
 
+EVIDENCE = {
+    "Simulation": ("simulation",),
+    "Physical robot": ("physical",),
+    "Simulation + Physical robot": ("simulation", "physical"),
+}
+
+
+def evidence_catalog(guide, papers):
+    """Load editor-reviewed annotations without guessing from titles or links."""
+    keys = {paper[5] for paper in papers}
+    result = {}
+    for line in guide.splitlines():
+        if not line.startswith("|") or line.startswith(("| ---", "| Setting |")):
+            continue
+        cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line)[1:-1]]
+        if len(cells) != 3 or not all(cells) or not line.endswith("|"):
+            raise ValueError("Evidence rows need a setting, paper and comparison note.")
+        setting, reference, _ = cells
+        ref = LINK.fullmatch(reference)
+        if setting not in EVIDENCE or not ref:
+            raise ValueError(f"Invalid evidence setting or paper link: {line}")
+        target = ref[2]
+        match = ARXIV_LINK.search(target)
+        key = match[1] if match else target
+        if key not in keys or key in result:
+            raise ValueError(f"Evidence must reference a unique reviewed paper: {key}")
+        result[key] = (setting, EVIDENCE[setting])
+    if not result:
+        raise ValueError("The evidence guide has no annotations.")
+    return result
+
+
 def link(label, url, icon):
     url = urljoin(REPO + "/blob/main/", url)
     if urlsplit(url).scheme not in {"http", "https"}:
@@ -72,7 +104,7 @@ def link(label, url, icon):
             f'<svg aria-hidden="true"><use href="#{icon}"/></svg>{html.escape(label)}</a>')
 
 
-def render_paper(paper):
+def render_paper(paper, evidence=None):
     date, title, url, summary, resources, key, area = paper
     links = [link("Paper", url, "file")]
     has_code = False
@@ -83,8 +115,10 @@ def render_paper(paper):
         links.append(link(label, target, icon))
     alias = html.escape(f"{key} {ALIASES.get(key, '')}")
     name = next(k for k, v in AREAS.items() if v == area)
-    return f"""<article data-area="{area}" data-code="{int(has_code)}" data-search="{alias}">
-      <div class="meta"><time datetime="{date}">{date}</time><span class="tag">{name}</span></div>
+    setting, tags = evidence or ("", ())
+    badge = f'<span class="evidence-label">{html.escape(setting)}</span>' if tags else ""
+    return f"""<article data-area="{area}" data-code="{int(has_code)}" data-search="{alias}" data-evidence="{' '.join(tags)}">
+      <div class="meta"><time datetime="{date}">{date}</time><span class="tag">{name}</span>{badge}</div>
       <h2><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(title)}</a></h2>
       <p>{html.escape(summary)}</p><div class="links">{' '.join(links)}</div>
     </article>"""
@@ -92,6 +126,7 @@ def render_paper(paper):
 
 def build(destination):
     papers = catalog((ROOT / "README.md").read_text(encoding="utf-8"))
+    evidence = evidence_catalog((ROOT / "docs/evidence.md").read_text(encoding="utf-8"), papers)
     years = sorted({p[0][:4] for p in papers}, reverse=True)
     template = (ROOT / "website/index.html").read_text(encoding="utf-8")
     filters = "".join(
@@ -103,8 +138,9 @@ def build(destination):
         f'<button type="button" data-year="{year}" aria-pressed="false">{year}</button>'
         for year in years
     )
+    cards = "\n".join(render_paper(paper, evidence.get(paper[5])) for paper in papers)
     page = (template.replace("{{count}}", str(len(papers))).replace("{{years}}", year_buttons)
-            .replace("{{areas}}", filters).replace("{{papers}}", "\n".join(map(render_paper, papers))))
+            .replace("{{areas}}", filters).replace("{{papers}}", cards))
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "index.html").write_text(page, encoding="utf-8")
     for file in ["site.css", "site.js", "mark.svg"]:
