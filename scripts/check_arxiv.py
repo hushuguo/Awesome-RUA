@@ -28,7 +28,7 @@ TOPIC = re.compile(
     r"\b(?:robot[- ]use[- ]agents?|agentic robotics|code[- ]as[- ]polic(?:y|ies))\b",
     re.IGNORECASE,
 )
-ARXIV_LINK = re.compile(r"https?://arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?\b")
+ARXIV_LINK = re.compile(r"https?://arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})(?:v\d+)?\b")
 INDEX_START = "<!-- BEGIN PAPER INDEX -->\n"
 INDEX_END = "<!-- END PAPER INDEX -->"
 YEAR_HEADING = re.compile(r"(?m)^### (\d{4})$")
