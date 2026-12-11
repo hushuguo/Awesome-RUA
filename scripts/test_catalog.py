@@ -62,3 +62,47 @@ class ArxivLinkTests(unittest.TestCase):
 
                     self.assertEqual(Path("README.md").read_text(encoding="utf-8"), readme)
                     self.assertFalse(Path("proposal.md").exists())
+
+    def test_scan_recreates_a_missing_inbox_in_an_existing_year(self):
+        index = "[2026](#2026)\n\n### 2026\n\n#### Inference and execution feedback\n\n"
+        paper = check_arxiv.Paper(
+            "2612.99999", datetime(2026, 12, 10, tzinfo=timezone.utc), "A new robotics paper"
+        )
+
+        updated = check_arxiv.add_rows(index, [paper])
+
+        self.assertIn("#### arXiv updates", updated)
+        self.assertIn("[A new robotics paper](https://arxiv.org/abs/2612.99999)", updated)
+        self.assertIn("#### Inference and execution feedback", updated)
+
+    def test_scan_adds_a_new_year_and_updates_year_navigation(self):
+        index = "[2026](#2026)\n\n### 2026\n\n| First submission | Paper | Contribution | Resources |\n| --- | --- | --- | --- |\n"
+        paper = check_arxiv.Paper(
+            "2701.12345", datetime(2027, 1, 2, tzinfo=timezone.utc), "A cross-year robotics paper"
+        )
+
+        updated = check_arxiv.add_rows(index, [paper])
+
+        self.assertIn("[2027](#2027) · [2026](#2026)", updated)
+        self.assertLess(updated.index("### 2027"), updated.index("### 2026"))
+        self.assertIn("#### arXiv updates", updated)
+        self.assertIn("[A cross-year robotics paper](https://arxiv.org/abs/2701.12345)", updated)
+
+    def test_pr_explains_topic_review_and_empty_inbox_cleanup(self):
+        paper = check_arxiv.Paper(
+            "2401.12203", datetime(2024, 1, 23, tzinfo=timezone.utc), "A robotics paper"
+        )
+        with tempfile.TemporaryDirectory() as directory, contextlib.chdir(directory):
+            Path("README.md").write_text(catalog(), encoding="utf-8")
+            Path("prior.json").write_text("[]", encoding="utf-8")
+            args = ["check_arxiv", "--prior-prs", "prior.json", "--pr-body", "proposal.md"]
+            with (
+                patch("sys.argv", args),
+                patch.object(check_arxiv, "discover", return_value=[paper]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                check_arxiv.main()
+
+            body = Path("proposal.md").read_text(encoding="utf-8")
+            self.assertIn("Move accepted papers into one matching topic", body)
+            self.assertIn("Remove the temporary arXiv updates section and table", body)

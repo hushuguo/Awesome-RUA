@@ -33,7 +33,9 @@ Record what you ran, the outcome, and one observation that would help someone re
 
 The scan runs on Mondays at 09:23 Beijing time. It searches the last 14 days of arXiv's Robotics category for robot-use agents, agentic robotics, and code-as-policy terms. It skips IDs in the index and in recent PRs from the scan, including closed ones.
 
-When the scan finds candidates, it opens a pull request with new README entries under **arXiv updates** for the corresponding year. Check the papers, remove out-of-scope entries, and add contribution summaries and verified resource links before merging. Move entries to another section when useful.
+When the scan finds candidates, it opens a pull request with a temporary **arXiv updates** section under the matching year. Remove out-of-scope papers. Verify each remaining paper's title and first-submission date, summarize its contribution, and link to any author resources you can confirm.
+
+After review, move each accepted paper into one matching topic section when that year has topics. If the year has no topic sections, place accepted papers under the year heading. Remove the temporary section and table when no candidates remain. Merge only after the candidate list has been reviewed.
 
 To see the candidates without opening a pull request, run **Weekly arXiv scan** from the Actions tab with **Preview** enabled. [Workflow](.github/workflows/arxiv.yml)
 

@@ -4,6 +4,20 @@
 
 These studies trace how robot-use agents choose and execute actions, from selecting predefined skills to writing programs or learning to predict poses. The later entries examine what agents can reuse and how they recover from failures.
 
+## Reading routes across years
+
+Choose a route by the question you want to answer. The year on each paper is its first arXiv submission year. Later work may use a different interface or evaluation setting, so compare the setup before comparing scores.
+
+| Question | Follow this route |
+| --- | --- |
+| **What should a model output?** | [SayCan (2022)](https://arxiv.org/abs/2204.01691) selects from named skills. [Code as Policies (2022)](https://arxiv.org/abs/2209.07753) composes a program. [RoboCodeX (2024)](https://arxiv.org/abs/2402.16117) trains multimodal code generation. [OpenRUA (2026)](https://arxiv.org/abs/2610.02459) gives a coding agent a native ROS 2 workspace. |
+| **How does feedback change the next action?** | [Inner Monologue (2022)](https://arxiv.org/abs/2207.05608) feeds success signals and scene descriptions into planning. [ASPIRE (2026)](https://arxiv.org/abs/2607.00272) tests and retains program repairs. [RoboVerify (2026)](https://arxiv.org/abs/2611.40769) chooses recovery actions from geometric evidence. |
+| **When do skills transfer?** | [LIBERO (2023)](https://arxiv.org/abs/2306.03310) measures knowledge transfer across simulated tasks. [ReKep (2024)](https://arxiv.org/abs/2409.01652) uses relational keypoint constraints. [LIBERO-PRO (2025)](https://arxiv.org/abs/2510.03827) adds distribution shifts. [PEAR (2026)](https://arxiv.org/abs/2611.18562) studies simulation training and transfer to a physical dual-arm robot. |
+| **What makes a result believable?** | [CaP-X (2026)](https://arxiv.org/abs/2603.22435) varies action abstractions and feedback. [RoboDojo (2026)](https://arxiv.org/abs/2607.04434) provides simulation and physical-robot tasks. [OpenCaP (2026)](https://arxiv.org/abs/2612.02930) audits observations, silent failures, and evaluation details. |
+| **Can the agent meet a real-time control deadline?** | [Fast-RUA (2026)](https://arxiv.org/abs/2612.06021) studies post-training for lower inference latency. [Thinking Faster (2026)](https://arxiv.org/abs/2612.06920) makes fast dynamics and the control clock explicit. [FlashRUA (2026)](https://arxiv.org/abs/2612.13580) studies queued actions and preemption. |
+
+For experiment details, see [the evaluation checklist](evaluation.md#compare-two-results). Compare projects in the [implementation guide](resources.md#compare-implementations-by-interface).
+
 ## SayCan
 
 **Select a skill with language and test its feasibility with a value function.** SayCan gives each predefined skill two scores. A language model estimates how useful the skill is to the task, and a learned value function estimates how likely the skill is to succeed in the current state. The system chooses and executes one skill, then scores the options again.

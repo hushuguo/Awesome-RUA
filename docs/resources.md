@@ -41,3 +41,16 @@ When citing results, record the benchmark version, task subset, number of trials
 | OpenCaP | Reproduce an audit of CaP-Bench with open-weight models and inspect examples of silent failures. | [Repository](https://github.com/forall-labs/OpenCaP) · [Reproduction guide](https://github.com/forall-labs/OpenCaP/blob/main/docs/REPRODUCE.md) |
 
 Before running an example, check the repository's license and its requirements for the environment, model weights, APIs, hardware, and data.
+
+### Compare implementations by interface
+
+| Project | Interface or learning loop | Evidence to open first | A useful question |
+| --- | --- | --- | --- |
+| [Agentic Policies Tutorial](https://github.com/VT-Collab/agentic-tutorial) | Push-T observation and tool calls around a simulated controller. | [Tutorial](https://agenticpolicies.org/tutorial/) · [Reference script](https://github.com/VT-Collab/agentic-tutorial/blob/main/agentic_policy.py) | Which choices belong to the model, and which are fixed by the tool? |
+| [OpenRUA](https://github.com/terminalworld/OpenRUA) | A coding agent reads and writes within a native ROS 2 workspace. | [Repository](https://github.com/terminalworld/OpenRUA) · [Paper](https://arxiv.org/abs/2610.02459) | Which sensors, commands, and documentation does the workspace expose? |
+| [Kinex](https://github.com/stacx-lab/kinex) | ROS 2 device APIs with reusable skills and standalone control programs. | [Docs](https://kinex-agent.org/docs/) · [Repository](https://github.com/stacx-lab/kinex) | What is shared across robots, and what remains device-specific? |
+| [PEAR](https://github.com/mit-han-lab/pear) | Simulation reinforcement learning for end-effector action prediction, followed by transfer evaluation. | [Repository](https://github.com/mit-han-lab/pear) · [Paper](https://arxiv.org/abs/2611.18562) | Which training conditions carry into the reported physical trials? |
+| [ASPIRE](https://github.com/NVlabs/ASPIRE) | Execution traces guide program repair and retention of reusable skills. | [Repository](https://github.com/NVlabs/ASPIRE) · [Project](https://research.nvidia.com/labs/gear/aspire/) | Are repaired skills evaluated on new tasks or only on their source task? |
+| [OpenCaP](https://github.com/forall-labs/OpenCaP) | A benchmark audit with released retry-loop records and reproduction instructions. | [Released data](https://github.com/forall-labs/OpenCaP/blob/main/paper/figures/data/silent_m1.json) · [Reproduction guide](https://github.com/forall-labs/OpenCaP/blob/main/docs/REPRODUCE.md) | Which failures are visible to the retry logic and which are silent? |
+
+Descriptions here summarize the linked papers and author-maintained resources. This guide does not claim that every setup has been installed or run locally. Use each repository's own requirements and reproduction instructions to assess what you can reproduce.

@@ -182,8 +182,10 @@ def main():
     lines = [
         f"This scan found {len(candidates)} arXiv candidates in cs.RO over the past 14 days.",
         "",
-        "Review the candidates in the README paper index. Remove papers outside the scope of this list.",
-        "Add a contribution summary and verified resource links for papers you accept.",
+        "Review each candidate in the temporary arXiv updates section in README.md. Verify its scope, title, and first-submission date.",
+        "Remove out-of-scope papers. For each remaining paper, summarize its contribution and link to any author resources you can confirm.",
+        "Move accepted papers into one matching topic when the year has topic sections. For a year without topics, place accepted papers under the year heading.",
+        "Remove the temporary arXiv updates section and table when no candidates remain. Merge after the list has been reviewed.",
         "",
         *(f"- {paper.submitted.date()} · [arXiv:{paper.identifier}]({paper.url})" for paper in candidates),
     ]
