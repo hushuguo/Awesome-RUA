@@ -39,6 +39,12 @@ After review, move each accepted paper into one matching topic section when that
 
 To see the candidates without opening a pull request, run **Weekly arXiv scan** from the Actions tab with **Preview** enabled. [Workflow](.github/workflows/arxiv.yml)
 
+## Paper Explorer
+
+The [website](https://hushuguo.github.io/Awesome-RUA/) builds from the README on every push to `main`. The temporary **arXiv updates** tables are excluded. To add a paper, use one of the four research headings under 2026. Repeat the relevant heading when starting a new year. For older years with a single table, add the paper's arXiv ID (or publication URL) and area to `EARLY_AREAS` in [the builder](scripts/build_site.py). Use `ALIASES` there for short names that do not appear in the title or summary.
+
+Run `python -B scripts/build_site.py` and then `python -m http.server 8000 --bind 127.0.0.1 --directory _site` to preview the site at [localhost](http://127.0.0.1:8000/). Only the contents of `_site` are published.
+
 ## Scope
 
 The index covers work in which language or vision-language models take part in robot observation, action selection, and execution feedback. It also includes related foundations, training methods, open-source implementations, and benchmarks. arXiv preprints are eligible if their source and date can be checked. The notes highlight work for its technical contribution, documented use, and readability.

@@ -6,7 +6,7 @@
 
 “Put the cube in the tray.” The first grasp misses. The agent checks the camera image, shifts the gripper, and tries again.
 
-[Start here](#start-here) · [Papers](#papers) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Contribute](#contributing-and-license)
+**[Search and filter papers ↗](https://hushuguo.github.io/Awesome-RUA/)** · [Start here](#start-here) · [Papers](#papers) · [Workbench](docs/workbench.md) · [Benchmarks](docs/resources.md) · [Contribute](#contributing-and-license)
 
 ## Start here
 
