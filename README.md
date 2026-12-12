@@ -83,6 +83,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
 | 2026-12-10 | [Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent](https://arxiv.org/abs/2612.16356) | Uses one vision-language model to choose between reasoning with tools and decoding a continuous action chunk in parallel. | — |
+| 2026-12-09 | [PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation](https://arxiv.org/abs/2612.14496) | Uses a frozen vision-language model to select inspection viewpoints, verify arrivals with fresh observations, and replan after failed checks. | — |
 | 2026-12-09 | [SpecRUA: Speculative Robot-Use Agents](https://arxiv.org/abs/2612.14929) | Runs predicted read-only tool calls during reasoning and prepares follow-up queries during motion, completing them against fresh observations. | — |
 | 2026-12-09 | [MobileRUA: An Agent Framework for Household Mobile Manipulation](https://arxiv.org/abs/2612.14377) | Uses reachability overlays, online mapping, and two levels of action primitives to connect a vision-language planner to household mobile manipulation. | [Code](https://github.com/kaname-madoka18/MobileRUA) |
 | 2026-12-08 | [FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL](https://arxiv.org/abs/2612.13580) | Queues short actions that a visual monitor can interrupt, then trains a compact planner to complete tasks with fewer calls and steps. | — |
@@ -120,6 +121,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-10 | [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172) | Trains a robot-use agent to emit executable Python with short line-level annotations that preserve context not expressed by the code. | [Harness code](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder) |
 | 2026-12-10 | [CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies](https://arxiv.org/abs/2612.16912) | Uses agent-written programs to start reinforcement learning, then distills teacher demonstrations and corrections into visuomotor policies for mobile bimanual manipulation. | [Code](https://github.com/123qwedsa123/CodeScaff) · [Project](https://123qwedsa123.github.io/CodeScaff/) |
 | 2026-12-08 | [Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents](https://arxiv.org/abs/2612.13193) | Uses execution feedback to refine a coding agent's instructions and tools with fixed model weights, then packages them as reusable skills. | [Project](https://robota-ai.github.io/robota-rsi/) |
 | 2026-12-03 | [Fast-RUA: Post-Training a Real-Time Robot-Use Agent](https://arxiv.org/abs/2612.06021) | Reduces inference latency with concise expert trajectories, 3D perception tools, and reinforcement learning in simulation. | [Project](https://roboterax.github.io/Fast-RUA/) · [Code](https://github.com/roboterax/Fast-RUA) |
@@ -213,6 +215,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-12** Added PyRUA-Coder and PRUDENT-Nav, covering executable robot code and navigation that verifies arrivals.
 - **2026-12-12** Added four papers on unified reasoning and action, speculative tool calls, mobile manipulation, and real-robot benchmarking.
 - **2026-12-12** Added diagrams of the robot-use loop, related concepts, and three technical paths.
 - **2026-12-12** Added the RUA definition and its source, a comparison with related concepts, a technical map, and a recent reading shortlist.
