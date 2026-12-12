@@ -82,6 +82,9 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-10 | [Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent](https://arxiv.org/abs/2612.16356) | Uses one vision-language model to choose between reasoning with tools and decoding a continuous action chunk in parallel. | — |
+| 2026-12-09 | [SpecRUA: Speculative Robot-Use Agents](https://arxiv.org/abs/2612.14929) | Runs predicted read-only tool calls during reasoning and prepares follow-up queries during motion, completing them against fresh observations. | — |
+| 2026-12-09 | [MobileRUA: An Agent Framework for Household Mobile Manipulation](https://arxiv.org/abs/2612.14377) | Uses reachability overlays, online mapping, and two levels of action primitives to connect a vision-language planner to household mobile manipulation. | [Code](https://github.com/kaname-madoka18/MobileRUA) |
 | 2026-12-08 | [FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL](https://arxiv.org/abs/2612.13580) | Queues short actions that a visual monitor can interrupt, then trains a compact planner to complete tasks with fewer calls and steps. | — |
 | 2026-12-08 | [Kinex: One Self-Improving Agent for Every Robot](https://arxiv.org/abs/2612.12448) | Connects coding agents to robots through ROS 2 and turns interaction experience into reusable skills or standalone control programs. | [Project](https://kinex-agent.org/) · [Code](https://github.com/stacx-lab/kinex) |
 | 2026-12-08 | [GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling](https://arxiv.org/abs/2612.13192) | Records scene changes as typed graph commits, proposes the next subgoal for a VLA, and checks it against observed changes. | — |
@@ -134,6 +137,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-10 | [PhAIL: Real-Robot Policy Benchmarking from First Principles](https://arxiv.org/abs/2612.16633) | Compares zero-shot language-model agents, robot policies, and teleoperators on shared physical setups while accounting for task difficulty and session variation. | [Leaderboard](https://phail.ai/) |
 | 2026-12-07 | [e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents](https://arxiv.org/abs/2612.10501) | Pairs visual capability probes with bimanual execution in the same episode to locate gaps between understanding and action. | [Project](https://bbbbhua1.github.io/e2RUA-page/) · [Code](https://github.com/roboquiz/roboquiz) |
 | 2026-12-07 | [RoboDeliberator: Benchmarking Agentic Cognitive Capabilities in Interactive Embodied Tasks](https://arxiv.org/abs/2612.10561) | Uses a shared mid-level action interface to test active perception, memory, physical reasoning, verification, and recovery in simulation. | — |
 | 2026-12-04 | [Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics](https://arxiv.org/abs/2612.06920) | Uses simulated bicycle riding to isolate the effect of control deadlines and compare direct model control, generated controllers, and a PPO policy. | [Project](https://by-crux.github.io/thinking-faster/) · [Code](https://github.com/By-Crux/thinking-faster) |
@@ -209,6 +213,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-12** Added four papers on unified reasoning and action, speculative tool calls, mobile manipulation, and real-robot benchmarking.
 - **2026-12-12** Added diagrams of the robot-use loop, related concepts, and three technical paths.
 - **2026-12-12** Added the RUA definition and its source, a comparison with related concepts, a technical map, and a recent reading shortlist.
 - **2026-12-12** Added seven papers on robot action interfaces, execution memory, and learning skills from agent-written code.
