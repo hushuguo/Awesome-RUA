@@ -85,6 +85,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2026-12-11 | [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034) | Uses execution reports and visual summaries to decide whether to retry a frozen VLA or intervene through direct robot control. | [Project](https://www.di.ens.fr/willow/research/plami/) |
 | 2026-12-11 | [TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation](https://arxiv.org/abs/2612.18284) | Lets a vision-language model select visual waypoints while a geometric controller executes navigation without additional learned perception modules. | [Project](https://genie-universal-algorithm.github.io/TERN/) |
 | 2026-12-11 | [One More Look and It'll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look Again](https://arxiv.org/abs/2612.18240) | Tests a command override that preserves goals reachable after the first move when a language-model controller must act before obtaining another observation. | — |
+| 2026-12-11 | [SAFARI: Target-Adaptive Search over Functional Regions for Zero-Shot Object Navigation](https://arxiv.org/abs/2612.18237) | Uses a vision-language model to prune exploration frontiers and select objects to revisit from closer viewpoints. | [Project repository](https://github.com/Kaibooo/SAFARI) |
 | 2026-12-11 | [VENOM: A Persistent Embodied Agent with Continuous Presence, Multi-Horizon Tasks, and Evidence-Preserving Memory](https://arxiv.org/abs/2612.18131) | Runs perception, dialogue, and robot actions asynchronously so an agent can revise one step without dropping the broader goal or accepting stale feedback. | [Code](https://github.com/MadeAgents/VenomAgent) |
 | 2026-12-11 | [ReCaP: Resumable Code as Policy with On-Demand LLM Recovery](https://arxiv.org/abs/2612.17848) | Runs compiled robot skills by default and invokes a language model on disruption before resuming the interrupted program from explicit state. | — |
 | 2026-12-10 | [UruBots RoboCup@Home 2027 Team Description Paper](https://arxiv.org/abs/2612.17670) | Validates plans proposed by an onboard language model before executing them and gates actuator updates on fresh hardware feedback. | [Code](https://github.com/UruBots/robbie-at-home) |
@@ -258,7 +259,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
-- **2026-12-14** Added eleven papers on selective recovery, low-latency robot agents, cost learning, and evaluating instruction adherence.
+- **2026-12-14** Added twelve papers on selective recovery, low-latency robot agents, cost learning, and evaluating instruction adherence.
 - **2026-12-13** Added nine papers on event-triggered replanning, recovery data, reusable skills, and interactive robot-agent benchmarks.
 - **2026-12-13** Added nine papers on querying under uncertainty, navigation feedback, VLA guidance, and learned or reusable robot-use tools.
 - **2026-12-13** Added four papers on progress verification, composable dexterous skills, event-driven planning, and continual agent evaluation.
