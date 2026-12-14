@@ -82,6 +82,8 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.19032) | Uses a language-model planner to select manipulation subtasks from observations, then compiles imagined video into reusable plan memory for a feedback-driven VLA. | [Project](https://visual-thought-action-model.github.io/) |
+| 2026-12-11 | [ViewFly: Semantic Viewpoint Goal Planning for Zero-Shot Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2612.17877) | Uses a vision-language model to select target subgoals and verify arrival views at specific events while a geometric controller handles navigation. | — |
 | 2026-12-11 | [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034) | Uses execution reports and visual summaries to decide whether to retry a frozen VLA or intervene through direct robot control. | [Project](https://www.di.ens.fr/willow/research/plami/) |
 | 2026-12-11 | [TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation](https://arxiv.org/abs/2612.18284) | Lets a vision-language model select visual waypoints while a geometric controller executes navigation without additional learned perception modules. | [Project](https://genie-universal-algorithm.github.io/TERN/) |
 | 2026-12-11 | [One More Look and It'll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look Again](https://arxiv.org/abs/2612.18240) | Tests a command override that preserves goals reachable after the first move when a language-model controller must act before obtaining another observation. | — |
@@ -260,6 +262,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-14** Added VTA and ViewFly, covering agent-guided video plans and event-triggered viewpoint verification.
 - **2026-12-14** Added LEASH and its RoboRisk benchmark for camera-grounded safety checks in robot-use agents.
 - **2026-12-14** Added twelve papers on selective recovery, low-latency robot agents, cost learning, and evaluating instruction adherence.
 - **2026-12-13** Added nine papers on event-triggered replanning, recovery data, reusable skills, and interactive robot-agent benchmarks.
