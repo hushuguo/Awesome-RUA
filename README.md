@@ -82,6 +82,13 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-11 | [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034) | Uses execution reports and visual summaries to decide whether to retry a frozen VLA or intervene through direct robot control. | [Project](https://www.di.ens.fr/willow/research/plami/) |
+| 2026-12-11 | [TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation](https://arxiv.org/abs/2612.18284) | Lets a vision-language model select visual waypoints while a geometric controller executes navigation without additional learned perception modules. | [Project](https://genie-universal-algorithm.github.io/TERN/) |
+| 2026-12-11 | [One More Look and It'll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look Again](https://arxiv.org/abs/2612.18240) | Tests a command override that preserves goals reachable after the first move when a language-model controller must act before obtaining another observation. | — |
+| 2026-12-11 | [SAFARI: Target-Adaptive Search over Functional Regions for Zero-Shot Object Navigation](https://arxiv.org/abs/2612.18237) | Uses a vision-language model to prune exploration frontiers and select objects to revisit from closer viewpoints. | [Project repository](https://github.com/Kaibooo/SAFARI) |
+| 2026-12-11 | [VENOM: A Persistent Embodied Agent with Continuous Presence, Multi-Horizon Tasks, and Evidence-Preserving Memory](https://arxiv.org/abs/2612.18131) | Runs perception, dialogue, and robot actions asynchronously so an agent can revise one step without dropping the broader goal or accepting stale feedback. | [Code](https://github.com/MadeAgents/VenomAgent) |
+| 2026-12-11 | [ReCaP: Resumable Code as Policy with On-Demand LLM Recovery](https://arxiv.org/abs/2612.17848) | Runs compiled robot skills by default and invokes a language model on disruption before resuming the interrupted program from explicit state. | — |
+| 2026-12-10 | [UruBots RoboCup@Home 2027 Team Description Paper](https://arxiv.org/abs/2612.17670) | Validates plans proposed by an onboard language model before executing them and gates actuator updates on fresh hardware feedback. | [Code](https://github.com/UruBots/robbie-at-home) |
 | 2026-12-10 | [Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent](https://arxiv.org/abs/2612.16356) | Uses one vision-language model to choose between reasoning with tools and decoding a continuous action chunk in parallel. | — |
 | 2026-12-10 | [From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://arxiv.org/abs/2612.17072) | OpenSauce uses coding agents to distill robot debugging experience into reusable skills and adapt them through platform-specific tools. | [Project](https://robot-opensauce.github.io/) |
 | 2026-12-10 | [REVEAL: Agentic In-Hand Manipulation for Visual Exploration](https://arxiv.org/abs/2612.16866) | Uses a vision-language agent to choose object rotations and inspect the resulting views while a local policy tracks and holds the object. | [Project](https://reveal-inhand.github.io/) |
@@ -141,6 +148,10 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization](https://arxiv.org/abs/2612.18632) | Uses a language model to refine executable symbolic costs for a bimanual planner from closed-loop rollout feedback. | — |
+| 2026-12-11 | [Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://arxiv.org/abs/2612.18627) | Trains a compact vision-language agent on a structured action-and-feedback interface and uses overlapping cloud and edge execution to shorten control turns. | [Serving runtime](https://github.com/RLinf/RUAInfer) |
+| 2026-12-11 | [CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks](https://arxiv.org/abs/2612.18192) | Uses execution feedback to identify weak skills and alternates targeted reinforcement learning with revisions to a coding agent's planning interface. | [Project repository](https://github.com/PKU-VaLuE-Lab/CoGrow) |
+| 2026-12-11 | [Practice to Recover, Learn to Practice: Recursive Self-Improvement of Assembly Recovery through Real-to-Sim Practice](https://arxiv.org/abs/2612.18043) | Uses coding agents to improve assembly recovery programs and uses simulation and deployment feedback to update which failures to practice. | [Project](https://repract.github.io/) |
 | 2026-12-10 | [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172) | Trains a robot-use agent to emit executable Python with short line-level annotations that preserve context not expressed by the code. | [Harness code](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder) |
 | 2026-12-10 | [CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies](https://arxiv.org/abs/2612.16912) | Uses agent-written programs to start reinforcement learning, then distills teacher demonstrations and corrections into visuomotor policies for mobile bimanual manipulation. | [Code](https://github.com/123qwedsa123/CodeScaff) · [Project](https://123qwedsa123.github.io/CodeScaff/) |
 | 2026-12-09 | [Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use](https://arxiv.org/abs/2612.15470) | Trains a vision-language model with simulation rewards to generate executable motion chunks from current images and execution receipts. | [Project](https://manifoldai-research.github.io/phycoder/) |
@@ -166,6 +177,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Beyond Task Success in Language-Conditioned Robotics](https://arxiv.org/abs/2612.18169) | Compares how language-model-generated cost programs steer simulated closed-loop robot motion and whether rank-based selection improves instruction adherence. | — |
 | 2026-12-10 | [PhAIL: Real-Robot Policy Benchmarking from First Principles](https://arxiv.org/abs/2612.16633) | Compares zero-shot language-model agents, robot policies, and teleoperators on shared physical setups while accounting for task difficulty and session variation. | [Leaderboard](https://phail.ai/) |
 | 2026-12-10 | [The Vase Test: When Honest Work Fails the Check in Robot-Use Agents](https://arxiv.org/abs/2612.17223) | Evaluates whether tool-using language models meet simulated manipulation goals without unwanted outcomes, and whether agents report those outcomes. | [Code and data](https://github.com/freddefokue/vase-test) |
 | 2026-12-09 | [RoboExam: A Shared-Task Benchmark for Robotic Components and Systems](https://arxiv.org/abs/2612.15228) | Tests perception, prediction, execution, and recovery on shared tasks, including matched replays of how language-model planners use action previews. | [Dashboard](https://roboexam.github.io/__public_latest_087d029/) |
@@ -247,6 +259,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-14** Added twelve papers on selective recovery, low-latency robot agents, cost learning, and evaluating instruction adherence.
 - **2026-12-13** Added nine papers on event-triggered replanning, recovery data, reusable skills, and interactive robot-agent benchmarks.
 - **2026-12-13** Added nine papers on querying under uncertainty, navigation feedback, VLA guidance, and learned or reusable robot-use tools.
 - **2026-12-13** Added four papers on progress verification, composable dexterous skills, event-driven planning, and continual agent evaluation.
