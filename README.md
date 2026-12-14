@@ -132,6 +132,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2026-11-22 | [Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation](https://arxiv.org/abs/2611.29377) | Combines vision, force, and tactile feedback to evaluate adaptation during contact-rich manipulation. | [Project](https://ntumars.github.io/ContactHarness/) · [Code](https://github.com/NTUMARS/Contact-Harness) |
 | 2026-11-20 | [Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance](https://arxiv.org/abs/2611.27182) | Lets an agent write execution monitors that interrupt a running policy and trigger replanning when the scene changes. | [Project](https://umass-embodied-agi.github.io/TripwireAgent/) |
 | 2026-11-12 | [ACE-CaP-0: Real-World Code-as-Policies in the Era of Experience](https://arxiv.org/abs/2611.16872) | Requests demonstrations or runs simulations as needed, then saves skills learned through physical interaction as executable programs. | [Project](https://acerobotics2025.github.io/ACE-CaP/) |
+| 2026-11-10 | [LEASH: Stay Safe in Agentic Robotics](https://arxiv.org/abs/2611.14115) | Uses camera-grounded gates to review tasks, actions, and irreversible steps, and evaluates the harness with RoboRisk in simulation and on a physical robot. | [Code](https://github.com/zhuqinfeng1999/LEASH) · [Project](https://zhuqinfeng1999.github.io/LEASH/) |
 | 2026-11-06 | [On Agentic Manipulation Policies](https://arxiv.org/abs/2611.09892) | Lets a generalist model write and run Python for sensing and direct manipulation, then checks how a persistent memory affects later episodes. | [Code](https://github.com/apple-aiml-research/ml-amp) · [Project](https://apple-aiml-research.github.io/ml-amp/) |
 | 2026-11-01 | [Democratizing Robot-Use Agents: A Unified Harness with Open Models](https://arxiv.org/abs/2611.01560) | Gives different open-weight models a shared tool interface and execution feedback. | [Code](https://github.com/Open-RUA/uni-robot-agent) |
 | 2026-10-30 | [RoboArchitect: Automating the Design of Robotic Agents with Persistent Memory](https://arxiv.org/abs/2610.42141) | Uses rollout feedback to revise the controller code and persistent memory around a frozen robot policy. | [Code](https://github.com/roboarchitect-ai/RoboArchitect) · [Project](https://roboarchitect-ai.github.io/) |
@@ -259,6 +260,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-14** Added LEASH and its RoboRisk benchmark for camera-grounded safety checks in robot-use agents.
 - **2026-12-14** Added twelve papers on selective recovery, low-latency robot agents, cost learning, and evaluating instruction adherence.
 - **2026-12-13** Added nine papers on event-triggered replanning, recovery data, reusable skills, and interactive robot-agent benchmarks.
 - **2026-12-13** Added nine papers on querying under uncertainty, navigation feedback, VLA guidance, and learned or reusable robot-use tools.
