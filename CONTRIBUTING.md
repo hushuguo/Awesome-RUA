@@ -13,6 +13,12 @@ You can suggest a paper through the [paper issue form](https://github.com/hushug
 3. Use one sentence to describe how the work handles observations, action interfaces, execution feedback, post-training, or evaluation. Insert the entry in reverse chronological order within its section.
 4. Link to the authors' public code or project page. Use `—` when you have no verified resource to link. List code, model weights, data, and reproduction requirements separately where relevant.
 
+For every reviewed entry, add or refresh the matching entry in `website/paper-summaries.zh.json`.
+Use the versionless arXiv ID (or the paper URL if it has no arXiv ID), copy the exact
+English catalog contribution into `en`, and put its concise Simplified Chinese translation
+in `zh`. Keep the paper title unchanged. The Paper Explorer build checks completeness
+and flags translations whose English source has changed.
+
 Run `python -B scripts/check_catalog.py` from the repository root to check dates, duplicate paper links, table rows, and local documentation links.
 
 | First submission | Paper | Contribution | Resources |

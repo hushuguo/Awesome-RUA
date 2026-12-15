@@ -1,0 +1,538 @@
+{
+  "2612.19032": {
+    "en": "Uses a language-model planner to select manipulation subtasks from observations, then compiles imagined video into reusable plan memory for a feedback-driven VLA.",
+    "zh": "根据观测选择操作子任务，把想象视频压缩为规划记忆，供 VLA 结合实时反馈执行。"
+  },
+  "2612.17877": {
+    "en": "Uses a vision-language model to select target subgoals and verify arrival views at specific events while a geometric controller handles navigation.",
+    "zh": "视觉语言模型在特定事件选择导航子目标并核验到达视角，几何控制器负责动作。"
+  },
+  "2612.19034": {
+    "en": "Uses execution reports and visual summaries to decide whether to retry a frozen VLA or intervene through direct robot control.",
+    "zh": "根据执行报告和视觉摘要，选择重试冻结的 VLA 或直接控制机器人纠正。"
+  },
+  "2612.18284": {
+    "en": "Lets a vision-language model select visual waypoints while a geometric controller executes navigation without additional learned perception modules.",
+    "zh": "视觉语言模型挑选画面中的航点，由几何控制器完成导航，无需额外的学习式感知。"
+  },
+  "2612.18240": {
+    "en": "Tests a command override that preserves goals reachable after the first move when a language-model controller must act before obtaining another observation.",
+    "zh": "当语言模型必须先行动再观察时，测试替换动作指令能否保住第一步之后仍可到达的目标。"
+  },
+  "2612.18237": {
+    "en": "Uses a vision-language model to prune exploration frontiers and select objects to revisit from closer viewpoints.",
+    "zh": "通过视觉语言模型筛选探索边界，再选择值得走近复查的物体。"
+  },
+  "2612.18131": {
+    "en": "Runs perception, dialogue, and robot actions asynchronously so an agent can revise one step without dropping the broader goal or accepting stale feedback.",
+    "zh": "让感知、对话和动作异步运行，使智能体能改当前步骤而不丢整体目标或采信旧反馈。"
+  },
+  "2612.17848": {
+    "en": "Runs compiled robot skills by default and invokes a language model on disruption before resuming the interrupted program from explicit state.",
+    "zh": "平时运行编译好的技能，遇扰动才调用语言模型纠正，再从明确保存的状态恢复程序。"
+  },
+  "2612.17670": {
+    "en": "Validates plans proposed by an onboard language model before executing them and gates actuator updates on fresh hardware feedback.",
+    "zh": "执行前审核机载语言模型的计划，拿到最新硬件反馈后才更新执行器指令。"
+  },
+  "2612.16356": {
+    "en": "Uses one vision-language model to choose between reasoning with tools and decoding a continuous action chunk in parallel.",
+    "zh": "让一个视觉语言模型在调用工具推理和并行解码连续动作块之间做选择。"
+  },
+  "2612.17072": {
+    "en": "OpenSauce uses coding agents to distill robot debugging experience into reusable skills and adapt them through platform-specific tools.",
+    "zh": "用编程智能体提炼可复用的调试技能，再借助各机器人平台的工具适配。"
+  },
+  "2612.16866": {
+    "en": "Uses a vision-language agent to choose object rotations and inspect the resulting views while a local policy tracks and holds the object.",
+    "zh": "视觉语言智能体选择如何旋转物体并检查新视角，局部策略负责跟踪和稳住物体。"
+  },
+  "2612.16436": {
+    "en": "Uses vision-language reasoning to plan pre-grasp operations and choose among geometrically generated grasp candidates shown on the scene image.",
+    "zh": "用视觉语言推理安排抓取前操作，并从标在图像上的几何抓取候选中选择。"
+  },
+  "2612.16268": {
+    "en": "Uses language models to select search landmarks and vision-language reasoning to decide when to move obstacles, updating the map after failed attempts.",
+    "zh": "语言模型选搜索地标，视觉语言推理判断何时移开障碍；失败后更新地图。"
+  },
+  "2612.16223": {
+    "en": "Uses vision-language grounding and independent execution checks to realign an end effector at task boundaries without retraining the base policy.",
+    "zh": "在任务阶段交界处结合视觉语言定位和独立执行检查，重新对准末端执行器，不重训原策略。"
+  },
+  "2612.16165": {
+    "en": "Retrieves spatially anchored memories of hazards and feeds the resulting risk explanations to a vision-language planner for replanning.",
+    "zh": "检索带空间位置的危险记录，将风险解释交给视觉语言规划器重规划。"
+  },
+  "2612.16041": {
+    "en": "Uses a vision-language planner to invoke humanoid motor experts and revise proposed actions after a world-model preview on precision subtasks.",
+    "zh": "视觉语言规划器调度人形运动专家，精细操作时用世界模型预演并修改候选动作。"
+  },
+  "2612.14496": {
+    "en": "Uses a frozen vision-language model to select inspection viewpoints, verify arrivals with fresh observations, and replan after failed checks.",
+    "zh": "冻结的视觉语言模型选择观察视角，用新观测核实是否到达；失败则重规划。"
+  },
+  "2612.14929": {
+    "en": "Runs predicted read-only tool calls during reasoning and prepares follow-up queries during motion, completing them against fresh observations.",
+    "zh": "推理时预先执行预测到的只读调用，运动中准备下一次查询，等新观测到位再完成查询。"
+  },
+  "2612.14377": {
+    "en": "Uses reachability overlays, online mapping, and two levels of action primitives to connect a vision-language planner to household mobile manipulation.",
+    "zh": "通过可达区域标记、在线建图及两层动作单元，把视觉语言规划器接到家庭移动操作机器人。"
+  },
+  "2612.15093": {
+    "en": "Separates event-driven skill selection, attention-probe target tracking, and a programmed control loop for manipulation under moving targets.",
+    "zh": "将事件触发的技能选择、注意力探针目标跟踪和程序控制分开，对付移动目标。"
+  },
+  "2612.14378": {
+    "en": "Uses a coding agent to compose contact motions from demonstrations and adapt them to new tasks with stereo vision and fingertip touch.",
+    "zh": "编程智能体从示范组合接触动作，再用双目视觉和指尖触觉把动作适配到新任务。"
+  },
+  "2612.14322": {
+    "en": "Uses uncertainty about the current robot state to choose when to ask for feedback and what to ask before continuing the plan.",
+    "zh": "用对当前机器人状态的不确定性，决定何时请求反馈以及问什么。"
+  },
+  "2612.13580": {
+    "en": "Queues short actions that a visual monitor can interrupt, then trains a compact planner to complete tasks with fewer calls and steps.",
+    "zh": "将短动作放入可被视觉监控打断的队列，并训练轻量规划器减少调用和动作步数。"
+  },
+  "2612.12448": {
+    "en": "Connects coding agents to robots through ROS 2 and turns interaction experience into reusable skills or standalone control programs.",
+    "zh": "通过 ROS 2 连接编程智能体与机器人，把交互经验变成可复用技能或独立控制程序。"
+  },
+  "2612.13192": {
+    "en": "Records scene changes as typed graph commits, proposes the next subgoal for a VLA, and checks it against observed changes.",
+    "zh": "将场景变化记为带类型的图更新，提出 VLA 的下一子目标，再用实测变化核验。"
+  },
+  "2612.13848": {
+    "en": "Coordinates vision-language agents that check gripper motion, object state, and contact to detect failures and select where a frozen robot policy should resume.",
+    "zh": "多个视觉语言智能体分工检查夹爪、物体和接触状态，识别失败并决定冻结策略从哪里恢复。"
+  },
+  "2612.13810": {
+    "en": "Uses prediction discrepancies and subgoal completion to call a vision-language planner while a faster perception-action loop executes delegated skills.",
+    "zh": "用预测偏差或子目标完成事件触发视觉语言规划，已委派技能由更快的感知控制循环执行。"
+  },
+  "2612.12919": {
+    "en": "Translates an agent's tool-grounded selections of targets and task phases into constraints for a frozen policy before executing short action prefixes.",
+    "zh": "把智能体用工具选出的目标和任务阶段变成冻结策略的约束，再运行短动作前缀。"
+  },
+  "2612.12633": {
+    "en": "Uses a code-writing planner and visual checks to hand off control between geometric tools and a local VLA during extraction and placement.",
+    "zh": "用编程规划器与视觉核验，在取出和放置时于几何工具与局部 VLA 之间切换。"
+  },
+  "2612.10533": {
+    "en": "Converts tactile images into compact physical states that a vision-language model or generated policy can use during manipulation.",
+    "zh": "把触觉图像压缩成简洁的物理状态，供视觉语言模型或生成的策略使用。"
+  },
+  "2612.11103": {
+    "en": "Pairs a simulated low-latency accelerator with robot tools that compute geometry from observations and check action feasibility before execution.",
+    "zh": "在仿真中将低延迟加速器与机器人工具结合：从观测算几何，执行前验证动作可行性。"
+  },
+  "2612.10357": {
+    "en": "Lets a general coding agent use observations and execution results to choose tools or write programs in a persistent mobile manipulation session.",
+    "zh": "通用编程智能体在持续移动操作中，根据观测与执行结果选工具或编写程序。"
+  },
+  "2612.12095": {
+    "en": "Checks vision-language-model-generated robot programs in a digital twin and searches alternative sequences when they violate spatial or timing constraints.",
+    "zh": "在数字孪生中检查视觉语言模型生成的机器人程序；不符合空间或时间约束时搜索替代序列。"
+  },
+  "2612.08956": {
+    "en": "Lets a vision-language reasoner delegate navigation subgoals to a short-chunk policy and use execution reports to replan or backtrack.",
+    "zh": "视觉语言推理模块将导航子目标交给短动作块策略，根据执行报告重规划或回退。"
+  },
+  "2612.09158": {
+    "en": "Calls a frozen vision-language planner when an estimated goal predicate changes or observed object motion deviates from its prediction.",
+    "zh": "当估计的目标条件改变、或实际物体运动偏离预测时，调用冻结的视觉语言规划器。"
+  },
+  "2612.06860": {
+    "en": "Lets a vision-language model specify motion objectives and constraints, then revise them when local adjustments no longer improve execution.",
+    "zh": "视觉语言模型设置运动目标和约束，局部调整不再奏效时重新修改。"
+  },
+  "2612.06958": {
+    "en": "Connects a coding agent to robot capabilities through a bidirectional protocol, combining policy guidance and physical feedback with resumable task state.",
+    "zh": "通过双向协议连接编程智能体与机器人，结合策略指引、物理反馈及可恢复的任务状态。"
+  },
+  "2612.05002": {
+    "en": "Uses explicit geometric instructions and action verification to narrow the choices available to open-weight robot agents.",
+    "zh": "用明确的几何指令与动作核验缩小开放权重机器人智能体的动作选择范围。"
+  },
+  "2612.06597": {
+    "en": "Connects a vision-language task planner to validated primitives and uses structured failure context to choose a local correction, a new plan, or termination.",
+    "zh": "将视觉语言规划器接到已验证的动作单元上，据结构化失败信息选择局部纠正、重规划或终止。"
+  },
+  "2612.04330": {
+    "en": "StageCraft reconstructs a task-relevant 3D scene and rehearses candidate motions in a resettable environment.",
+    "zh": "重建与任务相关的三维场景，在可重置环境中预演候选动作。"
+  },
+  "2612.02981": {
+    "en": "Runs VLM decisions through typed robot actions, maintains execution state outside the model, and checks visual grounding before motion and outcomes afterward.",
+    "zh": "把 VLM 决策转换成明确类型的动作，在模型外维护执行状态，动作前后分别核对视觉定位与结果。"
+  },
+  "2612.01109": {
+    "en": "Compresses contact records into tactile memories that a coding agent can retrieve when generating new programs.",
+    "zh": "把接触记录压缩成触觉记忆，供编程智能体生成新程序时检索。"
+  },
+  "2611.40769": {
+    "en": "Uses geometric evidence to verify candidate actions when a tool-using agent takes over after a learned manipulation policy fails.",
+    "zh": "学习式操作策略失败后，用工具型智能体接管，并通过几何证据核验候选动作。"
+  },
+  "2611.40563": {
+    "en": "Monitors execution and preserves reusable experience for subsequent attempts.",
+    "zh": "监控执行并保存可复用经验，供后续尝试使用。"
+  },
+  "2611.38632": {
+    "en": "Compiles a manipulation plan from a human demonstration into a local program that uses tactile feedback to monitor contact and adjust motion.",
+    "zh": "把人类操作示范编译为本地程序，利用触觉监控接触并调整运动。"
+  },
+  "2611.36808": {
+    "en": "Has a coding agent build an executable task model that predicts subgoal outcomes and helps detect failures and recover during execution.",
+    "zh": "由编程智能体构建可执行的任务模型，预测子目标结果，帮助检测失败与恢复。"
+  },
+  "2611.36564": {
+    "en": "Uses constraints written in Lean to find and verify actions before executing them in simulation.",
+    "zh": "用 Lean 表达约束，先搜索和验证动作，再在仿真中执行。"
+  },
+  "2611.35981": {
+    "en": "Switches between a learned policy and generated code within a task stage while preserving context across handoffs.",
+    "zh": "在同一任务阶段内切换学习式策略与生成代码，并在交接时保留上下文。"
+  },
+  "2611.29377": {
+    "en": "Combines vision, force, and tactile feedback to evaluate adaptation during contact-rich manipulation.",
+    "zh": "融合视觉、力与触觉，评估接触密集操作中的适应能力。"
+  },
+  "2611.27182": {
+    "en": "Lets an agent write execution monitors that interrupt a running policy and trigger replanning when the scene changes.",
+    "zh": "让智能体编写执行监控程序，在场景变化时打断正在运行的策略并触发重规划。"
+  },
+  "2611.16872": {
+    "en": "Requests demonstrations or runs simulations as needed, then saves skills learned through physical interaction as executable programs.",
+    "zh": "按需请求示范或运行仿真，再把物理交互中学到的技能保存为可执行程序。"
+  },
+  "2611.14115": {
+    "en": "Uses camera-grounded gates to review tasks, actions, and irreversible steps, and evaluates the harness with RoboRisk in simulation and on a physical robot.",
+    "zh": "借助相机观测审核任务、动作和不可逆步骤，用 RoboRisk 在仿真与真机上评估。"
+  },
+  "2611.09892": {
+    "en": "Lets a generalist model write and run Python for sensing and direct manipulation, then checks how a persistent memory affects later episodes.",
+    "zh": "通用模型编写并运行 Python 来感知和直接操作，再检查持久记忆对后续回合的影响。"
+  },
+  "2611.01560": {
+    "en": "Gives different open-weight models a shared tool interface and execution feedback.",
+    "zh": "为不同开放权重模型提供统一的工具接口和执行反馈。"
+  },
+  "2610.42141": {
+    "en": "Uses rollout feedback to revise the controller code and persistent memory around a frozen robot policy.",
+    "zh": "根据策略运行反馈，修改冻结策略外围的控制代码和持久记忆。"
+  },
+  "2610.18867": {
+    "en": "Saves programs and lessons across episodes for reuse with a frozen base model.",
+    "zh": "跨回合保存程序与经验，供权重固定的基础模型复用。"
+  },
+  "2610.02459": {
+    "en": "Gives an off-the-shelf coding agent a native ROS 2 workspace and tests zero-shot manipulation in simulation.",
+    "zh": "向现成编程智能体提供原生 ROS 2 工作区，在仿真中测试零样本操作。"
+  },
+  "2610.14018": {
+    "en": "Provides a minimal coding interface across robot embodiments and studies how interaction trajectories from different toolsets can support joint training.",
+    "zh": "对不同机器人本体提供轻量编程接口，研究不同工具集采集的交互轨迹如何用于联合训练。"
+  },
+  "2609.29389": {
+    "en": "Exposes region grounding, depth measurements, and grasp candidates as tools and explores distillation from a stronger model's trajectories.",
+    "zh": "把区域定位、深度测量及抓取候选做成工具，探索从更强模型的轨迹蒸馏。"
+  },
+  "2609.12541": {
+    "en": "Uses physical feedback to revise control code and studies how reusing prior experience affects repeated tasks.",
+    "zh": "用物理反馈修订控制代码，研究复用历史经验对重复任务的影响。"
+  },
+  "2609.10522": {
+    "en": "Connects vision-language models to different robots through discrete semantic actions and evaluates zero-shot and fine-tuned models.",
+    "zh": "用离散语义动作连接视觉语言模型和不同机器人，评估零样本与微调结果。"
+  },
+  "2607.00272": {
+    "en": "Uses execution traces to revise robot programs, search for alternative solutions, and retain validated fixes in a reusable library.",
+    "zh": "依据执行轨迹改程序、搜索替代方案，把核验过的修复保存到可复用库。"
+  },
+  "2606.19419": {
+    "en": "Uses self-directed play to acquire skills and evaluates reuse on held-out manipulation tasks with a frozen library.",
+    "zh": "用自主探索习得技能，再用冻结的技能库评估在留出操作任务上的复用效果。"
+  },
+  "2612.18668": {
+    "en": "Orchestrates humanoid skills with a reasoning agent and uses execution feedback to refine both the harness and its underlying policies.",
+    "zh": "推理智能体调度人形机器人技能，再用执行反馈改进调度框架与底层策略。"
+  },
+  "2612.18632": {
+    "en": "Uses a language model to refine executable symbolic costs for a bimanual planner from closed-loop rollout feedback.",
+    "zh": "从闭环运行得到反馈，让语言模型改写双臂规划器可执行的符号代价函数。"
+  },
+  "2612.18627": {
+    "en": "Trains a compact vision-language agent on a structured action-and-feedback interface and uses overlapping cloud and edge execution to shorten control turns.",
+    "zh": "用结构化的动作反馈接口训练轻量视觉语言智能体，让云端推理与边缘执行重叠以缩短控制回合。"
+  },
+  "2612.18192": {
+    "en": "Uses execution feedback to identify weak skills and alternates targeted reinforcement learning with revisions to a coding agent's planning interface.",
+    "zh": "依据执行反馈找薄弱技能，交替进行针对性强化学习和编程智能体规划接口修订。"
+  },
+  "2612.18043": {
+    "en": "Uses coding agents to improve assembly recovery programs and uses simulation and deployment feedback to update which failures to practice.",
+    "zh": "用编程智能体改进装配恢复程序，再根据仿真与部署反馈决定练习哪些失败。"
+  },
+  "2612.17172": {
+    "en": "Trains a robot-use agent to emit executable Python with short line-level annotations that preserve context not expressed by the code.",
+    "zh": "训练机器人智能体生成可执行 Python，配简短逐行注释保留代码没表达的上下文。"
+  },
+  "2612.16912": {
+    "en": "Uses agent-written programs to start reinforcement learning, then distills teacher demonstrations and corrections into visuomotor policies for mobile bimanual manipulation.",
+    "zh": "用智能体生成的程序启动强化学习，再把教师示范及纠正动作蒸馏进移动双臂视觉运动策略。"
+  },
+  "2612.15470": {
+    "en": "Trains a vision-language model with simulation rewards to generate executable motion chunks from current images and execution receipts.",
+    "zh": "用仿真奖励训练视觉语言模型，让它根据当前画面与执行回执生成可执行动作块。"
+  },
+  "2612.13193": {
+    "en": "Uses execution feedback to refine a coding agent's instructions and tools with fixed model weights, then packages them as reusable skills.",
+    "zh": "保持模型权重固定，用执行反馈改进编程智能体的指令和工具，并封装成可复用技能。"
+  },
+  "2612.13474": {
+    "en": "Uses an agentic teacher to try reversible local repairs, hand control back to the policy, and turn successful recoveries into training data.",
+    "zh": "教师智能体尝试可撤销的局部修复后将控制权交回原策略，再把成功恢复变成训练数据。"
+  },
+  "2612.11024": {
+    "en": "Uses completed episodes to revise and test reusable robot instructions and Python tools while keeping the models fixed.",
+    "zh": "依据已完成回合改写及测试可复用的机器人指令和 Python 工具，模型不变。"
+  },
+  "2612.10332": {
+    "en": "Compiles rollout failures into a reusable program that introduces perturbations and collects corrective demonstrations without further agent calls.",
+    "zh": "把失败轨迹转成可复用程序，用来施加扰动并收集纠正示范，无需再调用智能体。"
+  },
+  "2612.08766": {
+    "en": "Uses recorded physical robot interactions and a vision-language reviewer to test proposed harness changes before deploying an updated version.",
+    "zh": "用真机交互记录和视觉语言审阅模块检验框架改动，再部署新版。"
+  },
+  "2612.07435": {
+    "en": "Uses a language model to build and verify state-feedback programs that compose a frozen humanoid controller's behaviors into reusable skills.",
+    "zh": "让语言模型构建并核验带状态反馈的程序，把冻结人形控制器的行为组合成可复用技能。"
+  },
+  "2612.06021": {
+    "en": "Reduces inference latency with concise expert trajectories, 3D perception tools, and reinforcement learning in simulation.",
+    "zh": "用简洁专家轨迹、三维感知工具和仿真强化学习降低推理延迟。"
+  },
+  "2612.06252": {
+    "en": "Uses policy rollouts to identify failures and iteratively revise the robot programs that generate imitation-learning demonstrations.",
+    "zh": "用策略执行轨迹找出失败情形，迭代修改用来生成模仿学习示范的机器人程序。"
+  },
+  "2612.03077": {
+    "en": "Distills from interactions collected by the student model so training covers states reached through its own errors.",
+    "zh": "蒸馏学生模型自己收集的交互轨迹，把它因自身错误而进入的状态也纳入训练。"
+  },
+  "2612.02557": {
+    "en": "Trains open-weight agents to predict end-effector actions using simulation reinforcement learning and distillation, then evaluates transfer to physical robots.",
+    "zh": "在仿真中用强化学习和蒸馏训练开放权重智能体预测末端动作，并评估真机迁移。"
+  },
+  "2612.04415": {
+    "en": "Uses reinforcement learning to train a high-level planner to track the state that results from low-level actions.",
+    "zh": "用强化学习训练上层规划器跟踪低层动作执行后的状态。"
+  },
+  "2611.41846": {
+    "en": "Uses a coding agent to train stage-specific visuomotor skills and visual localizers in simulation for a VLM to invoke during precise manipulation.",
+    "zh": "在仿真里让编程智能体训练分阶段的视觉运动技能和视觉定位模块，供 VLM 精细操作时调用。"
+  },
+  "2611.26196": {
+    "en": "Distills teacher tool calls and combines supervised fine-tuning with outcome rewards to train a closed-loop agent.",
+    "zh": "蒸馏教师的工具调用，结合监督微调与任务结果奖励训练闭环智能体。"
+  },
+  "2611.18562": {
+    "en": "PEAR trains an open-weight model to output end-effector poses using reinforcement learning in simulation, then evaluates transfer to a physical robot.",
+    "zh": "PEAR 在仿真中以强化学习训练开放权重模型输出末端位姿，随后评估真机迁移。"
+  },
+  "2610.40799": {
+    "en": "Uses a physics critic with access to simulator state to assign credit across tool calls. The critic is removed at test time.",
+    "zh": "让可访问仿真状态的物理评估器判断各次工具调用的贡献，并在测试时移除它。"
+  },
+  "2606.19980": {
+    "en": "Combines automatic resets, outcome verification, and physical rollouts so a coding agent can revise policy training and evaluation across iterations.",
+    "zh": "结合自动重置、结果核验与真机执行，让编程智能体逐轮修改策略训练和评估。"
+  },
+  "2606.18363": {
+    "en": "Distills trajectories from a stronger model through a shared manipulation interface and uses reinforcement learning to improve the smaller model's tool use.",
+    "zh": "通过统一操作接口蒸馏更强模型的轨迹，再以强化学习改进小模型用工具的能力。"
+  },
+  "2612.18169": {
+    "en": "Compares how language-model-generated cost programs steer simulated closed-loop robot motion and whether rank-based selection improves instruction adherence.",
+    "zh": "比较语言模型生成的代价程序怎样影响仿真闭环运动，以及按排序选动作是否更遵循指令。"
+  },
+  "2612.17522": {
+    "en": "Evaluates GPT-6-Astra as a robot policy through a shared observation and action interface across 14 simulation benchmarks without benchmark-specific prompt tuning.",
+    "zh": "以统一的观测和动作接口，在 14 个仿真基准评估 GPT-6-Astra，不按基准分别调提示词。"
+  },
+  "2612.16633": {
+    "en": "Compares zero-shot language-model agents, robot policies, and teleoperators on shared physical setups while accounting for task difficulty and session variation.",
+    "zh": "在相同真机设置中比较零样本语言模型、机器人策略及遥操作，并考虑任务难度与场次差别。"
+  },
+  "2612.17223": {
+    "en": "Evaluates whether tool-using language models meet simulated manipulation goals without unwanted outcomes, and whether agents report those outcomes.",
+    "zh": "检验工具型语言模型能否无意外后果地完成仿真操作目标，以及它是否会报告这些后果。"
+  },
+  "2612.15228": {
+    "en": "Tests perception, prediction, execution, and recovery on shared tasks, including matched replays of how language-model planners use action previews.",
+    "zh": "在相同任务中评估感知、预测、执行和恢复，并配对回放以比较语言模型规划器如何使用动作预演。"
+  },
+  "2612.15352": {
+    "en": "Benchmarks tool-using robot agents across ten simulated workdays per workplace and compares feedback from a simulated user with physical-state verification.",
+    "zh": "每个场景模拟十个工作日评估工具型机器人智能体，比较模拟用户反馈与物理状态核验。"
+  },
+  "2612.10501": {
+    "en": "Pairs visual capability probes with bimanual execution in the same episode to locate gaps between understanding and action.",
+    "zh": "在同一回合中配对测试视觉理解和双臂执行，定位理解到动作的落差。"
+  },
+  "2612.10561": {
+    "en": "Uses a shared mid-level action interface to test active perception, memory, physical reasoning, verification, and recovery in simulation.",
+    "zh": "用共享的中层动作接口在仿真中测试主动感知、记忆、物理推理、验证和恢复。"
+  },
+  "2612.11226": {
+    "en": "Tests how robot agents coordinate observation, speech, and physical actions while responding to new human cues and interruptions in simulation.",
+    "zh": "在仿真中测试机器人面对新的用户提示或中断时，如何协调观察、对话和动作。"
+  },
+  "2612.08560": {
+    "en": "Pairs interactive metric questions with robot execution in matched scenes to test whether models can act on numerical manipulation constraints.",
+    "zh": "在匹配的场景中配对交互式定量问答和机器人执行，测试模型能否按数值约束操作。"
+  },
+  "2612.06920": {
+    "en": "Uses simulated bicycle riding to isolate the effect of control deadlines and compare direct model control, generated controllers, and a PPO policy.",
+    "zh": "在仿真自行车骑行中隔离控制时限因素，比较模型直接控制、生成控制器及 PPO 策略。"
+  },
+  "2612.02930": {
+    "en": "Tests 21 open-weight models and shows how privileged observations, silent failures, and evaluation bugs complicate the interpretation of code-as-policy success rates.",
+    "zh": "测试 21 个开放权重模型，分析特权观测、未报错的失败和评测缺陷怎样影响代码控制成功率的解读。"
+  },
+  "2612.02012": {
+    "en": "Generates simulated escape rooms and validates their solutions through symbolic planning and physical simulation to assess long-horizon robot use.",
+    "zh": "生成仿真密室，经符号规划和物理仿真验证解法，从而评估长时序机器人操作。"
+  },
+  "2611.37041": {
+    "en": "Tests multi-turn manipulation tasks where later actions depend on observations, outcomes, or user preferences learned in earlier turns.",
+    "zh": "测试多轮操作中，后续动作能否利用先前的观测、结果或获知的用户偏好。"
+  },
+  "2611.34778": {
+    "en": "Compares agent orchestration, code structure, and model call timing across eight simulation benchmarks.",
+    "zh": "在八个仿真基准比较智能体的调度、代码结构和模型调用时间。"
+  },
+  "2611.31201": {
+    "en": "Uses controlled comparisons to study prompting, action spaces, and tool use when frontier models act as robot policies.",
+    "zh": "用受控对照研究前沿模型充当机器人策略时，提示、动作空间和工具使用的影响。"
+  },
+  "2611.16009": {
+    "en": "Starts from the official RoboDojo interface and isolates the effects of observation history, action duration, and scene geometry.",
+    "zh": "以 RoboDojo 官方接口为起点，分别检验观测历史、动作时长与场景几何的影响。"
+  },
+  "2610.28259": {
+    "en": "Probes depth, tactile feedback, and in-context learning for direct manipulation and introduces LIBERO-GeoMotion for geometry-constrained tasks.",
+    "zh": "测试深度、触觉与上下文学习对直接操作的影响，并提出带几何约束任务的 LIBERO-GeoMotion。"
+  },
+  "2609.38537": {
+    "en": "Compares direct control, coordination with learned policies, and feedback-driven adaptation across six task domains.",
+    "zh": "在六类任务中比较直接控制、与学习策略协作、以及基于反馈进行适应。"
+  },
+  "2609.33807": {
+    "en": "Uses 25 manipulation tasks to assess how multimodal models turn visual reasoning into executable code. The authors say the full dataset is not released.",
+    "zh": "用 25 项操作任务评估多模态模型如何把视觉推理转成可执行代码；作者称未公开完整数据集。"
+  },
+  "2609.31760": {
+    "en": "Examines why local skill fixes passed their tests while a long-horizon manipulation task remained unsolved after repeated improvement rounds.",
+    "zh": "分析局部技能修复为什么通过单项测试，却经过多轮改进仍无法完成长时序操作任务。"
+  },
+  "2609.24170": {
+    "en": "Compares three language models as direct controllers across all 42 RoboDojo simulation tasks.",
+    "zh": "比较三个语言模型直接控制机器人完成 RoboDojo 全部 42 项仿真任务的表现。"
+  },
+  "2607.04434": {
+    "en": "Offers a common benchmark for simulated and physical manipulation, including tests of precision, memory, and long-horizon execution.",
+    "zh": "提供统一的仿真与真机操作评测，覆盖操作精度、记忆和长时序执行。"
+  },
+  "2604.09860": {
+    "en": "Uses controlled scene changes to probe visual, procedural, and relational capabilities in task-generalist policies.",
+    "zh": "有控制地修改场景，测试通用策略的视觉理解、操作流程和关系推理能力。"
+  },
+  "2603.22435": {
+    "en": "CaP-Gym provides an interactive environment, and CaP-Bench compares action abstractions and feedback settings.",
+    "zh": "CaP-Gym 提供交互式环境；CaP-Bench 对比不同动作抽象与反馈设置。"
+  },
+  "2603.04356": {
+    "en": "Provides kitchen scenes, everyday tasks, and demonstrations for mobile manipulation training and evaluation.",
+    "zh": "提供厨房场景、日常任务与示范数据，用于移动操作的训练和评估。"
+  },
+  "2602.11337": {
+    "en": "Provides indoor scenes and object assets for large-scale simulation of navigation and manipulation.",
+    "zh": "提供室内场景和物体资产，用于大规模导航与操作仿真。"
+  },
+  "2612.06775": {
+    "en": "Reviews how embodied systems improve policies, skill libraries, and later learning procedures across iterations.",
+    "zh": "综述具身系统如何逐轮改进策略、技能库和后续学习流程。"
+  },
+  "2612.06301": {
+    "en": "Uses a Push-T example to show how to connect a language model to observations, tools, and a controller.",
+    "zh": "借助 Push-T 示例演示如何将语言模型连到观测、工具和控制器。"
+  },
+  "2610.20442": {
+    "en": "Surveys agentic robotics through its models, data, environments, and robot interaction interfaces.",
+    "zh": "围绕模型、数据、环境和机器人交互接口综述智能体机器人研究。"
+  },
+  "2510.03827": {
+    "en": "Tests robustness to distribution shifts in LIBERO by changing objects, initial states, instructions, and environments.",
+    "zh": "通过改变 LIBERO 中的物体、初始状态、指令和环境，测试策略对分布偏移的鲁棒性。"
+  },
+  "2502.05485": {
+    "en": "Passes a 2D path from a high-level vision-language model to a low-level 3D control policy.",
+    "zh": "上层视觉语言模型生成二维路径，下层三维策略按照该路径控制机器人。"
+  },
+  "2501.04268": {
+    "en": "Synthesizes policy-code training data from videos collected in the wild and uses the generated programs for manipulation.",
+    "zh": "从自然场景视频合成策略代码训练数据，并让机器人执行生成程序。"
+  },
+  "2409.01652": {
+    "en": "Generates spatiotemporal keypoint constraints for an optimizer that computes arm motions.",
+    "zh": "生成时空关键点约束，再用优化器计算机械臂运动。"
+  },
+  "2402.16117": {
+    "en": "Trains a model to generate robot programs that combine visual grounding and control APIs.",
+    "zh": "训练模型生成结合视觉定位和控制 API 的机器人程序。"
+  },
+  "2402.14623": {
+    "en": "Uses a shared ROS interface to test whether generated programs run in simulation and on different robot arms.",
+    "zh": "用统一 ROS 接口测试生成程序能否在仿真和不同机械臂上运行。"
+  },
+  "2401.12202": {
+    "en": "Assembles existing perception, navigation, and grasping modules for open-vocabulary mobile pick-and-drop in real homes.",
+    "zh": "组合现有感知、导航和抓取模块，在真实住宅中实现开放词汇移动抓取与投放。"
+  },
+  "2307.06135": {
+    "en": "Searches task-relevant parts of a 3D scene graph and uses simulator feedback to revise long-horizon plans.",
+    "zh": "搜索三维场景图中与任务相关的部分，根据仿真反馈修改长时序计划。"
+  },
+  "2307.05973": {
+    "en": "Composes 3D value maps that encode goals and obstacle constraints, then optimizes trajectories against them.",
+    "zh": "将目标与避障约束编码为三维价值图，再据此优化轨迹。"
+  },
+  "2306.03310": {
+    "en": "Uses simulated manipulation tasks to measure knowledge transfer in lifelong robot learning.",
+    "zh": "用仿真操作任务衡量机器人持续学习中的知识迁移。"
+  },
+  "2209.11302": {
+    "en": "Uses program-like prompts to describe available objects and actions and generate executable task plans.",
+    "zh": "用程序风格的提示描述可用物体和动作并生成可执行任务计划。"
+  },
+  "2209.07753": {
+    "en": "Turns natural language instructions into executable programs that call perception and control APIs.",
+    "zh": "将自然语言指令转成可调用感知和控制 API 的程序。"
+  },
+  "2207.05608": {
+    "en": "Feeds scene descriptions, success signals, and human input back into online planning.",
+    "zh": "将场景描述、成功信号和用户输入反馈给规划器，在线调整计划。"
+  },
+  "2204.01691": {
+    "en": "Combines a language model's estimate of skill relevance with a learned estimate of whether the skill can succeed.",
+    "zh": "结合语言模型对技能相关性的判断，与学习得到的技能成功概率。"
+  },
+  "2201.07207": {
+    "en": "Uses a language model to propose plans and maps them to actions that a virtual agent can execute.",
+    "zh": "用语言模型提出计划，再映射为虚拟智能体能执行的动作。"
+  }
+}

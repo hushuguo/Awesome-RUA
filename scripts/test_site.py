@@ -1,10 +1,11 @@
 import re
+import json
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from build_site import AREAS, ROOT, build, catalog, evidence_catalog, link, render_paper
+from build_site import AREAS, ROOT, build, catalog, evidence_catalog, link, render_paper, summary_catalog
 from check_arxiv import Paper, add_rows, split_readme
 
 
@@ -36,7 +37,20 @@ class ExplorerTests(unittest.TestCase):
             self.assertIn('data-zh="后训练与蒸馏">Post-training and distillation', page)
             self.assertIn('<option value="physical" data-zh="真机">Physical robot</option>', page)
             self.assertIn('<h2 lang="en">', page)
-            self.assertIn('<p lang="en">', page)
+            self.assertEqual(page.count(' data-summary>'), len(catalog(self.readme)))
+            asset = re.search(r'src="./(site\.[a-f0-9]+\.js)"', page)
+            self.assertTrue((Path(tmp) / asset[1]).is_file())
+
+    def test_chinese_summary_rejects_missing_and_outdated_translations(self):
+        papers = catalog(self.readme)
+        key = papers[0][5]
+        translations = json.loads((ROOT / "website/paper-summaries.zh.json").read_text(encoding="utf-8"))
+        original = translations.pop(key)
+        with self.assertRaisesRegex(ValueError, "missing"):
+            summary_catalog(json.dumps(translations), papers)
+        translations[key] = {**original, "en": "Old summary"}
+        with self.assertRaisesRegex(ValueError, "needs review"):
+            summary_catalog(json.dumps(translations), papers)
 
     def test_evidence_supports_multiple_settings_and_does_not_guess(self):
         papers = catalog(self.readme)
