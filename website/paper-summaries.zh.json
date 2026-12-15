@@ -542,5 +542,89 @@
   "2201.07207": {
     "en": "Uses a language model to propose plans and maps them to actions that a virtual agent can execute.",
     "zh": "用语言模型提出计划，再映射为虚拟智能体能执行的动作。"
+  },
+  "2612.19475": {
+    "en": "A vision-language agent edits predicted 3D point trajectories, and a world model regenerates the forecast and decodes revised robot actions.",
+    "zh": "视觉语言智能体修改预测的三维点轨迹，世界模型据此重新生成未来预测，并解码出修正后的机器人动作。"
+  },
+  "2612.19531": {
+    "en": "Evaluates frontier language-model agents through real robot tools on 18 tasks spanning tabletop, humanoid, and dexterous-hand platforms.",
+    "zh": "在涵盖桌面机器人、人形机器人及灵巧手的 18 项真机任务中，评估前沿语言模型智能体通过工具操控机器人的表现。"
+  },
+  "2612.19550": {
+    "en": "Uses a coding agent to refine a robot program from one demonstration across simulated layouts, then distills edits and outcomes into reusable skills for an online agent.",
+    "zh": "从一次演示出发，让编码智能体在多种仿真布局中改进机器人程序，再将修改及执行结果提炼为在线智能体可复用的技能。"
+  },
+  "2612.19615": {
+    "en": "Coordinates language-model-controlled heterogeneous robot teams through a shared task graph updated during execution and selective asynchronous notifications.",
+    "zh": "通过随执行更新的共享任务图与选择性异步通知，协调由语言模型控制的异构机器人团队。"
+  },
+  "2612.20074": {
+    "en": "Constructs and updates in-context demonstrations from completed gripper interactions in the agent's own rollouts, including episodes that ultimately fail.",
+    "zh": "从智能体自身运行中已经完成的夹爪交互片段构造并更新上下文演示，也利用最终失败的轨迹。"
+  },
+  "2612.20083": {
+    "en": "Lets a multimodal robot policy choose whether and where to request additional views, then use the new evidence in manipulation decisions.",
+    "zh": "让多模态机器人策略自主决定是否获取额外视角及从哪里观察，再用新的视觉证据指导操作决策。"
+  },
+  "2612.20497": {
+    "en": "Connects a frozen vision-language model to navigation tools and a persistent atlas of geometry and semantic keyframes shared across tasks.",
+    "zh": "将冻结的视觉语言模型接入导航工具，并通过可持久化的地图跨任务复用几何信息和语义关键帧。"
+  },
+  "2612.20788": {
+    "en": "Searches cloud-edge routing configurations for robot-agent planning, periodic calls, and tool-error recovery, and compacts tool messages at runtime.",
+    "zh": "为机器人智能体的规划、定期调用及工具报错恢复搜索云边路由配置，并在运行时精简工具消息。"
+  },
+  "2612.20904": {
+    "en": "Requests kinesthetic teaching for failed motion segments and turns the demonstrated relative motion into reusable, observation-conditioned robot skills.",
+    "zh": "在动作片段失败时请求人手引导示教，将示范中的相对运动转成可随当前观测调整的可复用机器人技能。"
+  },
+  "2612.20951": {
+    "en": "Uses coding agents to synthesize and revise closed-loop dexterous-hand and humanoid policies from simulated execution feedback.",
+    "zh": "让编码智能体根据仿真执行反馈生成并迭代灵巧手和人形机器人的闭环控制程序。"
+  },
+  "2612.21809": {
+    "en": "Uses an LLM teacher to repair failures conditional on a VLA student's rollouts, then re-executes and verifies the corrections as training demonstrations.",
+    "zh": "语言模型教师根据 VLA 学生实际执行时暴露的失败做修正，再重跑并验证，将可复现的修正转成训练演示。"
+  },
+  "2612.21840": {
+    "en": "Combines trajectory SFT, online reinforcement learning, and test-time context management for a compact robot-use agent that outputs actions without external tools.",
+    "zh": "结合轨迹监督微调、在线强化学习与推理时上下文管理，使小型机器人智能体无需外部工具即可直接输出动作。"
+  },
+  "2612.22108": {
+    "en": "Constrains coding agents developing insertion controllers to fixed stages, calibrated perception-to-motion mappings, and phase-specific force checks.",
+    "zh": "为编写插入控制程序的编码智能体规定固定阶段、经标定的视觉到运动映射，以及分阶段的力信号检查。"
+  },
+  "2612.22178": {
+    "en": "Trains skill-specific VLA experts on labeled demonstration segments and lets a high-level agent compose them, then updates individual experts with collected skill rollouts.",
+    "zh": "用带标签的演示片段训练专用 VLA 技能专家，由高层智能体组合调用，并用运行中收集的技能轨迹更新对应专家。"
+  },
+  "2612.22199": {
+    "en": "Shows a frozen multimodal agent previews of proposed VLA paths and execution history so it can select a prefix, correct it, or substitute a geometric motion.",
+    "zh": "向冻结的多模态智能体展示 VLA 路径预览和执行历史，让它选择执行前缀、局部修正或改用几何动作。"
+  },
+  "2612.22483": {
+    "en": "Builds a metric 3D point cloud from wrist-camera motion and exposes it as shared state for a language-model planner and robot controller.",
+    "zh": "利用腕部相机运动构建带真实尺度的三维点云，让语言模型规划器和机器人控制器共享这一状态。"
+  },
+  "2612.22655": {
+    "en": "Uses shared observation and execution feedback to build compact local VLM contexts while coordinating dependencies and resource conflicts between embodied agents.",
+    "zh": "用共享的观测和执行反馈为各视觉语言模型整理精简上下文，同时协调具身智能体之间的任务依赖和资源冲突。"
+  },
+  "2612.22791": {
+    "en": "Adds a Bayesian harness that tracks grasp failure hypotheses, requests active wrist-camera checks, and searches locally for revised grasps.",
+    "zh": "加入贝叶斯控制层，跟踪多种抓取失败假设，按需调用腕部相机主动核验，并在局部搜索修正后的抓取动作。"
+  },
+  "2612.22936": {
+    "en": "Gives a multimodal agent a shared interface for retaining, refining, or replacing motion proposals from an action foundation model.",
+    "zh": "用统一的动作接口，让多模态智能体能够保留、细化或替换动作基础模型提出的运动方案。"
+  },
+  "2612.22941": {
+    "en": "Turns robot trajectories into replay-verified action dialogues for continued pretraining, supervised fine-tuning, and agentic RL in a model that directly emits robot pose targets.",
+    "zh": "将机器人轨迹转换为经回放验证的动作对话，用于持续预训练、监督微调与智能体强化学习，让模型直接输出机器人位姿目标。"
+  },
+  "2612.22959": {
+    "en": "Breaks tasks into actions with checkable effects, dispatches them to analytical primitives or a frozen VLA, and calls an LLM agent for recovery when they fail.",
+    "zh": "把任务分解为效果可核验的原子动作，分配给解析动作原语或冻结的 VLA，执行失败时再调用语言模型智能体恢复。"
   }
 }
