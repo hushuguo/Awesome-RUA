@@ -151,6 +151,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | Orchestrates humanoid skills with a reasoning agent and uses execution feedback to refine both the harness and its underlying policies. | — |
 | 2026-12-11 | [Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization](https://arxiv.org/abs/2612.18632) | Uses a language model to refine executable symbolic costs for a bimanual planner from closed-loop rollout feedback. | — |
 | 2026-12-11 | [Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://arxiv.org/abs/2612.18627) | Trains a compact vision-language agent on a structured action-and-feedback interface and uses overlapping cloud and edge execution to shorten control turns. | [Serving runtime](https://github.com/RLinf/RUAInfer) |
 | 2026-12-11 | [CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks](https://arxiv.org/abs/2612.18192) | Uses execution feedback to identify weak skills and alternates targeted reinforcement learning with revisions to a coding agent's planning interface. | [Project repository](https://github.com/PKU-VaLuE-Lab/CoGrow) |
@@ -181,6 +182,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
 | 2026-12-11 | [Beyond Task Success in Language-Conditioned Robotics](https://arxiv.org/abs/2612.18169) | Compares how language-model-generated cost programs steer simulated closed-loop robot motion and whether rank-based selection improves instruction adherence. | — |
+| 2026-12-10 | [What Does GPT-6-Astra Score When Nothing Is Tailored to a Benchmark?](https://arxiv.org/abs/2612.17522) | Evaluates GPT-6-Astra as a robot policy through a shared observation and action interface across 14 simulation benchmarks without benchmark-specific prompt tuning. | [Code](https://github.com/starVLA/starRoboEval) |
 | 2026-12-10 | [PhAIL: Real-Robot Policy Benchmarking from First Principles](https://arxiv.org/abs/2612.16633) | Compares zero-shot language-model agents, robot policies, and teleoperators on shared physical setups while accounting for task difficulty and session variation. | [Leaderboard](https://phail.ai/) |
 | 2026-12-10 | [The Vase Test: When Honest Work Fails the Check in Robot-Use Agents](https://arxiv.org/abs/2612.17223) | Evaluates whether tool-using language models meet simulated manipulation goals without unwanted outcomes, and whether agents report those outcomes. | [Code and data](https://github.com/freddefokue/vase-test) |
 | 2026-12-09 | [RoboExam: A Shared-Task Benchmark for Robotic Components and Systems](https://arxiv.org/abs/2612.15228) | Tests perception, prediction, execution, and recovery on shared tasks, including matched replays of how language-model planners use action previews. | [Dashboard](https://roboexam.github.io/__public_latest_087d029/) |
@@ -262,6 +264,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-15** Added Thinker-RSI and starRoboEval, covering experience-driven humanoid skill orchestration and evaluation through a shared robot interface.
 - **2026-12-14** Added VTA and ViewFly, covering agent-guided video plans and event-triggered viewpoint verification.
 - **2026-12-14** Added LEASH and its RoboRisk benchmark for camera-grounded safety checks in robot-use agents.
 - **2026-12-14** Added twelve papers on selective recovery, low-latency robot agents, cost learning, and evaluating instruction adherence.
