@@ -191,7 +191,7 @@ h1 {
     serif;
   letter-spacing: -0.048em;
 }
-h1 span {
+h1 span[aria-hidden="true"] {
   color: #f59c61;
 }
 .hero p {
@@ -683,3 +683,23 @@ footer {
 }
 .evidence a { text-decoration: underline; }
 .evidence-label { font-size: .76rem; }
+
+#language {
+  flex: none;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+#language:hover {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  nav {
+    gap: 8px;
+  }
+}

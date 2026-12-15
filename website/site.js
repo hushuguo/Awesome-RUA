@@ -14,12 +14,13 @@ const normalize = (s) =>
   s
     .toLowerCase()
     .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 const papers = [...list.children].map((node) => {
   const text = normalize(
     [
       node.dataset.search,
+      ...[...node.querySelectorAll("[data-zh]")].map((el) => el.dataset.zh),
       ...[...node.querySelectorAll("h2, p, .tag, .links a")].map((el) => el.textContent),
     ].join(" "),
   );
@@ -31,6 +32,29 @@ const papers = [...list.children].map((node) => {
     year: node.querySelector("time").dateTime.slice(0, 4),
   };
 });
+const languageButton = byId("language");
+const localizedText = [...document.querySelectorAll("[data-zh]")].map((el) => [el, el.textContent]);
+const localizedLabels = [...document.querySelectorAll("[data-zh-label]")].map(
+  (el) => [el, el.getAttribute("aria-label")],
+);
+let language = "en";
+function savedLanguage() {
+  try { return localStorage.getItem("rua-language"); } catch { return null; }
+}
+function setLanguage(value) {
+  language = value === "zh" ? "zh" : "en";
+  const chinese = language === "zh";
+  document.documentElement.lang = chinese ? "zh-CN" : "en";
+  document.title = chinese ? "论文检索 · Awesome RUA" : "Paper Explorer · Awesome RUA";
+  for (const [node, english] of localizedText) node.textContent = chinese ? node.dataset.zh : english;
+  for (const [node, english] of localizedLabels)
+    node.setAttribute("aria-label", chinese ? node.dataset.zhLabel : english);
+  languageButton.lang = chinese ? "en" : "zh-CN";
+  languageButton.textContent = chinese ? "English" : "中文";
+  languageButton.setAttribute("aria-label", chinese ? "Switch to English" : "切换到简体中文");
+  showSearchHint();
+}
+
 let area = "",
   year = "",
   order = "new";
@@ -72,13 +96,15 @@ function render(updateUrl = true) {
     btn.querySelector("small").textContent = counts.get(btn.dataset.area);
   }
   for (const btn of years) btn.setAttribute("aria-pressed", btn.dataset.year === year);
-  byId("count").textContent = hits + (hits === 1 ? " paper" : " papers");
+  byId("count").textContent = language === "zh" ? `${hits} 篇论文` : hits + (hits === 1 ? " paper" : " papers");
   document.querySelector(".empty").hidden = hits > 0;
   toggle.classList.toggle("filtered", Boolean(area || year || code.checked || evidence.value));
   for (const button of resets)
     button.disabled = !(search.value || area || year || code.checked || evidence.value || order !== "new");
   if (updateUrl) {
     const params = new URLSearchParams();
+    const hasLanguage = new URLSearchParams(location.search).has("lang");
+    if (language === "zh" || hasLanguage) params.set("lang", language);
     if (search.value.trim()) params.set("q", search.value.trim());
     if (area) params.set("area", area);
     if (year) params.set("year", year);
@@ -94,6 +120,8 @@ function render(updateUrl = true) {
 
 function restore() {
   const params = new URLSearchParams(location.search);
+  const explicit = params.get("lang");
+  setLanguage(["en", "zh"].includes(explicit) ? explicit : savedLanguage());
   search.value = params.get("q") || "";
   area = areas.some((b) => b.dataset.area === params.get("area")) ? params.get("area") : "";
   year = years.some((b) => b.dataset.year === params.get("year")) ? params.get("year") : "";
@@ -146,12 +174,22 @@ document.addEventListener("keydown", (event) => {
   }
 });
 window.addEventListener("popstate", restore);
+languageButton.onclick = () => {
+  setLanguage(language === "zh" ? "en" : "zh");
+  try { localStorage.setItem("rua-language", language); } catch { /* URL still works */ }
+  const url = new URL(location.href);
+  url.searchParams.set("lang", language);
+  history.replaceState(null, "", url);
+  render(false);
+};
 const compact = matchMedia("(max-width: 520px)");
 function showSearchHint() {
-  search.placeholder = compact.matches
+  search.placeholder = language === "zh"
+    ? (compact.matches ? "搜索论文或 arXiv 编号" : "按标题、关键词或 arXiv 编号搜索")
+    : compact.matches
     ? "Search papers or arXiv ID"
     : "Search by title, keyword, or arXiv ID";
 }
 compact.addEventListener("change", showSearchHint);
-showSearchHint();
 restore();
+languageButton.hidden = false;
