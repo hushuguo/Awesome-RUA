@@ -26,6 +26,18 @@ class ExplorerTests(unittest.TestCase):
             for name in ("workbench.jpg", "mark.svg", "site.js", "site.css"):
                 self.assertTrue((Path(tmp) / name).is_file())
 
+    def test_chinese_interface_keeps_english_paper_content_and_stable_filter_keys(self):
+        with TemporaryDirectory() as tmp:
+            build(Path(tmp))
+            page = (Path(tmp) / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<html lang="en">', page)
+            self.assertIn('id="language" lang="zh-CN"', page)
+            self.assertIn('data-zh-label="搜索论文"', page)
+            self.assertIn('data-zh="后训练与蒸馏">Post-training and distillation', page)
+            self.assertIn('<option value="physical" data-zh="真机">Physical robot</option>', page)
+            self.assertIn('<h2 lang="en">', page)
+            self.assertIn('<p lang="en">', page)
+
     def test_evidence_supports_multiple_settings_and_does_not_guess(self):
         papers = catalog(self.readme)
         guide = (ROOT / "docs/evidence.md").read_text(encoding="utf-8")

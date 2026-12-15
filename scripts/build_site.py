@@ -17,6 +17,20 @@ AREAS = {
     "Benchmarks and system comparisons": "benchmarks",
     "Surveys and tutorials": "surveys",
 }
+AREA_ZH = {
+    "inference": "推理与执行反馈", "training": "后训练与蒸馏",
+    "benchmarks": "基准与系统对比", "surveys": "综述与教程",
+}
+RESOURCE_ZH = {
+    "Paper": "论文", "Code": "代码", "Core code": "核心代码", "Project": "项目主页",
+    "Project repository": "项目仓库", "Reading notes": "阅读笔记",
+    "Leaderboard": "排行榜", "Code and data": "代码与数据", "Data": "数据",
+    "Weights": "模型权重", "Harness code": "Harness 代码", "Serving runtime": "推理服务",
+    "Video": "视频", "Dataset": "数据集", "Docs": "文档",
+}
+EVIDENCE_ZH = {
+    "Simulation": "仿真", "Physical robot": "真机", "Simulation + Physical robot": "仿真与真机",
+}
 # Before the index had topical subsections, papers were grouped by year alone.
 EARLY_AREAS = {
     "2510.03827": "benchmarks", "2502.05485": "inference", "2501.04268": "training",
@@ -100,8 +114,10 @@ def link(label, url, icon):
     url = urljoin(REPO + "/blob/main/", url)
     if urlsplit(url).scheme not in {"http", "https"}:
         raise ValueError(f"Unsafe resource link: {url}")
+    zh = RESOURCE_ZH.get(label)
+    localized = f'<span data-zh="{html.escape(zh)}">{html.escape(label)}</span>' if zh else html.escape(label)
     return (f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">'
-            f'<svg aria-hidden="true"><use href="#{icon}"/></svg>{html.escape(label)}</a>')
+            f'<svg aria-hidden="true"><use href="#{icon}"/></svg>{localized}</a>')
 
 
 def render_paper(paper, evidence=None):
@@ -116,11 +132,11 @@ def render_paper(paper, evidence=None):
     alias = html.escape(f"{key} {ALIASES.get(key, '')}")
     name = next(k for k, v in AREAS.items() if v == area)
     setting, tags = evidence or ("", ())
-    badge = f'<span class="evidence-label">{html.escape(setting)}</span>' if tags else ""
+    badge = f'<span class="evidence-label" data-zh="{EVIDENCE_ZH[setting]}">{html.escape(setting)}</span>' if tags else ""
     return f"""<article data-area="{area}" data-code="{int(has_code)}" data-search="{alias}" data-evidence="{' '.join(tags)}">
-      <div class="meta"><time datetime="{date}">{date}</time><span class="tag">{name}</span>{badge}</div>
-      <h2><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(title)}</a></h2>
-      <p>{html.escape(summary)}</p><div class="links">{' '.join(links)}</div>
+      <div class="meta"><time datetime="{date}">{date}</time><span class="tag" data-zh="{AREA_ZH[area]}">{name}</span>{badge}</div>
+      <h2 lang="en"><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(title)}</a></h2>
+      <p lang="en">{html.escape(summary)}</p><div class="links">{' '.join(links)}</div>
     </article>"""
 
 
@@ -131,7 +147,7 @@ def build(destination):
     template = (ROOT / "website/index.html").read_text(encoding="utf-8")
     filters = "".join(
         f'<button type="button" data-area="{key}" aria-pressed="false">'
-        f'<span>{label}</span><small>{sum(p[-1] == key for p in papers)}</small></button>'
+        f'<span data-zh="{AREA_ZH[key]}">{label}</span><small>{sum(p[-1] == key for p in papers)}</small></button>'
         for label, key in AREAS.items()
     )
     year_buttons = "".join(
