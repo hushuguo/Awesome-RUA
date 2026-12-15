@@ -1,4 +1,12 @@
 {
+  "2612.18174": {
+    "en": "Re-queries a vision-language model when the planned route crosses uncertain terrain and uses the updated terrain estimates with LiDAR to revise the navigation costmap.",
+    "zh": "当规划路线经过地形判断不确定的区域时，再询问视觉语言模型，并将更新后的地形判断与激光雷达数据结合，修正导航代价地图。"
+  },
+  "2612.17806": {
+    "en": "Uses a language model to diagnose deployment failures from rollout logs and directly edit robot-policy weights without gradient updates.",
+    "zh": "让语言模型根据执行日志诊断部署失败的原因，直接修改机器人策略的权重，不做梯度更新。"
+  },
   "2612.19032": {
     "en": "Uses a language-model planner to select manipulation subtasks from observations, then compiles imagined video into reusable plan memory for a feedback-driven VLA.",
     "zh": "根据观测选择操作子任务，把想象视频压缩为规划记忆，供 VLA 结合实时反馈执行。"

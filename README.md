@@ -82,6 +82,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-11 | [ZETA-NAV: Zero-Shot Traversability-Aware Navigation for Uncertain Off-Road Environments](https://arxiv.org/abs/2612.18174) | Re-queries a vision-language model when the planned route crosses uncertain terrain and uses the updated terrain estimates with LiDAR to revise the navigation costmap. | — |
 | 2026-12-11 | [Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.19032) | Uses a language-model planner to select manipulation subtasks from observations, then compiles imagined video into reusable plan memory for a feedback-driven VLA. | [Project](https://visual-thought-action-model.github.io/) |
 | 2026-12-11 | [ViewFly: Semantic Viewpoint Goal Planning for Zero-Shot Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2612.17877) | Uses a vision-language model to select target subgoals and verify arrival views at specific events while a geometric controller handles navigation. | — |
 | 2026-12-11 | [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034) | Uses execution reports and visual summaries to decide whether to retry a frozen VLA or intervene through direct robot control. | [Project](https://www.di.ens.fr/willow/research/plami/) |
@@ -151,6 +152,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Sim-to-Real Policy Repair using Weight-Space Programming](https://arxiv.org/abs/2612.17806) | Uses a language model to diagnose deployment failures from rollout logs and directly edit robot-policy weights without gradient updates. | [Prompts and logs](https://github.com/MinahilRaza/sim2realwsp_logs) |
 | 2026-12-11 | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | Orchestrates humanoid skills with a reasoning agent and uses execution feedback to refine both the harness and its underlying policies. | — |
 | 2026-12-11 | [Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization](https://arxiv.org/abs/2612.18632) | Uses a language model to refine executable symbolic costs for a bimanual planner from closed-loop rollout feedback. | — |
 | 2026-12-11 | [Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://arxiv.org/abs/2612.18627) | Trains a compact vision-language agent on a structured action-and-feedback interface and uses overlapping cloud and edge execution to shorten control turns. | [Serving runtime](https://github.com/RLinf/RUAInfer) |
@@ -264,6 +266,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-15** Added two papers on uncertainty-triggered navigation feedback and repairing deployed robot policies through direct weight edits.
 - **2026-12-15** Added Thinker-RSI and starRoboEval, covering experience-driven humanoid skill orchestration and evaluation through a shared robot interface.
 - **2026-12-14** Added VTA and ViewFly, covering agent-guided video plans and event-triggered viewpoint verification.
 - **2026-12-14** Added LEASH and its RoboRisk benchmark for camera-grounded safety checks in robot-use agents.
