@@ -46,7 +46,10 @@ function setLanguage(value) {
   const chinese = language === "zh";
   document.documentElement.lang = chinese ? "zh-CN" : "en";
   document.title = chinese ? "论文检索 · Awesome RUA" : "Paper Explorer · Awesome RUA";
-  for (const [node, english] of localizedText) node.textContent = chinese ? node.dataset.zh : english;
+  for (const [node, english] of localizedText) {
+    node.textContent = chinese ? node.dataset.zh : english;
+    if (node.hasAttribute("data-summary")) node.lang = chinese ? "zh-CN" : "en";
+  }
   for (const [node, english] of localizedLabels)
     node.setAttribute("aria-label", chinese ? node.dataset.zhLabel : english);
   languageButton.lang = chinese ? "en" : "zh-CN";

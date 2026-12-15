@@ -1,6 +1,8 @@
 """Build the static GitHub Pages site from the reviewed README tables."""
 
 import html
+from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import shutil
@@ -120,7 +122,23 @@ def link(label, url, icon):
             f'<svg aria-hidden="true"><use href="#{icon}"/></svg>{localized}</a>')
 
 
-def render_paper(paper, evidence=None):
+def summary_catalog(raw, papers):
+    """Require an up-to-date Chinese translation for every reviewed summary."""
+    translations = json.loads(raw)
+    keys = {paper[5] for paper in papers}
+    if not isinstance(translations, dict) or set(translations) != keys:
+        missing = keys - set(translations) if isinstance(translations, dict) else keys
+        obsolete = set(translations) - keys if isinstance(translations, dict) else set()
+        raise ValueError(f"Chinese summaries: missing {sorted(missing)}; obsolete {sorted(obsolete)}")
+    for _, _, _, english, _, key, _ in papers:
+        entry = translations[key]
+        if (not isinstance(entry, dict) or entry.get("en") != english
+                or not isinstance(entry.get("zh"), str) or not re.search(r"[一-鿿]", entry["zh"])):
+            raise ValueError(f"Chinese summary needs review for {key}.")
+    return {key: entry["zh"] for key, entry in translations.items()}
+
+
+def render_paper(paper, evidence=None, summary_zh=None):
     date, title, url, summary, resources, key, area = paper
     links = [link("Paper", url, "file")]
     has_code = False
@@ -133,16 +151,20 @@ def render_paper(paper, evidence=None):
     name = next(k for k, v in AREAS.items() if v == area)
     setting, tags = evidence or ("", ())
     badge = f'<span class="evidence-label" data-zh="{EVIDENCE_ZH[setting]}">{html.escape(setting)}</span>' if tags else ""
+    localized = f' data-zh="{html.escape(summary_zh)}" data-summary' if summary_zh else ""
     return f"""<article data-area="{area}" data-code="{int(has_code)}" data-search="{alias}" data-evidence="{' '.join(tags)}">
       <div class="meta"><time datetime="{date}">{date}</time><span class="tag" data-zh="{AREA_ZH[area]}">{name}</span>{badge}</div>
       <h2 lang="en"><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(title)}</a></h2>
-      <p lang="en">{html.escape(summary)}</p><div class="links">{' '.join(links)}</div>
+      <p lang="en"{localized}>{html.escape(summary)}</p><div class="links">{' '.join(links)}</div>
     </article>"""
 
 
 def build(destination):
     papers = catalog((ROOT / "README.md").read_text(encoding="utf-8"))
     evidence = evidence_catalog((ROOT / "docs/evidence.md").read_text(encoding="utf-8"), papers)
+    summaries = summary_catalog(
+        (ROOT / "website/paper-summaries.zh.json").read_text(encoding="utf-8"), papers
+    )
     years = sorted({p[0][:4] for p in papers}, reverse=True)
     template = (ROOT / "website/index.html").read_text(encoding="utf-8")
     filters = "".join(
@@ -154,11 +176,14 @@ def build(destination):
         f'<button type="button" data-year="{year}" aria-pressed="false">{year}</button>'
         for year in years
     )
-    cards = "\n".join(render_paper(paper, evidence.get(paper[5])) for paper in papers)
+    cards = "\n".join(render_paper(paper, evidence.get(paper[5]), summaries[paper[5]]) for paper in papers)
     page = (template.replace("{{count}}", str(len(papers))).replace("{{years}}", year_buttons)
             .replace("{{areas}}", filters).replace("{{papers}}", cards))
     destination.mkdir(parents=True, exist_ok=True)
-    (destination / "index.html").write_text(page, encoding="utf-8")
+    script = (ROOT / "website/site.js").read_bytes()
+    script_name = f"site.{sha256(script).hexdigest()[:12]}.js"
+    (destination / script_name).write_bytes(script)
+    (destination / "index.html").write_text(page.replace("./site.js", f"./{script_name}"), encoding="utf-8")
     for file in ["site.css", "site.js", "mark.svg"]:
         shutil.copyfile(ROOT / "website" / file, destination / file)
     shutil.copyfile(ROOT / "assets/rua-workbench-agent.jpg", destination / "workbench.jpg")
