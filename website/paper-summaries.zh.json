@@ -714,5 +714,29 @@
   "2612.15277": {
     "en": "Pretrains a world-action model to follow subtask text, target boxes, and motion cues supplied by an external vision-language planner.",
     "zh": "预训练世界动作模型，使它能根据外部视觉语言规划器提供的子任务文本、目标框和运动提示执行动作。"
+  },
+  "2612.23648": {
+    "en": "Uses language-model agents to patch only the failed robot action and checks the change against the next action's preconditions and selected past successes.",
+    "zh": "让语言模型智能体只修补失败的机器人动作，再检查改动是否满足下一动作的前置条件，以及是否破坏选出的历史成功案例。"
+  },
+  "2612.22771": {
+    "en": "Separates ongoing multi-user dialogue from a task agent that replans a robot's actions using visual observations, task memory, and goal checks.",
+    "zh": "将持续的多人对话与机器人执行分开，由任务智能体结合视觉观测、任务记忆和目标核验重新规划动作。"
+  },
+  "2612.21816": {
+    "en": "Uses a vision-language agent to query an updated spatial map, gather missing evidence, and recover when mobile manipulation deviates from its plan.",
+    "zh": "让视觉语言智能体查询持续更新的空间地图、主动补齐缺失证据，并在移动操作偏离计划时执行恢复。"
+  },
+  "2612.23627": {
+    "en": "Trains a progress scorer on rollouts branching from the same robot state and uses it to rank predicted futures before choosing an action.",
+    "zh": "用从同一机器人状态分叉的轨迹训练进度评分器，在选动作前对各候选动作的预测结果排序。"
+  },
+  "2612.21440": {
+    "en": "Uses language-model agents to propose robot-policy weight edits and a differentiable world model to rank and refine them before simulator tests.",
+    "zh": "让语言模型智能体提出机器人策略的权重修改方案，再用可微世界模型排序并细化，之后在仿真中验证。"
+  },
+  "2612.22550": {
+    "en": "Uses a coding agent to revise controller configurations from operator feedback and closed-loop measurements, including for dexterous in-hand reorientation.",
+    "zh": "让代码智能体结合操作者反馈与闭环测量结果修改控制器配置，并在灵巧手手内重定向等任务上评估。"
   }
 }
