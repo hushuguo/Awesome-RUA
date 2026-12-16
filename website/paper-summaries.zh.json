@@ -626,5 +626,13 @@
   "2612.22959": {
     "en": "Breaks tasks into actions with checkable effects, dispatches them to analytical primitives or a frozen VLA, and calls an LLM agent for recovery when they fail.",
     "zh": "把任务分解为效果可核验的原子动作，分配给解析动作原语或冻结的 VLA，执行失败时再调用语言模型智能体恢复。"
+  },
+  "2612.22279": {
+    "en": "Pairs an inspection benchmark that separates arrival from evidence acquisition with a vision-language agent triggered for recovery and final evidence checks.",
+    "zh": "将到达目标与取得有效证据分开评估，并在需要恢复或核验最终证据时调用视觉语言智能体。"
+  },
+  "2612.19868": {
+    "en": "Demonstrates a home robot agent that co-designs removable attachments with a user and generates skills to use those attachments.",
+    "zh": "在家用机器人上演示智能体与用户共同设计可拆卸配件，并生成使用配件的机器人技能。"
   }
 }

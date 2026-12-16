@@ -93,6 +93,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2026-12-13 | [APXInf-RACE: An Efficient Robot-Use Agent System via Cloud-Edge Collaboration from Routing Policy Search to Execution](https://arxiv.org/abs/2612.20788) | Searches cloud-edge routing configurations for robot-agent planning, periodic calls, and tool-error recovery, and compacts tool messages at runtime. | [Code](https://github.com/RLinf/APXinf-robo) |
 | 2026-12-13 | [Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks](https://arxiv.org/abs/2612.20497) | Connects a frozen vision-language model to navigation tools and a persistent atlas of geometry and semantic keyframes shared across tasks. | — |
 | 2026-12-13 | [RTGR: Request, Teach, Ground, and Reuse for Agentic Robot Skill Learning through Kinesthetic Teaching](https://arxiv.org/abs/2612.20904) | Requests kinesthetic teaching for failed motion segments and turns the demonstrated relative motion into reusable, observation-conditioned robot skills. | [Project](https://rtgr-robot.github.io/) |
+| 2026-12-12 | [Towards Physical Self-Augmentation in Agentic Robots: Artifact Creation for Everyday Interaction](https://arxiv.org/abs/2612.19868) | Demonstrates a home robot agent that co-designs removable attachments with a user and generates skills to use those attachments. | — |
 | 2026-12-12 | [SHAPE: Scaling Collaborative Planning in LLM-Powered Heterogeneous Multi-Robot Systems](https://arxiv.org/abs/2612.19615) | Coordinates language-model-controlled heterogeneous robot teams through a shared task graph updated during execution and selective asynchronous notifications. | [Project](https://happyeureka.github.io/shape) |
 | 2026-12-12 | [Self-Shot In-Context Learning for Robot-Use Agents](https://arxiv.org/abs/2612.20074) | Constructs and updates in-context demonstrations from completed gripper interactions in the agent's own rollouts, including episodes that ultimately fail. | [Project](https://ai-nuts.github.io/self-shot/) |
 | 2026-12-12 | [Understanding Active Perception in MLLM-Based Robot Policies](https://arxiv.org/abs/2612.20083) | Lets a multimodal robot policy choose whether and where to request additional views, then use the new evidence in manipulation decisions. | — |
@@ -203,6 +204,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-14 | [Bridging the Reachability-Completion Gap in Active UAV Vision-Language Navigation: A Benchmark and Framework](https://arxiv.org/abs/2612.22279) | Pairs an inspection benchmark that separates arrival from evidence acquisition with a vision-language agent triggered for recovery and final evidence checks. | — |
 | 2026-12-12 | [Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands](https://arxiv.org/abs/2612.19531) | Evaluates frontier language-model agents through real robot tools on 18 tasks spanning tabletop, humanoid, and dexterous-hand platforms. | [Project](https://current-robotics.com/currentdojo) |
 | 2026-12-11 | [Beyond Task Success in Language-Conditioned Robotics](https://arxiv.org/abs/2612.18169) | Compares how language-model-generated cost programs steer simulated closed-loop robot motion and whether rank-based selection improves instruction adherence. | — |
 | 2026-12-10 | [What Does GPT-6-Astra Score When Nothing Is Tailored to a Benchmark?](https://arxiv.org/abs/2612.17522) | Evaluates GPT-6-Astra as a robot policy through a shared observation and action interface across 14 simulation benchmarks without benchmark-specific prompt tuning. | [Code](https://github.com/starVLA/starRoboEval) |
@@ -287,6 +289,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-16** Added two papers on inspection evidence and agent-designed attachments for home robots.
 - **2026-12-15** Added 21 papers on robot-agent execution and recovery, reusable skills, model training, and real-robot evaluation.
 - **2026-12-15** Added two papers on uncertainty-triggered navigation feedback and repairing deployed robot policies through direct weight edits.
 - **2026-12-15** Added Thinker-RSI and starRoboEval, covering experience-driven humanoid skill orchestration and evaluation through a shared robot interface.
