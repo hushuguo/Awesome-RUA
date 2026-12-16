@@ -634,5 +634,85 @@
   "2612.19868": {
     "en": "Demonstrates a home robot agent that co-designs removable attachments with a user and generates skills to use those attachments.",
     "zh": "在家用机器人上演示智能体与用户共同设计可拆卸配件，并生成使用配件的机器人技能。"
+  },
+  "2612.23116": {
+    "en": "Uses design agents to generate gripper mechanisms and executable controllers, then trace simulated failures to revise the mechanism or control program.",
+    "zh": "用设计智能体生成夹爪机构和可运行的控制程序，再追溯仿真失误，迭代修改机构或控制程序。"
+  },
+  "2612.23203": {
+    "en": "Tests language-model agents in a persistent household simulator where manipulation, memory, and timed decisions share a changing environment.",
+    "zh": "在持续演化的家庭仿真中测试语言模型智能体，考察其操作、跨时段记忆和按时机行动的能力。"
+  },
+  "2612.23704": {
+    "en": "Uses a dependency graph to bound a confirmed execution failure, then asks a language model for a local plan patch checked by an independent verifier.",
+    "zh": "用依赖图限定已确认执行失误的影响范围，再让语言模型提出局部修补方案，由独立验证器检查。"
+  },
+  "2612.23741": {
+    "en": "Post-trains a VLA with action-type sampling adjusted by validation loss and demonstrates an LLM planner issuing fine-grained commands to it for shelving.",
+    "zh": "根据各动作类型的验证损失调整采样比例，对 VLA 做后训练，并让语言模型规划器通过细粒度指令调度它完成上架任务。"
+  },
+  "2612.23990": {
+    "en": "Uses underwater execution failures to revise and verify perception and control harnesses around frozen foundation models.",
+    "zh": "利用水下任务的执行失误修改并验证感知与控制框架，不更新基础模型权重。"
+  },
+  "2612.24235": {
+    "en": "Has a vision-language model preview and revise proposed end-effector trajectories using 3D queries and a reusable skill tree updated from rollouts.",
+    "zh": "让视觉语言模型用三维查询和可复用技能树预演、修正末端轨迹，并从执行记录中更新技能树。"
+  },
+  "2612.24470": {
+    "en": "Uses a vision-language planner to infer subtasks and navigation targets from one video tour and guide a frozen mobile-manipulation policy in unseen layouts.",
+    "zh": "让视觉语言规划器从一段环境导览视频推断子任务和导航目标，引导冻结的移动操作策略适应未见布局。"
+  },
+  "2612.24607": {
+    "en": "Trains a streaming 4B visual judge for subtask completion and failure, then uses its live judgments to support code-policy recovery and dynamic manipulation.",
+    "zh": "训练一个流式 40 亿参数视觉判别模型来判断子任务完成和执行异常，并用实时判断辅助代码策略恢复和动态操作。"
+  },
+  "2612.24612": {
+    "en": "Uses a vision-language model to determine when furniture-assembly subtasks finish and combines learned motion, model-based control, and supervised residual corrections.",
+    "zh": "用视觉语言模型判断家具装配子任务何时完成并切换阶段，结合学习式动作、模型控制和有监督的残差纠正。"
+  },
+  "2612.24688": {
+    "en": "Uses an on-demand vision-language planner for subgoals and asynchronous verification to advance tasks or clear stale action chunks while a fast controller executes.",
+    "zh": "按需调用视觉语言规划器生成子目标，由异步验证器推进任务或清除过时的动作块，同时由快速控制器执行。"
+  },
+  "2612.24820": {
+    "en": "Trains a resetting sequential monitor on ordered VLA action chunks with episode-level labels and uses its alarms to trigger robot-use-agent takeover.",
+    "zh": "用轨迹级成败标签训练可重置的序贯监测器，跟踪 VLA 动作块的演变，并在报警时触发上层机器人智能体接管。"
+  },
+  "2612.24836": {
+    "en": "Lets a vision-language agent write progress, selected past frames, and spatial cues into a world-action model's attention cache before action generation.",
+    "zh": "让视觉语言智能体在生成动作前，将任务进度、选取的历史帧和空间线索写入世界动作模型的注意力缓存。"
+  },
+  "2612.24939": {
+    "en": "Reconstructs scenes into physics sandboxes where agents rehearse robot programs against formal task checks and retain validated repairs as reusable skills.",
+    "zh": "把观测场景重建为物理沙盒，让智能体按形式化任务条件预演机器人程序，并将验证有效的修复保留为可复用技能。"
+  },
+  "2612.25045": {
+    "en": "Evaluates vision-language models on step-level navigation choices and progress checks using real recordings, simulation, and traversability annotations.",
+    "zh": "用真实录像、仿真和可通行区域标注，评测视觉语言模型在每一步的导航选择与进度判断。"
+  },
+  "2612.25122": {
+    "en": "Separates practice from single-attempt testing to measure whether embodied agents transfer learned skills to new simulated tasks rather than memorize rehearsals.",
+    "zh": "将练习与单次尝试的测试分开，衡量具身智能体是否能把习得技能迁移到新的仿真任务，而非只记住练习轨迹。"
+  },
+  "2612.23105": {
+    "en": "Varies what a vision-language planner tells a VLA to test which perception, knowledge, memory, and prediction cues improve execution.",
+    "zh": "逐项改变视觉语言规划器传给 VLA 的信息，检验感知、知识、记忆和预测线索中哪些能改善执行。"
+  },
+  "2612.23083": {
+    "en": "Evaluates sampled futures with a world model to revise decisions from language-model planners before physical errors compound across robot handovers.",
+    "zh": "用世界模型评估采样得到的未来情况，修正语言模型规划器的决策，减少机器人交接中物理失误的累积。"
+  },
+  "2612.04581": {
+    "en": "Turns a vision-language model's object arrangement into a robot-executable program by coupling relations from a generated preview with metric pose estimates.",
+    "zh": "结合生成预览中的物体关系与度量位姿估计，将视觉语言模型给出的整理方案编译成机器人可执行的程序。"
+  },
+  "2612.10606": {
+    "en": "Builds reusable dexterous skills through simulation exploration, then lets a vision-language agent select and call those fixed programs on new tasks.",
+    "zh": "通过仿真探索构建可复用的灵巧操作技能，再由视觉语言智能体在新任务中选择并调用这些固定程序。"
+  },
+  "2612.15277": {
+    "en": "Pretrains a world-action model to follow subtask text, target boxes, and motion cues supplied by an external vision-language planner.",
+    "zh": "预训练世界动作模型，使它能根据外部视觉语言规划器提供的子任务文本、目标框和运动提示执行动作。"
   }
 }
