@@ -750,5 +750,81 @@
   "2612.23433": {
     "en": "Uses a vision-language model to verify subtask completion and extract progress attributes for the critic during real-robot reinforcement learning, without giving those attributes to the action policy.",
     "zh": "在真机强化学习中，让视觉语言模型核验子任务完成情况，并提取进度信息供价值评估器使用，不把这些信息交给动作策略。"
+  },
+  "2612.25287": {
+    "en": "Binds simulation time to wall-clock inference across four timing modes to evaluate robot-use agents on 73 dynamic manipulation configurations.",
+    "zh": "设置四种时序模式，将仿真时间与实际推理耗时绑定，在 73 种动态操作配置中评估机器人使用智能体。"
+  },
+  "2612.25417": {
+    "en": "Mines mismatches between a vision-language agent's intended and observed action effects to build reusable skills for garment unfolding.",
+    "zh": "从视觉语言智能体整理衣物的试验中找出动作意图与实际结果不一致的片段，据此提炼可复用的衣物展开技能。"
+  },
+  "2612.25717": {
+    "en": "Compares VLM reasoning, foresight, and robot execution across four tracks and tests interface revisions with frozen executors.",
+    "zh": "用四条评测赛道比较视觉语言模型的推理、预判和机器人执行能力，并固定执行模型验证控制接口的改动。"
+  },
+  "2612.25782": {
+    "en": "Audits cluttered retrieval across classical, learned, and robot-use-agent pipelines using exact mesh collision checks and controlled interface comparisons.",
+    "zh": "用精确网格碰撞检测审计杂乱环境中的取物任务，对比经典规划、学习策略和机器人使用智能体，并比较不同控制接口。"
+  },
+  "2612.25795": {
+    "en": "Retrieves risk cases for LLM planner roles, combines their assessments to select a navigation skill, and independently checks it before execution.",
+    "zh": "给不同职责的语言模型规划角色检索风险案例，结合各自评估选择导航技能，并在执行前独立复核。"
+  },
+  "2612.26114": {
+    "en": "Builds digital twins from robot video and uses simulation failures and real execution feedback to refine the rules of a robot coding agent.",
+    "zh": "从机器人视频构建数字孪生，用仿真失败和真机执行反馈改进机器人编程智能体的规则。"
+  },
+  "2612.26157": {
+    "en": "Uses an LLM to generate synchronized behavior trees and validate budgeted replans from measured multi-robot failure states before deployment.",
+    "zh": "由语言模型为多机器人生成同步行为树，从实测故障状态出发，在调用预算内重新规划，并在下发前做验证。"
+  },
+  "2612.26252": {
+    "en": "Tests whether multimodal agents can jointly inspect occluded scenes, manipulate with two arms, and decide when to stop without knowing the target count.",
+    "zh": "评估多模态智能体能否在不知道目标数量时，主动检查遮挡区域、执行双臂操作并自行决定何时停止。"
+  },
+  "2612.26338": {
+    "en": "Trains a phase-aware monitor with stratified GRPO to request pauses in generated robot programs so an agent can resume, revise, or stop execution.",
+    "zh": "用动态分层 GRPO 训练能识别当前阶段的监控器，必要时暂停生成的机器人程序，再由智能体决定继续、改代码还是停止。"
+  },
+  "2612.26417": {
+    "en": "Exposes shared embodiment primitives to VLMs and visuomotor policies through an asynchronous harness that records verified execution feedback.",
+    "zh": "通过异步运行框架向视觉语言模型和视觉运动策略提供统一的具身操作接口，并记录经过验证的执行反馈。"
+  },
+  "2612.26544": {
+    "en": "Uses a VLM to choose between recalled observation keyframes and unexplored frontiers, then updates navigation memory after checking the target.",
+    "zh": "让视觉语言模型在历史观测关键帧和未探索区域之间选择导航目标，到达后核验目标是否存在并更新记忆。"
+  },
+  "2612.26639": {
+    "en": "Uses coding agents to refine nested robot statecharts in digital twins before deployment, where visual monitoring selects precompiled recovery branches.",
+    "zh": "让编程智能体在数字孪生中改进嵌套的机器人状态机；真机运行时由视觉监控触发预编译的恢复分支。"
+  },
+  "2612.26742": {
+    "en": "Uses Astra to assign VLA subgoals, review budgets, and state monitors, then reuses prior episodes to revise supervision without changing VLA weights.",
+    "zh": "由 Astra 给 VLA 分配子目标、复查间隔和状态监控器，并依据历史回合改进监督，不更新 VLA 权重。"
+  },
+  "2612.26796": {
+    "en": "Connects a retrieval-augmented GPT planner to separate ROS 2 perception and control nodes for multistep Kinova manipulation with visual and force feedback.",
+    "zh": "把检索增强的 GPT 规划器接入独立的 ROS 2 感知和控制节点，结合视觉与力反馈指挥 Kinova 机械臂完成多步操作。"
+  },
+  "2612.26856": {
+    "en": "Uses a frozen language-model supervisor to judge outcomes, reset real-robot scenes, and handle exceptions while a lightweight controller learns online.",
+    "zh": "用冻结的语言模型监督器判定结果、复位真机场景并处理异常，让轻量控制器利用新交互在线学习。"
+  },
+  "2612.26902": {
+    "en": "Streams robot commands during execution and checks each queued command against live object and robot state before committing or replanning.",
+    "zh": "让命令生成与机器人运动并行；每条排队命令在下发前根据实时物体与机器人状态重新校验，过时则重规划。"
+  },
+  "2612.27056": {
+    "en": "Passes semantic safety requirements down to robot controllers and sends invalidated assumptions back up to guide recovery in hierarchical manipulation.",
+    "zh": "把上层语义安全要求逐层转换为机械臂控制约束，并将不再成立的假设反馈给上层，以便调整恢复动作。"
+  },
+  "2612.27082": {
+    "en": "Uses a VLM to choose probing, manipulation, or stopping while updating articulated-object geometry, joint estimates, and task progress after each interaction.",
+    "zh": "让视觉语言模型决定继续试探、操作还是停止，并在每次交互后更新物体几何、关节估计和任务进度。"
+  },
+  "2612.27226": {
+    "en": "Benchmarks manipulation after a delayed task instruction and compares retrieval of action-relevant visual history, including selection by an external reasoning agent.",
+    "zh": "评测机器人在事后才收到任务指令时的操作能力，比较如何从视觉历史中找出与动作相关的片段，包括用外部推理智能体选择证据。"
   }
 }
