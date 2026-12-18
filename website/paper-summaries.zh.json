@@ -906,5 +906,9 @@
   "2612.29393": {
     "en": "Tests whether visual agents can infer unstated objectives from first-person observations and solve interactive physical puzzles in simulated environments.",
     "zh": "测试视觉 Agent 能否从第一视角观测推断未明说的目标，并在仿真环境中操作物体解开物理谜题。"
+  },
+  "2612.14417": {
+    "en": "Uses a language model to interpret robot interaction data and directly edit deployed locomotion policy weights for new behaviors and fault recovery without gradient updates.",
+    "zh": "让语言模型分析机器人交互数据，直接修改已部署的步态策略权重，以获得新动作或从故障中恢复，无需梯度更新。"
   }
 }

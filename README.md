@@ -234,6 +234,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2026-12-10 | [CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies](https://arxiv.org/abs/2612.16912) | Uses agent-written programs to start reinforcement learning, then distills teacher demonstrations and corrections into visuomotor policies for mobile bimanual manipulation. | [Code](https://github.com/123qwedsa123/CodeScaff) · [Project](https://123qwedsa123.github.io/CodeScaff/) |
 | 2026-12-09 | [Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use](https://arxiv.org/abs/2612.15470) | Trains a vision-language model with simulation rewards to generate executable motion chunks from current images and execution receipts. | [Project](https://manifoldai-research.github.io/phycoder/) |
 | 2026-12-09 | [Steer-S1: Scaling World-Action Models via Steerability Pretraining](https://arxiv.org/abs/2612.15277) | Pretrains a world-action model to follow subtask text, target boxes, and motion cues supplied by an external vision-language planner. | — |
+| 2026-12-09 | [Large Language Models Can Edit Robot Policies in Weight Space](https://arxiv.org/abs/2612.14417) | Uses a language model to interpret robot interaction data and directly edit deployed locomotion policy weights for new behaviors and fault recovery without gradient updates. | [Ancillary files](https://arxiv.org/src/2612.14417v2/anc) |
 | 2026-12-08 | [Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents](https://arxiv.org/abs/2612.13193) | Uses execution feedback to refine a coding agent's instructions and tools with fixed model weights, then packages them as reusable skills. | [Project](https://robota-ai.github.io/robota-rsi/) |
 | 2026-12-08 | [CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation](https://arxiv.org/abs/2612.13474) | Uses an agentic teacher to try reversible local repairs, hand control back to the policy, and turn successful recoveries into training data. | — |
 | 2026-12-07 | [R²SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents](https://arxiv.org/abs/2612.11024) | Uses completed episodes to revise and test reusable robot instructions and Python tools while keeping the models fixed. | — |
@@ -357,6 +358,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-18** Added EDIT on language-model repair of deployed locomotion policies.
 - **2026-12-18** Added 20 papers on robot-use agent training, reusable tools, execution feedback, navigation, and collaboration benchmarks.
 - **2026-12-17** Added 19 papers on real-time evaluation, streaming execution, intervention monitors, and feedback-driven robot learning.
 - **2026-12-17** Added three papers on coordinate-grounded robot actions, embodied-agent memory, and vision-language feedback for real-robot training.
