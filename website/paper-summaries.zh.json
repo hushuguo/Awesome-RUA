@@ -826,5 +826,85 @@
   "2612.27226": {
     "en": "Benchmarks manipulation after a delayed task instruction and compares retrieval of action-relevant visual history, including selection by an external reasoning agent.",
     "zh": "评测机器人在事后才收到任务指令时的操作能力，比较如何从视觉历史中找出与动作相关的片段，包括用外部推理智能体选择证据。"
+  },
+  "2612.27440": {
+    "en": "Uses a language model to resolve explicit and implicit indoor navigation commands against a scene graph built from foundation-model detections.",
+    "zh": "用基础模型检测结果构建室内场景图，再让语言模型结合场景图解析直接或含蓄的导航指令。"
+  },
+  "2612.27471": {
+    "en": "Runs robot-use agents continuously with automated resets and separate background agents that review execution traces to refine shared skills and tools.",
+    "zh": "通过自动复位维持机器人持续运行，另用后台 Agent 从执行记录中提炼并更新可跨机器人共享的技能与工具。"
+  },
+  "2612.27774": {
+    "en": "Compares ways for VLMs to report an object's up axis in the gripper plane and uses a second reading to correct upright placement.",
+    "zh": "比较视觉语言模型在夹爪平面内表示物体竖直轴的方式，并在放置时通过第二次读数纠正姿态。"
+  },
+  "2612.27860": {
+    "en": "Keeps the VLM frozen while distilling observations and outcomes into reusable lessons for later actions and recovery, with optional video demonstrations.",
+    "zh": "保持视觉语言模型权重不变，将观测和执行结果提炼成指导后续动作与恢复的经验，也可用视频示范补充。"
+  },
+  "2612.27944": {
+    "en": "Gives a VLM a common perception and movement toolset for multiple navigation tasks and lets it choose when to inspect, move, or issue a primitive action.",
+    "zh": "给视觉语言模型统一的感知与移动工具，由它决定何时观察、何时调用移动工具，以及何时直接发出原子动作。"
+  },
+  "2612.27959": {
+    "en": "Uses language-model plan skeletons to guide manipulation search, checking hard constraints and querying an implicit preference evaluator mainly at backtracking points.",
+    "zh": "用语言模型生成计划骨架来引导操作搜索，显式检查硬约束，主要在回溯时查询隐含偏好的评估器。"
+  },
+  "2612.28129": {
+    "en": "Combines filtered observations, a global spatial map, and recent actions to stabilize VLM decisions across successive object-navigation tasks.",
+    "zh": "将过滤后的观测、全局空间地图和近期动作历史结合，减少视觉语言模型在连续找物任务中的往返决策。"
+  },
+  "2612.28265": {
+    "en": "Lets agents replay robot actions and branch from shared simulation states to refine executable skills and recalibrate deformable-object models with real feedback.",
+    "zh": "让 Agent 回放机器人动作并从同一仿真状态尝试不同分支，再用真机反馈修正可执行技能和柔性物体模型。"
+  },
+  "2612.28344": {
+    "en": "Uses robot-use agents to revise executable dexterous manipulation programs and tests how the resulting programs transfer across arm and hand configurations.",
+    "zh": "用机器人使用 Agent 迭代可执行的灵巧操作程序，并测试所得程序在不同机械臂和灵巧手组合间的迁移。"
+  },
+  "2612.29099": {
+    "en": "Uses a frozen VLM to update an explicit robot and scene state in code, test motions before execution, and revise the state with wrist-camera and contact feedback.",
+    "zh": "用冻结的视觉语言模型以代码维护机器人与场景状态，执行前预检动作，再根据腕部相机与接触反馈在线更新状态。"
+  },
+  "2612.29172": {
+    "en": "Tests VLM route revision against Nav2 under incomplete maps while retaining geometric navigation for localization and low-level execution.",
+    "zh": "在地图不完整时比较视觉语言模型的路线修订与 Nav2，同时保留几何导航负责定位和低层执行。"
+  },
+  "2612.15907": {
+    "en": "Uses an LLM to compile natural-language transport missions into behavior trees that call vision-language navigation skills.",
+    "zh": "用语言模型将自然语言运输任务转换为行为树，再调用视觉语言导航技能。"
+  },
+  "2609.23841": {
+    "en": "Uses structured world state to combine instructions, maps, and observations, then chooses sensing waypoints and verifies search targets from new evidence.",
+    "zh": "用结构化世界状态整合指令、地图和观测，选择采集信息的航点，再用新证据核验搜索目标。"
+  },
+  "2612.28879": {
+    "en": "Implements guarded robot primitives with fresh observations and execution receipts, then trains the VLM on robot trajectories using continual pretraining, SFT, and online RL.",
+    "zh": "为机器人原子动作加入执行检查、更新观测和结构化执行回执，再用机器人轨迹对视觉语言模型做持续预训练、监督微调和在线强化学习。"
+  },
+  "2612.29072": {
+    "en": "Trains on short verifiable robot subtasks, discounts success for reasoning beyond a per-turn allowance, and drops completed-subtask context during inference.",
+    "zh": "在短且可核验的机器人子任务上训练，对超过每轮推理额度的成功结果扣减奖励，并在推理时移除已完成子任务的上下文。"
+  },
+  "2610.23479": {
+    "en": "Standardizes the API and code-agent loop across simulators and physical robots, then trains a robot-use agent on successful trajectories from multiple benchmarks.",
+    "zh": "统一仿真与真机的接口和代码 Agent 执行循环，再用多个基准中的成功轨迹训练机器人使用 Agent。"
+  },
+  "2612.27404": {
+    "en": "Benchmarks joint human and robot kitchen work in simulation and on hardware, measuring task completion, human burden, and robot latency.",
+    "zh": "在仿真和真机上评估人机协作的厨房任务，衡量任务完成度、人类负担和机器人响应延迟。"
+  },
+  "2612.28726": {
+    "en": "Benchmarks arrival, avoidance, and compliance for VLM navigation and tests asynchronous action buffering with a local predictive guard.",
+    "zh": "从到达、避让和规则遵守三个方面评估视觉语言导航，并测试异步动作缓冲与本地预测式防护。"
+  },
+  "2612.28817": {
+    "en": "Tests visual agents on abstract goals in simulated 3D tasks and separates high-level manipulation actions from a native robot-control track.",
+    "zh": "让视觉 Agent 在三维仿真中根据抽象目标执行任务，并区分高层操作动作与原生机器人控制两个赛道。"
+  },
+  "2612.29393": {
+    "en": "Tests whether visual agents can infer unstated objectives from first-person observations and solve interactive physical puzzles in simulated environments.",
+    "zh": "测试视觉 Agent 能否从第一视角观测推断未明说的目标，并在仿真环境中操作物体解开物理谜题。"
   }
 }
