@@ -211,6 +211,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-17 | [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333) | Has a vision-language model write a dexterous hand controller’s neural weights from scratch and revise them between rollouts using camera, joint, and tactile feedback without gradient updates. | — |
 | 2026-12-17 | [Native-RUA: Learning to Use Robots Beyond Action Policies](https://arxiv.org/abs/2612.28879) | Implements guarded robot primitives with fresh observations and execution receipts, then trains the VLM on robot trajectories using continual pretraining, SFT, and online RL. | — |
 | 2026-12-17 | [PEAR-Go: Learning to Use Robots Efficiently](https://arxiv.org/abs/2612.29072) | Trains on short verifiable robot subtasks, discounts success for reasoning beyond a per-turn allowance, and drops completed-subtask context during inference. | [Code](https://github.com/czg1225/PEAR-Go) |
 | 2026-12-16 | [GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation](https://arxiv.org/abs/2612.26856) | Uses a frozen language-model supervisor to judge outcomes, reset real-robot scenes, and handle exceptions while a lightweight controller learns online. | — |
@@ -358,6 +359,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-19** Added WISP on vision-language synthesis of dexterous hand controllers from rollout feedback.
 - **2026-12-18** Added EDIT on language-model repair of deployed locomotion policies.
 - **2026-12-18** Added 20 papers on robot-use agent training, reusable tools, execution feedback, navigation, and collaboration benchmarks.
 - **2026-12-17** Added 19 papers on real-time evaluation, streaming execution, intervention monitors, and feedback-driven robot learning.
