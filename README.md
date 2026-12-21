@@ -76,6 +76,13 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### 2026
 
+#### arXiv updates
+
+| First submission | Paper | Contribution | Resources |
+| --- | --- | --- | --- |
+| 2026-12-17 | [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](https://arxiv.org/abs/2612.29342) | — | — |
+| 2026-12-14 | [Is Action Repair Enough for Embodied Planning? Joint Grounding-Action Repair from Plan Evidence](https://arxiv.org/abs/2612.21312) | — | — |
+
 [Inference and execution feedback](#inference-and-execution-feedback) · [Post-training and distillation](#post-training-and-distillation) · [Benchmarks and system comparisons](#benchmarks-and-system-comparisons) · [Surveys and tutorials](#surveys-and-tutorials)
 
 #### Inference and execution feedback
