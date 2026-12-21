@@ -914,5 +914,9 @@
   "2612.29333": {
     "en": "Has a vision-language model write a dexterous hand controller’s neural weights from scratch and revise them between rollouts using camera, joint, and tactile feedback without gradient updates.",
     "zh": "让视觉语言模型从零编写灵巧手控制网络的权重，再根据相机画面、关节与触觉反馈在多轮试验之间修改权重，无需梯度更新。"
+  },
+  "2612.09399": {
+    "en": "Grounds targets in metric 3D coordinates so a vision-language model can plan multiple robot waypoints per round, then uses controller feedback to verify the outcome or replan.",
+    "zh": "将目标定位到有实际尺度的三维坐标，使视觉语言模型每轮规划多个机器人路点，再利用控制器反馈核验执行结果或重新规划。"
   }
 }

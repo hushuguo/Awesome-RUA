@@ -173,6 +173,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2026-12-07 | [CARIO: Coding Agents for Long-Horizon Mobile Manipulation](https://arxiv.org/abs/2612.10357) | Lets a general coding agent use observations and execution results to choose tools or write programs in a persistent mobile manipulation session. | [Project](https://www.dstarai.com/cario/) |
 | 2026-12-07 | [Rehearse, Then Act: Safe, Constrained Long-Horizon Manipulation with a Digital Twin](https://arxiv.org/abs/2612.12095) | Checks vision-language-model-generated robot programs in a digital twin and searches alternative sequences when they violate spatial or timing constraints. | — |
 | 2026-12-07 | [DexRUA-Zero: Spanning Dexterous Manipulation via Agent-Explored Skill Bases for Zero-Shot Generalization](https://arxiv.org/abs/2612.10606) | Builds reusable dexterous skills through simulation exploration, then lets a vision-language agent select and call those fixed programs on new tasks. | — |
+| 2026-12-06 | [EVA: Geometry-Grounded Sparse Planning for Robotic Manipulation](https://arxiv.org/abs/2612.09399) | Grounds targets in metric 3D coordinates so a vision-language model can plan multiple robot waypoints per round, then uses controller feedback to verify the outcome or replan. | — |
 | 2026-12-05 | [LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2612.08956) | Lets a vision-language reasoner delegate navigation subgoals to a short-chunk policy and use execution reports to replan or backtrack. | [Project](https://yangning-k.github.io/LoopVLN/) · [Code](https://github.com/Yangning-k/LoopVLN_Code) |
 | 2026-12-05 | [SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models](https://arxiv.org/abs/2612.09158) | Calls a frozen vision-language planner when an estimated goal predicate changes or observed object motion deviates from its prediction. | — |
 | 2026-12-04 | [SpecMotion: Toward Open-Ended Robot Motion Control](https://arxiv.org/abs/2612.06860) | Lets a vision-language model specify motion objectives and constraints, then revise them when local adjustments no longer improve execution. | — |
@@ -359,6 +360,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### Recent updates
 
+- **2026-12-21** Added EVA on geometry-grounded multi-waypoint planning and execution feedback.
 - **2026-12-19** Added WISP on vision-language synthesis of dexterous hand controllers from rollout feedback.
 - **2026-12-18** Added EDIT on language-model repair of deployed locomotion policies.
 - **2026-12-18** Added 20 papers on robot-use agent training, reusable tools, execution feedback, navigation, and collaboration benchmarks.
