@@ -918,5 +918,89 @@
   "2612.09399": {
     "en": "Grounds targets in metric 3D coordinates so a vision-language model can plan multiple robot waypoints per round, then uses controller feedback to verify the outcome or replan.",
     "zh": "将目标定位到有实际尺度的三维坐标，使视觉语言模型每轮规划多个机器人路点，再利用控制器反馈核验执行结果或重新规划。"
+  },
+  "2612.29497": {
+    "en": "Uses coding agents to explore programmatic skills before allocating reinforcement learning to unresolved subproblems, then composes the learned and programmed skills for long-horizon execution.",
+    "zh": "先由代码智能体探索并测试程序化技能，再把强化学习预算分配给尚未解决的子问题，最后组合学习技能与程序技能完成长程任务。"
+  },
+  "2612.29877": {
+    "en": "Uses offline vision-language model preferences over candidate views with predicted grasps to train a lightweight next-view policy for grasping.",
+    "zh": "让视觉语言模型对叠加预测抓取姿态的候选视角进行离线排序，用其偏好训练轻量的抓取视角选择策略。"
+  },
+  "2612.29980": {
+    "en": "Lets a coding agent compose reusable humanoid skills and convert visual rollout critiques into executable checks for synthesizing physical interaction data.",
+    "zh": "让代码智能体组合可复用的人形机器人技能，并将执行视频的视觉评审转化为可执行检查，生成物理交互数据。"
+  },
+  "2612.30051": {
+    "en": "Stores pose-indexed visual features from exploration and retrieves goal-specific memory for iterative vision-language navigation with reduced repeated encoding.",
+    "zh": "将探索时计算的视觉特征按位姿索引保存，再为连续的导航目标检索相关记忆，减少重复视觉编码。"
+  },
+  "2612.30082": {
+    "en": "Trains standard vision-language models to predict sparse text-represented robot actions from two observations and plans while executing the previous action sequence.",
+    "zh": "利用标准视觉语言模型训练预测由文本表示的稀疏机器人动作，输入两个时刻的观测，并在执行前一段动作时规划下一段。"
+  },
+  "2612.30140": {
+    "en": "Uses an LLM to specify task-critical object-relation transitions and checks observed relations to track progress and flag semantic execution deviations.",
+    "zh": "利用大语言模型建立任务关键物体关系的转移规范，再检查实际观测到的关系，跟踪进展并识别语义执行偏差。"
+  },
+  "2612.30173": {
+    "en": "Separates live human interaction from asynchronous role planning in a dual-rate harness that tracks output ownership and guards skill execution against stale decisions.",
+    "zh": "通过双速率运行框架分离实时人机交互与异步角色规划，追踪输出归属，避免过时决策影响技能执行。"
+  },
+  "2612.30215": {
+    "en": "Extends a general coding-agent harness with navigation, then trains the agent using mixed supervised trajectories, closed-loop simulation RL, and on-policy distillation.",
+    "zh": "在通用代码智能体框架中扩展导航接口，通过混合轨迹监督微调、闭环仿真强化学习和同策略蒸馏训练智能体。"
+  },
+  "2612.30218": {
+    "en": "Pairs a VLM supervisor with a local navigation model and an evolving associative memory of trajectories, frames, and outcomes for multi-level verification and correction.",
+    "zh": "使用视觉语言模型监督任务、导航模型执行局部目标，并持续更新轨迹、图像与结果的关联记忆，进行多层核验和纠错。"
+  },
+  "2612.30258": {
+    "en": "Uses an LLM to generate geometric-hypothesis-conditioned control programs and revises their hypotheses and parameters using rollout feedback.",
+    "zh": "让大语言模型根据几何假设生成参数化控制程序，再利用执行反馈修订假设与参数。"
+  },
+  "2612.30279": {
+    "en": "Tests vision-language rollout judges on task-specific near-misses versus obvious failures to assess whether they can reliably rank candidate robot executions.",
+    "zh": "在不同任务中用接近成功的失败样本与明显失败样本评估视觉语言轨迹评审器，检验它们对候选机器人执行结果的排序可靠性。"
+  },
+  "2612.30328": {
+    "en": "Uses multimodal agents with simulation feedback to jointly search modular robot configurations and synthesize executable manipulation policies.",
+    "zh": "使用多模态智能体结合仿真反馈，共同搜索模块化机器人构型并生成可执行操作策略。"
+  },
+  "2612.30655": {
+    "en": "Uses a vision-language pilot to interpret navigation instructions and update robot movement from multiple views and motion feedback in simulation.",
+    "zh": "使用视觉语言模型理解导航指令，并根据多视角观测与运动反馈在仿真中更新机器人动作。"
+  },
+  "2612.31059": {
+    "en": "Refines simulation world representations and associated manipulation policies through agent-driven execution tests and structured visual, physical, and task feedback.",
+    "zh": "通过智能体执行测试并获取结构化视觉、物理与任务反馈，迭代修正仿真世界表示及相关操作策略。"
+  },
+  "2612.31068": {
+    "en": "Keeps a robot-use agent running across online mobile-manipulation requests through shared world state, proactive coordination, and persistent evidence-backed memory.",
+    "zh": "通过共享世界状态、主动协调和有执行证据支持的持久记忆，让机器人使用智能体持续处理在线到达的移动操作请求。"
+  },
+  "2612.31228": {
+    "en": "Compares semantic safety refusal of multimodal agents using direct robot action commands versus language instructions to a VLA on physical robots.",
+    "zh": "在真实机器人上比较多模态智能体直接输出动作指令和向 VLA 发出语言指令时的语义安全拒绝表现。"
+  },
+  "2612.31345": {
+    "en": "Trains an open vision-language robot-use agent by resuming exploration at failed decision turns and using audit-agent reflections to collect recovery trajectories.",
+    "zh": "从失败决策轮次恢复探索，并根据审计智能体的反思收集纠错轨迹，训练开放的视觉语言机器人使用智能体。"
+  },
+  "2612.31359": {
+    "en": "Uses a coding agent to synthesize and validate intermediate robot reset states, preserving controller history and actuator targets for reinforcement learning of whole-body skills.",
+    "zh": "让代码智能体生成并验证机器人中间重置状态，保留控制器历史及执行器目标，用于全身技能的强化学习。"
+  },
+  "2612.29957": {
+    "en": "Predicts image-space navigation trajectories, executes a local prefix, and writes traversed waypoints back into visual memory for subsequent plans.",
+    "zh": "预测图像空间中的导航轨迹，执行局部前缀，再将真正经过的路点写回视觉记忆，供后续规划使用。"
+  },
+  "2612.30130": {
+    "en": "Gives a computer-use agent a curve-based interface for dexterous hand commands while a dynamics model and residual policy handle contact-rate execution.",
+    "zh": "为计算机使用智能体提供基于曲线的灵巧手控制接口，由动力学模型和残差策略处理接触频率下的执行。"
+  },
+  "2612.30436": {
+    "en": "Separates language-conditioned shot progress from live visual correction, using a vision-language planner to produce short-horizon camera-subject goals for a controller.",
+    "zh": "将语言指令的镜头进展与实时视觉修正分离，使用视觉语言规划器生成短时域相机与主体的关系目标，交由控制器执行。"
   }
 }
