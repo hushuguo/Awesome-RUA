@@ -1002,5 +1002,157 @@
   "2612.30436": {
     "en": "Separates language-conditioned shot progress from live visual correction, using a vision-language planner to produce short-horizon camera-subject goals for a controller.",
     "zh": "将语言指令的镜头进展与实时视觉修正分离，使用视觉语言规划器生成短时域相机与主体的关系目标，交由控制器执行。"
+  },
+  "2612.31692": {
+    "en": "Grounds LLM reasoning in hierarchical spatial field memory and uses counterfactual predictions to guide robot sensing of partially observed physical processes.",
+    "zh": "以分层空间场记忆支撑语言模型推理，并用反事实预测引导机器人主动感知部分可观测的物理过程。"
+  },
+  "2612.31854": {
+    "en": "Gives a frozen VLM geometry-aligned demonstration transitions and current robot feedback for one-shot manipulation under a fixed context budget.",
+    "zh": "将几何对齐的示范转移和当前机器人反馈提供给冻结的视觉语言模型，在固定上下文预算内进行单次示范操作。"
+  },
+  "2612.32134": {
+    "en": "Uses a coding agent to decompose tasks, search for robust contacts, and assemble motion programs whose successful executions train humanoid policies.",
+    "zh": "用代码智能体拆解任务、寻找鲁棒接触并编写运动程序，将成功执行轨迹用于训练人形机器人策略。"
+  },
+  "2612.32182": {
+    "en": "Compares frozen LLM-generated manipulation programs across inverse-kinematics solver configurations and isolates failures by restoring the original solver reply at the first divergent query.",
+    "zh": "在不同逆运动学求解器配置下比较冻结的语言模型生成操作程序，并通过恢复首次分歧查询的原始解来定位失败。"
+  },
+  "2612.32395": {
+    "en": "Uses multimodal agents to refine dexterous actions through contact reasoning and physical feedback while accumulating reusable skills through targeted exploration.",
+    "zh": "利用多模态智能体结合接触推理与物理反馈修正灵巧操作，通过针对性探索积累可复用技能。"
+  },
+  "2612.32655": {
+    "en": "Uses VLM scene understanding and target verification to resolve ambiguous manipulation instructions before invoking a frozen VLA, then re-evaluates the scene after subtasks.",
+    "zh": "先用视觉语言模型理解场景并核验目标，消解操作指令歧义，再调用冻结的 VLA，完成子任务后重新评估场景。"
+  },
+  "2612.32725": {
+    "en": "Develops and grounds whole-body skill programs through simulation feedback, expands challenges from an evolving skill library, and distills programs into deployable policies.",
+    "zh": "借助仿真反馈开发和落地全身技能程序，从持续扩展的技能库生成新挑战，并将程序蒸馏为可部署策略。"
+  },
+  "2612.32891": {
+    "en": "Separates active robot context from completed-task history and schedules background summarization to manage continuous robot-use memory without blocking every action.",
+    "zh": "将机器人当前工作上下文与已完成任务历史分离，在后台调度摘要以管理连续运行的记忆，而非阻塞每次动作。"
+  },
+  "2612.32909": {
+    "en": "Lets a frontier agent demonstrate dynamic manipulation with paused simulation, augments the resulting trajectories, and distills them into a real-time visuomotor policy.",
+    "zh": "让前沿智能体在可暂停的仿真中示范动态操作，增强所得轨迹，再蒸馏为实时视觉运动策略。"
+  },
+  "2612.32974": {
+    "en": "Predicts action-conditioned geometry with a frozen VLM and uses inspection, depth and execution feedback to refine 3D manipulation waypoints without training.",
+    "zh": "由冻结的视觉语言模型预测动作对应的几何类型，结合检查、深度与执行反馈修正三维操作路点，无需训练。"
+  },
+  "2612.33569": {
+    "en": "Uses coding agents and independent critics to construct executable simulated tasks and evaluates robot-use agents on a growing set of manipulation and cooperation challenges.",
+    "zh": "使用代码智能体与独立评审构造可执行仿真任务，并在不断扩展的操作和协作任务中评测机器人使用智能体。"
+  },
+  "2612.33665": {
+    "en": "Uses VLM risk assessment to choose swabbing targets and live visual correction to guide a mobile robot to reachable surfaces despite map inaccuracies.",
+    "zh": "使用视觉语言模型评估卫生风险并选择取样目标，通过实时视觉校正引导移动机器人接触可达表面。"
+  },
+  "2612.33800": {
+    "en": "Trains a native VLM robot-use agent with binary simulator success rewards to write and execute Python across procedurally generated tasks from raw RGB-D feedback.",
+    "zh": "使用仿真任务的二元成功奖励训练原生视觉语言机器人智能体，根据原始 RGB-D 反馈编写并执行 Python，在程序生成的任务中多轮行动。"
+  },
+  "2612.33875": {
+    "en": "Derives dense task-progress and physical-constraint signals from demonstrations with a VLM and refines them through subsequent agent interactions in simulation.",
+    "zh": "用视觉语言模型从示范中提取任务进度与物理约束的稠密信号，再通过智能体仿真交互持续完善这些信号。"
+  },
+  "2612.33998": {
+    "en": "Synthesizes embodied-agent harness architectures around grounding, stateful execution continuity, and experience reuse, with an emphasis on separating model and harness contributions.",
+    "zh": "围绕物理落地、状态化执行连续性和经验复用归纳具身智能体 Harness 架构，并强调区分模型与运行框架各自的贡献。"
+  },
+  "2612.34004": {
+    "en": "Benchmarks embodied generalization under few-shot, zero-shot and in-context settings, comparing robot policies and VLM agents on success, safety, execution quality and latency.",
+    "zh": "在少样本、零样本及上下文学习设置中评测具身泛化，比较机器人策略和视觉语言智能体的成功率、安全性、执行质量与延迟。"
+  },
+  "2612.34071": {
+    "en": "Uses a vision-language agent to construct simulated scenes from real observations and transfers simulation trial records into the fixed agent policy for real-robot execution.",
+    "zh": "利用视觉语言智能体从真实观测构建仿真场景，并将仿真试验记录用于固定智能体策略的真机执行。"
+  },
+  "2612.34237": {
+    "en": "Connects multimodal perception, language-model deliberation and physical reflexes through a shared event bus for interruptible human-robot interaction.",
+    "zh": "通过共享事件总线连接多模态感知、语言模型推理与物理反射控制，实现可中断的人机交互。"
+  },
+  "2612.34244": {
+    "en": "Uses contextual navigation state and an experience graph of tool transitions to guide a frozen VLM's navigation tool choices across episodes without weight updates.",
+    "zh": "利用上下文化导航状态和记录工具转移结果的经验图，引导冻结视觉语言模型跨轨迹选择导航工具，无需更新权重。"
+  },
+  "2612.34417": {
+    "en": "Uses a VLM to plan and verify hierarchical WAM and analytic action candidates, storing search trees for experience retrieval and policy fine-tuning.",
+    "zh": "由视觉语言模型规划与核验分层 WAM 和解析动作候选，将搜索树用于经验检索及策略微调。"
+  },
+  "2612.34800": {
+    "en": "Runs a fast navigation executor alongside a slower language-model scene reasoner and coordinates them using asynchronously constructed scene graphs.",
+    "zh": "并行运行快速导航执行器与较慢的语言模型场景推理模块，通过异步构建的场景图协调二者。"
+  },
+  "2612.34811": {
+    "en": "Wraps a frozen robot-use planner with an asynchronous telemetry monitor and interruptible control harness to handle disturbances and goal switches.",
+    "zh": "为冻结的机器人使用规划器接入异步遥测监控与可中断控制框架，以响应环境扰动和目标变化。"
+  },
+  "2612.34830": {
+    "en": "Uses a multimodal teacher to correct difficult precision stages during online training and records actual handoff actions to train a teacher-free deployable lightweight policy.",
+    "zh": "在线训练时由多模态教师纠正高精度阶段的困难状态，并记录真实交接动作来训练部署时无需教师的轻量策略。"
+  },
+  "2612.34891": {
+    "en": "Uses a force-enhanced counterfactual action model to preview contact outcomes for an LLM planner and adjust proposed motions under uncertainty gating.",
+    "zh": "用增强力觉的反事实动作模型为语言模型规划器预估接触结果，并通过不确定性门控调整候选运动。"
+  },
+  "2612.35038": {
+    "en": "Benchmarks frontier coding agents on simulated robotic experiments with independent verification of both completed protocol steps and collected evidence.",
+    "zh": "通过独立核验实验步骤与获取的证据，在仿真机器人实验中评测前沿代码智能体。"
+  },
+  "2612.35138": {
+    "en": "Evaluates a single frontier agent that issues direct commands or writes feedback-driven programs for locomotion and manipulation across simulated robot embodiments.",
+    "zh": "评测单个前沿智能体跨不同仿真机器人本体进行移动与操作，智能体可以直接发出指令或编写依据反馈执行的程序。"
+  },
+  "2612.35146": {
+    "en": "Uses simulator-scripted reasoning and action demonstrations to warm-start a small native VLM robot-use agent, augment recovery examples, and enable subsequent online RL.",
+    "zh": "利用仿真脚本生成推理和动作示范，为小型原生视觉语言机器人智能体提供监督热启动，增强恢复样本并支持后续在线强化学习。"
+  },
+  "2612.35204": {
+    "en": "Uses execution observations, tool feedback and shared memory to coordinate navigation and manipulation subtasks, recover, or replan across heterogeneous robots.",
+    "zh": "根据执行观测、工具反馈和共享记忆，在异构机器人之间协调导航及操作子任务，并进行失败恢复或重新规划。"
+  },
+  "2612.35217": {
+    "en": "Evaluates foundation-model-driven robots through situated interaction audits of task integrity, authorization, safety and spatial constraints.",
+    "zh": "通过真实情境下的交互审计，评估基础模型驱动机器人对任务完整性、授权、安全和空间约束的遵守情况。"
+  },
+  "2612.35226": {
+    "en": "Uses viewpoint-indexed semantic maps and a live VLM re-detection loop to resolve object queries into navigation waypoints and reliable terminal observations.",
+    "zh": "利用视点索引的语义地图与实时视觉语言模型重检测闭环，将对象查询转化为导航路点及可靠的终点观测。"
+  },
+  "2612.35234": {
+    "en": "Forecasts the next native RUA command during motion, corrects it with newer observations, and blends consecutive targets to improve motion continuity.",
+    "zh": "在运动执行期间预测下一条原生机器人智能体指令，利用新观测修正，并融合连续目标以改善运动连贯性。"
+  },
+  "2612.35259": {
+    "en": "Uses a coding agent to discover solvable cases where fixed robot programs fail and an independent solver to validate them for adaptive benchmark evaluation.",
+    "zh": "用代码智能体发现固定机器人程序失败但实际可解的实例，经独立求解器核验后用于自适应基准评估。"
+  },
+  "2612.35284": {
+    "en": "Finds missing manipulation skills in a single teleoperation demonstration, practices them in simulation, and refines composed skills through a task-level curriculum.",
+    "zh": "从单次遥操作示范中寻找缺失操作技能，在仿真中分技能练习，再通过任务级课程优化组合技能。"
+  },
+  "2612.35350": {
+    "en": "Provides standardized embodied-agent sandboxes that share task and action specifications, including VLM-generated control programs, physical-event labels and evaluation feedback.",
+    "zh": "提供采用统一任务与动作规范的具身智能体仿真沙盒，包括视觉语言模型生成控制程序、物理事件标签和评估反馈。"
+  },
+  "2612.35352": {
+    "en": "Tests visual instruction following by varying demonstrated missions and execution environments, including evaluation of a tool-calling VLM robot agent.",
+    "zh": "通过改变示范任务及执行环境测试视觉指令遵循能力，并评测使用工具调用的视觉语言机器人智能体。"
+  },
+  "2612.35449": {
+    "en": "Connects a high-level VLM to a reactive dexterous world-language-action model through multimodal prompts, a critic and a recovery-oriented harness.",
+    "zh": "通过多模态提示、评审模块及支持恢复的 Harness，将高层视觉语言模型连接到反应式灵巧操作世界语言动作模型。"
+  },
+  "2612.35514": {
+    "en": "Uses coding agents to write humanoid motion programs, diagnose failures from physical execution and distill verified lessons into reusable skills and context.",
+    "zh": "用代码智能体编写人形机器人运动程序，根据物理执行诊断失败，并将经验证的经验提炼为可复用技能与上下文。"
+  },
+  "2612.32773": {
+    "en": "Compiles interaction-derived symbolic rules into reusable procedures and neural adapters for lifelong embodied-agent learning.",
+    "zh": "把交互中得到的符号规则编译为可复用程序和神经适配器，实现具身智能体终身学习。"
   }
 }
