@@ -345,6 +345,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2026-12-07 | [RoboDeliberator: Benchmarking Agentic Cognitive Capabilities in Interactive Embodied Tasks](https://arxiv.org/abs/2612.10561) | Uses a shared mid-level action interface to test active perception, memory, physical reasoning, verification, and recovery in simulation. | — |
 | 2026-12-07 | [ELLSA-Bench: Towards Omnimodal Benchmarking of Closed-Loop Human-Scene-Robot Interaction](https://arxiv.org/abs/2612.11226) | Tests how robot agents coordinate observation, speech, and physical actions while responding to new human cues and interruptions in simulation. | [Data](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench) |
 | 2026-12-05 | [RoboMetriX: Benchmarking Metric-Constrained Manipulation for Vision-Language Models](https://arxiv.org/abs/2612.08560) | Pairs interactive metric questions with robot execution in matched scenes to test whether models can act on numerical manipulation constraints. | — |
+| 2026-12-05 | [DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?](https://arxiv.org/abs/2612.08887) | Compares video-conditioned policies and closed-loop VLM robot agents under controlled shifts in demonstration viewpoint, execution speed, distractors, task specifications, and video-text conflicts. | [Project](https://demoshift.github.io/) · [Code](https://github.com/MYMY-young/DemoShift-Bench) |
 | 2026-12-04 | [Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics](https://arxiv.org/abs/2612.06920) | Uses simulated bicycle riding to isolate the effect of control deadlines and compare direct model control, generated controllers, and a PPO policy. | [Project](https://by-crux.github.io/thinking-faster/) · [Code](https://github.com/By-Crux/thinking-faster) |
 | 2026-12-02 | [What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment](https://arxiv.org/abs/2612.02930) | Tests 21 open-weight models and shows how privileged observations, silent failures, and evaluation bugs complicate the interpretation of code-as-policy success rates. | [Project](https://forall-labs.github.io/OpenCaP/) · [Code](https://github.com/forall-labs/OpenCaP) |
 | 2026-12-01 | [RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents](https://arxiv.org/abs/2612.02012) | Generates simulated escape rooms and validates their solutions through symbolic planning and physical simulation to assess long-horizon robot use. | [Project](https://fudancvl.github.io/robotics/roboescape/) · [Code](https://github.com/FudanCVL/RoboEscape) |
@@ -418,6 +419,8 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | Check a reliability claim | Open the [evidence guide](docs/evidence.md) to separate simulations from hardware studies, then compare [silent failures](docs/workbench.md#inspect-a-failure) and recovery protocols. |
 
 ### Recent updates
+
+- **2026-12-23** Added DemoShift-Bench on closed-loop robot agent performance under demonstration and task specification shifts.
 
 - **2026-12-22** Added 38 papers on asynchronous robot execution, agent post-training, transferable skill learning, and benchmark evaluation.
 
