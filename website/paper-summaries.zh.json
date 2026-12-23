@@ -1154,5 +1154,9 @@
   "2612.32773": {
     "en": "Compiles interaction-derived symbolic rules into reusable procedures and neural adapters for lifelong embodied-agent learning.",
     "zh": "把交互中得到的符号规则编译为可复用程序和神经适配器，实现具身智能体终身学习。"
+  },
+  "2612.08887": {
+    "en": "Compares video-conditioned policies and closed-loop VLM robot agents under controlled shifts in demonstration viewpoint, execution speed, distractors, task specifications, and video-text conflicts.",
+    "zh": "通过示范视角、执行速度、干扰物、任务约束和视频与文本冲突的受控变化，比较视频条件策略与闭环视觉语言机器人智能体的执行能力。"
   }
 }
