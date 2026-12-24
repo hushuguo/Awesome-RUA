@@ -1238,5 +1238,65 @@
   "2612.37610": {
     "en": "Benchmarks spoken non-reset task switching and uses role-specific agents with shared scene memory to plan, verify, and recover through a VLA executor.",
     "zh": "评估带语音交互的非重置任务切换，让不同角色的智能体共享场景记忆，通过 VLA 执行器规划、验证和恢复。"
+  },
+  "2612.37792": {
+    "en": "Jointly trains a multimodal navigation agent for movement, spatial memory, goal organization, and completion checks within a runtime harness.",
+    "zh": "在同一运行时框架内联合训练多模态导航智能体的移动决策、空间记忆、目标组织和完成确认。"
+  },
+  "2612.38041": {
+    "en": "Compiles language instructions into reusable spatial tool programs that update scored 3D constraints from live mapping for navigation planners.",
+    "zh": "将语言指令编译为可复用的空间工具程序，根据实时建图更新三维约束评分，供导航规划器使用。"
+  },
+  "2612.38127": {
+    "en": "Fine-tunes a VLM navigator with rejection sampling and GRPO while a lattice-map executor plans short motions around moving people.",
+    "zh": "通过拒绝采样微调和 GRPO 训练视觉语言导航器，由格点地图执行器规划避开移动行人的短程运动。"
+  },
+  "2612.38306": {
+    "en": "Builds a persistent scene model during robot use, rehearses generated programs before physical execution, and actively requests new views when checks are inconclusive.",
+    "zh": "在机器人使用过程中建立持久场景模型，先在模型中预演生成的程序再实际执行，并在核验不充分时主动获取新视角。"
+  },
+  "2612.38342": {
+    "en": "Uses an offline coding agent to iteratively refine navigation procedures against feedback and deploys them as executable constraints on a continuous planner.",
+    "zh": "让离线代码智能体根据反馈迭代改进导航程序，再将程序作为可执行约束部署到连续运动规划器。"
+  },
+  "2612.38446": {
+    "en": "Trains a VLM decision model with demonstration keyframes and binary-reward simulation rollouts to select discrete arm targets for a motion planner in one forward pass.",
+    "zh": "用示范关键帧及仿真中的二值奖励轨迹训练视觉语言决策模型，使其一次前向推理即可为运动规划器选择离散机械臂目标。"
+  },
+  "2612.38641": {
+    "en": "Uses a language model to infer likely future objects from a robot's role and guide budgeted site exploration and memory for a fixed embodied planner.",
+    "zh": "用语言模型根据机器人角色推断未来可能涉及的物体，引导有限预算下的场地探索和记忆构建，保持具身规划器不变。"
+  },
+  "2612.38661": {
+    "en": "Provides a persistent Python harness for robot coding agents with concurrent sensor-based corrections, geometric motion checks, and learned policies callable as tools.",
+    "zh": "提供持久 Python 工作区的机器人代码智能体框架，支持并发传感反馈纠偏、几何运动核验及将学习策略作为工具调用。"
+  },
+  "2612.38679": {
+    "en": "Uses a tool-using foundation-model agent to asynchronously diagnose failed robot rollouts and propose corrective action chunks that guide reinforcement learning through soft imitation.",
+    "zh": "使用具备工具调用能力的基础模型智能体异步诊断机器人失败轨迹并提出纠正动作块，通过软模仿损失引导强化学习。"
+  },
+  "2612.38771": {
+    "en": "Reduces LLM-guided navigation latency by asynchronously recognizing objects, reusing fused scene semantics, and planning from changes in a persistent scene graph.",
+    "zh": "通过异步识别物体、复用融合后的场景语义，以及基于持久场景图的变化进行规划，降低语言模型导航的延迟。"
+  },
+  "2612.38929": {
+    "en": "Connects an offline coding agent with reusable robot skills and runs a fast learned boundary controller that selects and recovers skills from observations without online LLM calls.",
+    "zh": "将离线代码智能体与可复用机器人技能连接，通过快速学习的边界控制器依据观测选择技能及恢复执行，无需在线语言模型调用。"
+  },
+  "2612.39037": {
+    "en": "Selects task-relevant observations, plans, action feedback, and memory for frozen robot-use agents, with optional RL-based adjustment of context thresholds.",
+    "zh": "为冻结的机器人使用智能体筛选与任务相关的观测、计划、动作反馈和记忆，并可通过强化学习动态调整上下文选择阈值。"
+  },
+  "2612.39195": {
+    "en": "Lets a foundation-model agent select information queries and pixel-level movement goals from panoramic observations, pose history, and digital maps during open-world navigation.",
+    "zh": "让基础模型智能体在开放世界导航过程中，依据全景观测、位姿历史和数字地图选择信息查询与像素级移动目标。"
+  },
+  "2612.39390": {
+    "en": "Combines persistent regional search memory and verified traversal connections with VLM-scored frontiers for adaptive zero-shot object navigation.",
+    "zh": "结合持久区域搜索记忆、经实际通行验证的区域连接及视觉语言模型评分的探索前沿，实现自适应零样本物体导航。"
+  },
+  "2612.39739": {
+    "en": "Uses a foundation model to write executable perception and control programs that call learned skills and use local guards and a command shield across physical and digital tasks.",
+    "zh": "让基础模型编写可执行的感知和控制程序，在物理和数字任务中调用学习技能，并使用局部监控逻辑和指令防护机制。"
   }
 }
