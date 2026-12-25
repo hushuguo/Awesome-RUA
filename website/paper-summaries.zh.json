@@ -1298,5 +1298,81 @@
   "2612.39739": {
     "en": "Uses a foundation model to write executable perception and control programs that call learned skills and use local guards and a command shield across physical and digital tasks.",
     "zh": "让基础模型编写可执行的感知和控制程序，在物理和数字任务中调用学习技能，并使用局部监控逻辑和指令防护机制。"
+  },
+  "2612.40243": {
+    "en": "Uses a general-purpose agent to obtain, adapt, test, and retain executable robot capabilities by combining direct operation, open-source software, and learned policies.",
+    "zh": "使用通用 Agent 结合直接操作、开源软件和学习策略，获取、适配、测试并保留可执行的机器人能力。"
+  },
+  "2612.40251": {
+    "en": "Provides a shared virtual clock and tool adapters for full-duplex agent interaction, including simulated robot actions and timestamped observation feedback.",
+    "zh": "为全双工 Agent 交互提供共享虚拟时钟和工具适配器，包括仿真机器人动作与带时间戳的观测反馈。"
+  },
+  "2612.40330": {
+    "en": "Uses a frontier model to iteratively refine reusable spatial notes and code-based disassembly skills from real-robot pose errors and demonstrations.",
+    "zh": "利用前沿模型根据真机位姿误差和示范迭代完善可复用的空间笔记与代码化拆解技能。"
+  },
+  "2612.40507": {
+    "en": "Links screen-agent commands to resulting robot motion and scientific measurements to distinguish interface, procedure, and outcome-verification errors.",
+    "zh": "将屏幕 Agent 指令与机器人运动及科学测量结果关联，区分界面操作、执行流程和结果核验错误。"
+  },
+  "2612.40532": {
+    "en": "Benchmarks frontier models on physical bimanual dexterous manipulation through a shared camera, robot-state, and action-tool harness.",
+    "zh": "通过统一的相机、机器人状态和动作工具 Harness，评测前沿模型在真实双臂灵巧操作中的表现。"
+  },
+  "2612.40549": {
+    "en": "Uses fixed-weight coding-agent iterations and simulated execution verification to refine a reusable two-robot garment-dressing program, tools, and memory.",
+    "zh": "通过固定权重 Coding Agent 的迭代及仿真执行核验，改进可复用的双机器人穿衣程序、工具和记忆。"
+  },
+  "2612.40565": {
+    "en": "Extracts structured location, object, and intent updates from VLM reasoning traces and shares them periodically between navigation agents.",
+    "zh": "从 VLM 推理轨迹提取结构化位置、物体及意图信息，并在导航 Agent 之间定期共享。"
+  },
+  "2612.40577": {
+    "en": "Compiles task specifications into reusable visual controllers with separable state-memory, perception, and policy modules instead of repeated online model calls.",
+    "zh": "将任务规范编译为可复用视觉控制器，分离状态记忆、感知和策略模块，以替代反复在线调用模型。"
+  },
+  "2612.40608": {
+    "en": "Combines frozen deliberative planners and reactive action models using structured memory, runtime supervision, confidence gating, and trajectory refinement.",
+    "zh": "通过结构化记忆、运行时监督、置信度门控及轨迹优化，组合冻结的推理规划器和反应式动作模型。"
+  },
+  "2612.40615": {
+    "en": "Trains a vision-language model to write task-specific policy-network weight tokens from verified expert networks bootstrapped with LLM-generated controllers.",
+    "zh": "利用由 LLM 生成控制器启动的已核验专家网络训练 VLM，使其生成任务专属策略网络权重 token。"
+  },
+  "2612.40783": {
+    "en": "Uses a structured execution blackboard and retrospective review to co-evolve task-strategy memory and validated executable perception tools.",
+    "zh": "使用结构化执行黑板及事后复盘，共同迭代任务策略记忆和经过验证的可执行感知工具。"
+  },
+  "2612.40964": {
+    "en": "Uses a coding agent to expand demonstrations into replannable task programs, then pairs simulation-verified trajectories with rendered observations for policy training.",
+    "zh": "利用 Coding Agent 将示范扩展为可重新规划的任务程序，并将仿真核验的轨迹与渲染观测配对用于策略训练。"
+  },
+  "2612.40976": {
+    "en": "Fine-tunes a 27B agentic model on successful robot trajectories to select measurements and motions and update plans through shared robot-interface feedback.",
+    "zh": "在成功机器人轨迹上微调 27B Agent 模型，使其选择测量和运动，并通过统一机器人接口的反馈更新计划。"
+  },
+  "2612.41040": {
+    "en": "Uses an LLM agent to write and refine articulated-object manipulation programs with simulated contact, articulation-progress, and base-motion feedback for data synthesis.",
+    "zh": "利用 LLM Agent 编写并优化关节物体操作程序，通过仿真接触、关节进度及物体基座运动反馈合成数据。"
+  },
+  "2612.41132": {
+    "en": "Iteratively edits open-loop dexterous trajectories using an LLM, human failure feedback, and recorded robot observations without retraining the policy.",
+    "zh": "利用 LLM、人类失败反馈及记录的机器人观测迭代修改开环灵巧操作轨迹，无需重新训练策略。"
+  },
+  "2612.41181": {
+    "en": "Branches from identical post-grasp states to evaluate stale dialogue retention versus clearing and uses visual preemption to revise robot behavior after slips.",
+    "zh": "从相同抓取后状态分支，评估保留或清除过时对话的效果，并通过视觉抢占机制在滑落后修订机器人行为。"
+  },
+  "2612.41331": {
+    "en": "Equips a frozen language-model agent with local physical feasibility, deviation-diagnosis, and progress-continuity computations using onboard observations.",
+    "zh": "利用机载观测，为冻结语言模型 Agent 提供局部物理可行性检查、偏差诊断与进展连续性计算。"
+  },
+  "2612.41434": {
+    "en": "Prepares reusable perception and motion-planning code before tasks, then plans bimanual dexterous robot motions online from cameras and joint feedback.",
+    "zh": "在任务前准备可复用感知与运动规划代码，再依据相机和关节反馈在线规划双臂灵巧机器人运动。"
+  },
+  "2612.41437": {
+    "en": "Trains a generalist robot-use agent through online reinforcement learning across heterogeneous simulators using a shared geometric action harness and asynchronous curriculum.",
+    "zh": "使用共享几何动作 Harness 和异步课程，在异构仿真器中通过在线强化学习训练通用 Robot-Use Agent。"
   }
 }
