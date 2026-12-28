@@ -76,6 +76,14 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 ### 2026
 
+#### arXiv updates
+
+| First submission | Paper | Contribution | Resources |
+| --- | --- | --- | --- |
+| 2026-12-22 | [Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?](https://arxiv.org/abs/2612.37522) | — | — |
+| 2026-12-22 | [4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation](https://arxiv.org/abs/2612.36281) | — | — |
+| 2026-12-22 | [EnJade: Simulating Coupled Multi-Joint and Deformable Contact Dynamics](https://arxiv.org/abs/2612.36140) | — | — |
+
 [Inference and execution feedback](#inference-and-execution-feedback) · [Post-training and distillation](#post-training-and-distillation) · [Benchmarks and system comparisons](#benchmarks-and-system-comparisons) · [Surveys and tutorials](#surveys-and-tutorials)
 
 #### Inference and execution feedback
