@@ -1374,5 +1374,9 @@
   "2612.41437": {
     "en": "Trains a generalist robot-use agent through online reinforcement learning across heterogeneous simulators using a shared geometric action harness and asynchronous curriculum.",
     "zh": "使用共享几何动作 Harness 和异步课程，在异构仿真器中通过在线强化学习训练通用 Robot-Use Agent。"
+  },
+  "2611.39431": {
+    "en": "Organizes agentic robotics into acting, building, and evolving roles and introduces a research harness for recording robot execution, reuse of memory, and feedback-driven software revision.",
+    "zh": "将智能体机器人划分为执行、构建和演化三种角色，并提出研究框架，用于记录机器人执行过程、记忆复用及反馈驱动的软件修订。"
   }
 }
