@@ -1378,5 +1378,13 @@
   "2611.39431": {
     "en": "Organizes agentic robotics into acting, building, and evolving roles and introduces a research harness for recording robot execution, reuse of memory, and feedback-driven software revision.",
     "zh": "将智能体机器人划分为执行、构建和演化三种角色，并提出研究框架，用于记录机器人执行过程、记忆复用及反馈驱动的软件修订。"
+  },
+  "https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf": {
+    "en": "Uses a vision-language backbone to assess previous action outcomes and generate corrective plans that condition a flow-matching action expert.",
+    "zh": "视觉语言骨干根据先前动作的执行结果判断任务进展，生成纠正计划，并用计划引导流匹配动作专家。"
+  },
+  "https://www.lightorigins.com/en/blog/lightmanip-0": {
+    "en": "Interleaves grounded language plans, fresh images and discrete robot action chunks in one autoregressive stream, updating the plan when the subgoal or physical constraint changes.",
+    "zh": "在同一自回归序列中交织具身语言规划、新观测图像与离散机器人动作块，并在子目标或物理约束改变时更新规划。"
   }
 }

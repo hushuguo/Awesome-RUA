@@ -82,6 +82,8 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 
 | First submission | Paper | Contribution | Resources |
 | --- | --- | --- | --- |
+| 2026-12-28 | [DM1-Flash: Towards Dexterous Intelligence](https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf) | Uses a vision-language backbone to assess previous action outcomes and generate corrective plans that condition a flow-matching action expert. | [Dexmal code](https://github.com/dexmal/opendm) · [Weights](https://huggingface.co/Dexmal/DM1-Flash) |
+| 2026-12-24 | [LightManip-0: The Shape of Physical Intelligence](https://www.lightorigins.com/en/blog/lightmanip-0) | Interleaves grounded language plans, fresh images and discrete robot action chunks in one autoregressive stream, updating the plan when the subgoal or physical constraint changes. | [Light Origins deployment client](https://github.com/lightorigins/lightmanip-deploy) |
 | 2026-12-24 | [ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies](https://arxiv.org/abs/2612.41434) | Prepares reusable perception and motion-planning code before tasks, then plans bimanual dexterous robot motions online from cameras and joint feedback. | [Code](https://github.com/Proception-AI/pro-digi) |
 | 2026-12-24 | [GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents](https://arxiv.org/abs/2612.41331) | Equips a frozen language-model agent with local physical feasibility, deviation-diagnosis, and progress-continuity computations using onboard observations. | — |
 | 2026-12-24 | [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181) | Branches from identical post-grasp states to evaluate stale dialogue retention versus clearing and uses visual preemption to revise robot behavior after slips. | — |
@@ -474,6 +476,8 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | Check a reliability claim | Open the [evidence guide](docs/evidence.md) to separate simulations from hardware studies, then compare [silent failures](docs/workbench.md#inspect-a-failure) and recovery protocols. |
 
 ### Recent updates
+
+- **2026-12-29** Added the DM1-Flash and LightManip-0 technical reports on language-conditioned replanning and closed-loop robot execution.
 
 - **2026-12-29** Added RoboAgentLab, a November survey and research platform for agentic robotics execution, development, and feedback-driven revision.
 
