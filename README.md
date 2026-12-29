@@ -425,6 +425,7 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | 2026-12-21 | [Where Thought Meets the World: Anatomy of Embodied Agent Harnesses](https://arxiv.org/abs/2612.33998) | Synthesizes embodied-agent harness architectures around grounding, stateful execution continuity, and experience reuse, with an emphasis on separating model and harness contributions. | — |
 | 2026-12-04 | [Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show](https://arxiv.org/abs/2612.06775) | Reviews how embodied systems improve policies, skill libraries, and later learning procedures across iterations. | — |
 | 2026-12-03 | [Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301) | Uses a Push-T example to show how to connect a language model to observations, tools, and a controller. | [Code](https://github.com/VT-Collab/agentic-tutorial) |
+| 2026-11-29 | [RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving](https://arxiv.org/abs/2611.39431) | Organizes agentic robotics into acting, building, and evolving roles and introduces a research harness for recording robot execution, reuse of memory, and feedback-driven software revision. | [Code](https://github.com/RoboAgentLab/RoboAgentLab) · [Project](https://roboagentlab.github.io/) |
 | 2026-10-14 | [Towards Agentic Robots: Model, Data, Environment, and Harness](https://arxiv.org/abs/2610.20442) | Surveys agentic robotics through its models, data, environments, and robot interaction interfaces. | [Survey resources](https://github.com/chonghanqin/Awesome-Agentic-Robots) |
 
 ### 2025
@@ -473,6 +474,8 @@ Dates refer to the first arXiv submission. Each entry links to the authors' code
 | Check a reliability claim | Open the [evidence guide](docs/evidence.md) to separate simulations from hardware studies, then compare [silent failures](docs/workbench.md#inspect-a-failure) and recovery protocols. |
 
 ### Recent updates
+
+- **2026-12-29** Added RoboAgentLab, a November survey and research platform for agentic robotics execution, development, and feedback-driven revision.
 
 - **2026-12-25** Added 19 papers on robot-use agent training, physical grounding, dialogue recovery, reusable skills, and dexterous manipulation benchmarks.
 - **2026-12-24** Added 15 papers on world-model rehearsal, robot-use harnesses, asynchronous correction guidance, navigation memory, and efficient agent execution.
